@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	api "github.com/webnice/tba/v9"
+	api "github.com/webnice/tba/v10"
 )
 
 // func main() { polling_inline_query() }

@@ -10,7 +10,7 @@ approaches to solve common problems.
 ## Installing
 
 ```bash
-go get -u "github.com/webnice/tba/v9"
+go get -u "github.com/webnice/tba/v10"
 ```
 
 ## A Simple Bot
@@ -27,7 +27,7 @@ package main
 import (
 	"os"
 
-	tgbotapi "github.com/webnice/tba/v9"
+	tgbotapi "github.com/webnice/tba/v10"
 )
 
 func main() {

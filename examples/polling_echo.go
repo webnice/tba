@@ -4,7 +4,7 @@ import (
 	"log"
 	"time"
 
-	api "github.com/webnice/tba/v9"
+	api "github.com/webnice/tba/v10"
 )
 
 // func main() { polling_echo() }

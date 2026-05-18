@@ -9,7 +9,7 @@ import (
 	"log"
 	"os"
 
-	tgbotapi "github.com/webnice/tba/v9"
+	tgbotapi "github.com/webnice/tba/v10"
 )
 
 func main() {

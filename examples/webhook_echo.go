@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	api "github.com/webnice/tba/v9"
+	api "github.com/webnice/tba/v10"
 )
 
 // func main() { webhook_echo() }
