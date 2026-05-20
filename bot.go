@@ -331,12 +331,15 @@ func (bot *BotAPI) RequestWithContext(ctx context.Context, c Chattable) (*APIRes
 
 // Send Отправка сообщения и получение результата.
 func (bot *BotAPI) Send(c Chattable) (message Message, err error) {
+	const keyTrue = "true"
 	var resp *APIResponse
 
 	if resp, err = bot.Request(c); err != nil {
 		return
 	}
-	err = json.Unmarshal(resp.Result, &message)
+	if strings.ToLower(string(resp.Result)) != keyTrue {
+		err = json.Unmarshal(resp.Result, &message)
+	}
 
 	return
 }
