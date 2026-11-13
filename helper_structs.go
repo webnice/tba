@@ -23,7 +23,7 @@ type BaseChat struct {
 	MessageThreadID         int64
 	DirectMessagesTopicID   int64
 	ProtectContent          bool
-	ReplyMarkup             interface{}
+	ReplyMarkup             any
 	DisableNotification     bool
 	AllowPaidBroadcast      bool
 	MessageEffectID         string // for private chats only

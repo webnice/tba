@@ -1561,7 +1561,7 @@ type InlineQueryResultsButton struct {
 // InlineConfig contains information on making an InlineQuery response.
 type InlineConfig struct {
 	InlineQueryID string                    `json:"inline_query_id"`
-	Results       []interface{}             `json:"results"`
+	Results       []any                     `json:"results"`
 	CacheTime     int64                     `json:"cache_time"`
 	IsPersonal    bool                      `json:"is_personal"`
 	NextOffset    string                    `json:"next_offset"`
@@ -1595,7 +1595,7 @@ type AnswerWebAppQueryConfig struct {
 	// WebAppQueryID is the unique identifier for the query to be answered.
 	WebAppQueryID string `json:"web_app_query_id"`
 	// Result is an InlineQueryResult object describing the message to be sent.
-	Result interface{} `json:"result"`
+	Result any `json:"result"`
 }
 
 func (config AnswerWebAppQueryConfig) method() string {
@@ -1613,8 +1613,8 @@ func (config AnswerWebAppQueryConfig) params() (Params, error) {
 
 // AnswerGuestQueryConfig Конфигурация для выполнения запроса answerGuestQuery.
 type AnswerGuestQueryConfig struct {
-	InlineMessageID string      `json:"inline_message_id"` // Identifier of the sent inline message.
-	Result          interface{} `json:"result"`            // Результат.
+	InlineMessageID string `json:"inline_message_id"` // Identifier of the sent inline message.
+	Result          any    `json:"result"`            // Результат.
 }
 
 func (config AnswerGuestQueryConfig) method() string {
