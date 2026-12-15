@@ -1,29 +1,29 @@
-package tgbotapi
+package tba
 
 import (
-	"context"
-	"net/http"
-	"sync"
+	"github.com/webnice/tba/v11/bot"
+	"github.com/webnice/tba/v11/client"
+	"github.com/webnice/tba/v11/handlers"
 )
 
-var log BotLogger
+// NewBot Создаёт клиент Bot API по токену бота и необязательным опциям.
+func NewBot(token string, opt ...bot.Option) (api *bot.API, err error) {
+	api, err = bot.New(token, opt...)
 
-// BotAPI Объект сущности пакета.
-//
-//goland:noinspection GoVetStructTag
-type BotAPI struct {
-	Token        string               `json:"token"`         // Токен бота.
-	Debug        bool                 `json:"debug"`         // Флаг режима отладки.
-	BufferLength int64                `json:"buffer_length"` // Размер буфера.
-	Self         User                 `json:"-"`             // Объект пользователя бота.
-	Client       HTTPClient           `json:"-"`             // HTTP клиент.
-	endpointApi  string               `json:"-"`             // URI шаблон API телеграм.
-	endpointFile string               `json:"-"`             // URI шаблон API доступа к файлам.
-	stoppers     []context.CancelFunc `json:"-"`             // Функции прерывания контекста.
-	stoppersMux  *sync.RWMutex        `json:"-"`             // Защита от конкурентного доступа для stoppers.
+	return
 }
 
-// HTTPClient HTTP клиент для выполнения запросов к серверу телеграм.
-type HTTPClient interface {
-	Do(req *http.Request) (*http.Response, error)
+// NewClient Создаёт клиент Client API по идентификатору и хэшу приложения
+// и необязательным опциям.
+func NewClient(appID int, appHash string, opt ...client.Option) (api *client.API, err error) {
+	api, err = client.NewClient(appID, appHash, opt...)
+
+	return
+}
+
+// NewHandlers Создаёт диспетчер событий поверх источника обновлений.
+func NewHandlers(src handlers.Source) (hnd *handlers.Handlers) {
+	hnd = handlers.New(src)
+
+	return
 }

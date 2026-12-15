@@ -40,3 +40,18 @@ migration-mkdir:
 ## Команды инструментов миграций.
 migration-commands:
 .PHONY: migration-commands
+
+## Проверка форматирования исходного кода; завершается ошибкой при наличии неформатированных файлов.
+fmt-check:
+	@files=$$(gofmt -l .); if [ -n "$$files" ]; then echo "Неформатированные файлы:"; echo "$$files"; exit 1; fi
+.PHONY: fmt-check
+
+## Проверка кода анализатором go vet.
+vet:
+	@go vet ./...
+.PHONY: vet
+
+## Статический анализ кода.
+lint:
+	@go run honnef.co/go/tools/cmd/staticcheck@2025.1 ./...
+.PHONY: lint
