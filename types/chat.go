@@ -160,6 +160,8 @@ type ChatFullInfo struct {
 }
 
 // UnmarshalJSON Десериализация объекта ChatFullInfo с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (cf *ChatFullInfo) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatFullInfo: не удалось разобрать union-поле %s: %v."
 	type chatFullInfoAlias ChatFullInfo
@@ -201,7 +203,7 @@ type ChatBackground struct {
 
 // UnmarshalJSON Десериализация объекта ChatBackground с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (cb *ChatBackground) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatBackground: не удалось разобрать union-поле %s: %v."
 	type chatBackgroundAlias ChatBackground
@@ -346,6 +348,8 @@ type ChatMemberUpdated struct {
 }
 
 // UnmarshalJSON Десериализация объекта ChatMemberUpdated с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (cmu *ChatMemberUpdated) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatMemberUpdated: не удалось разобрать union-поле %s: %v."
 	type chatMemberUpdatedAlias ChatMemberUpdated
@@ -588,7 +592,7 @@ type ChatShareThemeEmoji struct {
 
 // UnmarshalJSON Десериализация объекта ChatShareThemeEmoji с union-полями.
 //
-//goland:noinspection GoMixedReceiverTypes
+//goland:noinspection GoMixedReceiverTypes,GoErrorStringFormat
 func (cste *ChatShareThemeEmoji) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatShareThemeEmoji: не удалось разобрать union-поле %s: %v."
 	type chatShareThemeEmojiAlias ChatShareThemeEmoji

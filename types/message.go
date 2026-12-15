@@ -746,6 +746,8 @@ type PaidMediaPurchased struct {
 }
 
 // UnmarshalJSON Десериализация объекта CallbackQuery с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (cbq *CallbackQuery) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "CallbackQuery: не удалось разобрать union-поле %s: %v."
 	type callbackQueryAlias CallbackQuery
@@ -770,7 +772,7 @@ func (cbq *CallbackQuery) UnmarshalJSON(data []byte) (err error) {
 
 // UnmarshalJSON Десериализация объекта ChatBoost с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (cb *ChatBoost) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatBoost: не удалось разобрать union-поле %s: %v."
 	type chatBoostAlias ChatBoost
@@ -795,7 +797,7 @@ func (cb *ChatBoost) UnmarshalJSON(data []byte) (err error) {
 
 // UnmarshalJSON Десериализация объекта ChatBoostRemoved с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (cbr *ChatBoostRemoved) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatBoostRemoved: не удалось разобрать union-поле %s: %v."
 	type chatBoostRemovedAlias ChatBoostRemoved
@@ -819,6 +821,8 @@ func (cbr *ChatBoostRemoved) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта ExternalReplyInfo с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (ext *ExternalReplyInfo) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ExternalReplyInfo: не удалось разобрать union-поле %s: %v."
 	type externalReplyInfoAlias ExternalReplyInfo
@@ -843,7 +847,7 @@ func (ext *ExternalReplyInfo) UnmarshalJSON(data []byte) (err error) {
 
 // UnmarshalJSON Десериализация объекта Message с union-полями.
 //
-//goland:noinspection GoMixedReceiverTypes
+//goland:noinspection GoMixedReceiverTypes,GoErrorStringFormat
 func (msg *Message) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "Message: не удалось разобрать union-поле %s: %v."
 	type messageAlias Message
@@ -881,6 +885,8 @@ func (msg *Message) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта MessageReactionUpdated с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (mru *MessageReactionUpdated) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "MessageReactionUpdated: не удалось разобрать union-поле %s: %v."
 	type messageReactionUpdatedAlias MessageReactionUpdated
@@ -921,6 +927,8 @@ func (mru *MessageReactionUpdated) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта ReplyParameters с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (rp *ReplyParameters) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ReplyParameters: не удалось разобрать union-поле %s: %v."
 	type replyParametersAlias ReplyParameters
@@ -949,6 +957,8 @@ func (rp *ReplyParameters) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта TextQuote с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (tq *TextQuote) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "TextQuote: не удалось разобрать union-поле %s: %v."
 	type textQuoteAlias TextQuote

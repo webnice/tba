@@ -23,7 +23,7 @@ func (t Time) MarshalJSON() (ret []byte, err error) {
 
 // UnmarshalJSON Десериализация времени из JSON-числа секунд Unix.
 //
-//goland:noinspection GoMixedReceiverTypes
+//goland:noinspection GoMixedReceiverTypes,GoErrorStringFormat
 func (t *Time) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "не удалось разобрать время из %q: %v."
 

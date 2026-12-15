@@ -195,7 +195,7 @@ type TransactionPartnerUser struct {
 
 // UnmarshalJSON Десериализация объекта TransactionPartnerUser с union-полями.
 //
-//goland:noinspection GoMixedReceiverTypes
+//goland:noinspection GoMixedReceiverTypes,GoErrorStringFormat
 func (tpu *TransactionPartnerUser) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "TransactionPartnerUser: не удалось разобрать union-поле %s: %v."
 
@@ -261,7 +261,7 @@ type TransactionPartnerFragment struct {
 
 // UnmarshalJSON Десериализация объекта TransactionPartnerFragment с union-полями.
 //
-//goland:noinspection GoMixedReceiverTypes
+//goland:noinspection GoMixedReceiverTypes,GoErrorStringFormat
 func (tpf *TransactionPartnerFragment) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "TransactionPartnerFragment: не удалось разобрать union-поле %s: %v."
 	type transactionPartnerFragmentAlias TransactionPartnerFragment
@@ -321,6 +321,8 @@ type StarTransaction struct {
 }
 
 // UnmarshalJSON Десериализация объекта StarTransaction с union-полями.
+//
+//goland:noinspection GoErrorStringFormat
 func (st *StarTransaction) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "StarTransaction: не удалось разобрать union-поле %s: %v."
 	type starTransactionAlias StarTransaction

@@ -53,7 +53,7 @@ type BackgroundTypeFill struct {
 
 // UnmarshalJSON Десериализация объекта BackgroundTypeFill с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (o *BackgroundTypeFill) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "BackgroundTypeFill: не удалось разобрать union-поле %s: %v."
 
@@ -97,7 +97,7 @@ type BackgroundTypePattern struct {
 
 // UnmarshalJSON Десериализация объекта BackgroundTypePattern с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (o *BackgroundTypePattern) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "BackgroundTypePattern: не удалось разобрать union-поле %s: %v."
 
@@ -290,7 +290,7 @@ type PollOptionAdded struct {
 
 // UnmarshalJSON Десериализация объекта PollOptionAdded с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (o *PollOptionAdded) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "PollOptionAdded: не удалось разобрать union-поле %s: %v."
 
@@ -330,7 +330,7 @@ type PollOptionDeleted struct {
 
 // UnmarshalJSON Десериализация объекта PollOptionDeleted с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (o *PollOptionDeleted) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "PollOptionDeleted: не удалось разобрать union-поле %s: %v."
 

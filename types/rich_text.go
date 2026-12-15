@@ -23,7 +23,7 @@ type RichTextBold struct {
 
 // UnmarshalJSON Десериализация объекта RichTextBold с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtb *RichTextBold) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextBold: не удалось разобрать union-поле %s: %v."
 	type richTextBoldAlias RichTextBold
@@ -56,7 +56,7 @@ type RichTextItalic struct {
 
 // UnmarshalJSON Десериализация объекта RichTextItalic с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rti *RichTextItalic) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextItalic: не удалось разобрать union-поле %s: %v."
 	type richTextItalicAlias RichTextItalic
@@ -89,7 +89,7 @@ type RichTextUnderline struct {
 
 // UnmarshalJSON Десериализация объекта RichTextUnderline с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtun *RichTextUnderline) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextUnderline: не удалось разобрать union-поле %s: %v."
 	type richTextUnderlineAlias RichTextUnderline
@@ -122,7 +122,7 @@ type RichTextStrikethrough struct {
 
 // UnmarshalJSON Десериализация объекта RichTextStrikethrough с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtst *RichTextStrikethrough) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextStrikethrough: не удалось разобрать union-поле %s: %v."
 	type richTextStrikethroughAlias RichTextStrikethrough
@@ -155,7 +155,7 @@ type RichTextSpoiler struct {
 
 // UnmarshalJSON Десериализация объекта RichTextSpoiler с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtsp *RichTextSpoiler) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextSpoiler: не удалось разобрать union-поле %s: %v."
 	type richTextSpoilerAlias RichTextSpoiler
@@ -192,7 +192,7 @@ type RichTextDateTime struct {
 
 // UnmarshalJSON Десериализация объекта RichTextDateTime с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtdt *RichTextDateTime) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextDateTime: не удалось разобрать union-поле %s: %v."
 	type richTextDateTimeAlias RichTextDateTime
@@ -227,7 +227,7 @@ type RichTextTextMention struct {
 
 // UnmarshalJSON Десериализация объекта RichTextTextMention с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rttm *RichTextTextMention) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextTextMention: не удалось разобрать union-поле %s: %v."
 	type richTextTextMentionAlias RichTextTextMention
@@ -260,7 +260,7 @@ type RichTextSubscript struct {
 
 // UnmarshalJSON Десериализация объекта RichTextSubscript с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtsub *RichTextSubscript) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextSubscript: не удалось разобрать union-поле %s: %v."
 	type richTextSubscriptAlias RichTextSubscript
@@ -293,7 +293,7 @@ type RichTextSuperscript struct {
 
 // UnmarshalJSON Десериализация объекта RichTextSuperscript с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtsup *RichTextSuperscript) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextSuperscript: не удалось разобрать union-поле %s: %v."
 	type richTextSuperscriptAlias RichTextSuperscript
@@ -326,7 +326,7 @@ type RichTextMarked struct {
 
 // UnmarshalJSON Десериализация объекта RichTextMarked с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtmk *RichTextMarked) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextMarked: не удалось разобрать union-поле %s: %v."
 	type richTextMarkedAlias RichTextMarked
@@ -359,7 +359,7 @@ type RichTextCode struct {
 
 // UnmarshalJSON Десериализация объекта RichTextCode с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtco *RichTextCode) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextCode: не удалось разобрать union-поле %s: %v."
 	type richTextCodeAlias RichTextCode
@@ -412,7 +412,7 @@ type RichTextURL struct {
 
 // UnmarshalJSON Десериализация объекта RichTextURL с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtu *RichTextURL) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextURL: не удалось разобрать union-поле %s: %v."
 	type richTextURLAlias RichTextURL
@@ -447,7 +447,7 @@ type RichTextEmailAddress struct {
 
 // UnmarshalJSON Десериализация объекта RichTextEmailAddress с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtea *RichTextEmailAddress) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextEmailAddress: не удалось разобрать union-поле %s: %v."
 	type richTextEmailAddressAlias RichTextEmailAddress
@@ -482,7 +482,7 @@ type RichTextPhoneNumber struct {
 
 // UnmarshalJSON Десериализация объекта RichTextPhoneNumber с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtpn *RichTextPhoneNumber) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextPhoneNumber: не удалось разобрать union-поле %s: %v."
 	type richTextPhoneNumberAlias RichTextPhoneNumber
@@ -517,7 +517,7 @@ type RichTextBankCardNumber struct {
 
 // UnmarshalJSON Десериализация объекта RichTextBankCardNumber с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtbcn *RichTextBankCardNumber) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextBankCardNumber: не удалось разобрать union-поле %s: %v."
 	type richTextBankCardNumberAlias RichTextBankCardNumber
@@ -552,7 +552,7 @@ type RichTextTonAddress struct {
 
 // UnmarshalJSON Десериализация объекта RichTextTonAddress с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtta *RichTextTonAddress) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextTonAddress: не удалось разобрать union-поле %s: %v."
 	type richTextTonAddressAlias RichTextTonAddress
@@ -587,7 +587,7 @@ type RichTextMention struct {
 
 // UnmarshalJSON Десериализация объекта RichTextMention с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtm *RichTextMention) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextMention: не удалось разобрать union-поле %s: %v."
 	type richTextMentionAlias RichTextMention
@@ -622,7 +622,7 @@ type RichTextHashtag struct {
 
 // UnmarshalJSON Десериализация объекта RichTextHashtag с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rth *RichTextHashtag) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextHashtag: не удалось разобрать union-поле %s: %v."
 	type richTextHashtagAlias RichTextHashtag
@@ -657,7 +657,7 @@ type RichTextCashtag struct {
 
 // UnmarshalJSON Десериализация объекта RichTextCashtag с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtca *RichTextCashtag) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextCashtag: не удалось разобрать union-поле %s: %v."
 	type richTextCashtagAlias RichTextCashtag
@@ -692,7 +692,7 @@ type RichTextBotCommand struct {
 
 // UnmarshalJSON Десериализация объекта RichTextBotCommand с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtbc *RichTextBotCommand) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextBotCommand: не удалось разобрать union-поле %s: %v."
 	type richTextBotCommandAlias RichTextBotCommand
@@ -743,7 +743,7 @@ type RichTextAnchorLink struct {
 
 // UnmarshalJSON Десериализация объекта RichTextAnchorLink с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtal *RichTextAnchorLink) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextAnchorLink: не удалось разобрать union-поле %s: %v."
 	type richTextAnchorLinkAlias RichTextAnchorLink
@@ -778,7 +778,7 @@ type RichTextReference struct {
 
 // UnmarshalJSON Десериализация объекта RichTextReference с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtr *RichTextReference) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextReference: не удалось разобрать union-поле %s: %v."
 	type richTextReferenceAlias RichTextReference
@@ -813,7 +813,7 @@ type RichTextReferenceLink struct {
 
 // UnmarshalJSON Десериализация объекта RichTextReferenceLink с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rtrl *RichTextReferenceLink) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichTextReferenceLink: не удалось разобрать union-поле %s: %v."
 	type richTextReferenceLinkAlias RichTextReferenceLink

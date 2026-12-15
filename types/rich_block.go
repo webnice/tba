@@ -15,7 +15,7 @@ type RichBlockParagraph struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockParagraph с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbp *RichBlockParagraph) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockParagraph: не удалось разобрать union-поле %s: %v."
 	type richBlockParagraphAlias RichBlockParagraph
@@ -50,7 +50,7 @@ type RichBlockSectionHeading struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockSectionHeading с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbsh *RichBlockSectionHeading) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockSectionHeading: не удалось разобрать union-поле %s: %v."
 	type richBlockSectionHeadingAlias RichBlockSectionHeading
@@ -85,7 +85,7 @@ type RichBlockPreformatted struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockPreformatted с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbpre *RichBlockPreformatted) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockPreformatted: не удалось разобрать union-поле %s: %v."
 	type richBlockPreformattedAlias RichBlockPreformatted
@@ -118,7 +118,7 @@ type RichBlockFooter struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockFooter с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbf *RichBlockFooter) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockFooter: не удалось разобрать union-поле %s: %v."
 	type richBlockFooterAlias RichBlockFooter
@@ -183,7 +183,7 @@ type RichBlockBlockQuotation struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockBlockQuotation с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbbq *RichBlockBlockQuotation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockBlockQuotation: не удалось разобрать union-поле %s: %v."
 	type richBlockBlockQuotationAlias RichBlockBlockQuotation
@@ -230,7 +230,7 @@ type RichBlockExpandableBlockQuotation struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockExpandableBlockQuotation с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbebq *RichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockExpandableBlockQuotation: не удалось разобрать union-поле %s: %v."
 	type richBlockExpandableBlockQuotationAlias RichBlockExpandableBlockQuotation
@@ -277,7 +277,7 @@ type RichBlockPullQuotation struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockPullQuotation с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbpq *RichBlockPullQuotation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockPullQuotation: не удалось разобрать union-поле %s: %v."
 	type richBlockPullQuotationAlias RichBlockPullQuotation
@@ -319,7 +319,7 @@ type RichBlockCollage struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockCollage с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbcol *RichBlockCollage) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockCollage: не удалось разобрать union-поле %s: %v."
 	type richBlockCollageAlias RichBlockCollage
@@ -359,7 +359,7 @@ type RichBlockSlideshow struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockSlideshow с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbs *RichBlockSlideshow) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockSlideshow: не удалось разобрать union-поле %s: %v."
 	type richBlockSlideshowAlias RichBlockSlideshow
@@ -405,7 +405,7 @@ type RichBlockTable struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockTable с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbt *RichBlockTable) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockTable: не удалось разобрать union-поле %s: %v."
 	type richBlockTableAlias RichBlockTable
@@ -442,7 +442,7 @@ type RichBlockDetails struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockDetails с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbdet *RichBlockDetails) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockDetails: не удалось разобрать union-поле %s: %v."
 	type richBlockDetailsAlias RichBlockDetails
@@ -579,7 +579,7 @@ type RichBlockThinking struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockThinking с union-полями.
 //
-//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes,GoErrorStringFormat
 func (rbth *RichBlockThinking) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockThinking: не удалось разобрать union-поле %s: %v."
 	type richBlockThinkingAlias RichBlockThinking
@@ -612,7 +612,7 @@ type RichBlockCaption struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockCaption с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (rbc *RichBlockCaption) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockCaption: не удалось разобрать union-поле %s: %v."
 	type richBlockCaptionAlias RichBlockCaption
@@ -660,7 +660,7 @@ type RichBlockTableCell struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockTableCell с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (rbtc *RichBlockTableCell) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockTableCell: не удалось разобрать union-поле %s: %v."
 	type richBlockTableCellAlias RichBlockTableCell
@@ -701,7 +701,7 @@ type RichBlockListItem struct {
 
 // UnmarshalJSON Десериализация объекта RichBlockListItem с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoErrorStringFormat
 func (rbli *RichBlockListItem) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichBlockListItem: не удалось разобрать union-поле %s: %v."
 	type richBlockListItemAlias RichBlockListItem
