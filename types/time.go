@@ -13,6 +13,8 @@ type Time struct {
 }
 
 // MarshalJSON Сериализация времени в JSON как число секунд Unix.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (t Time) MarshalJSON() (ret []byte, err error) {
 	ret = []byte(strconv.FormatInt(t.Unix(), 10))
 
@@ -20,6 +22,8 @@ func (t Time) MarshalJSON() (ret []byte, err error) {
 }
 
 // UnmarshalJSON Десериализация времени из JSON-числа секунд Unix.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (t *Time) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "не удалось разобрать время из %q: %v."
 

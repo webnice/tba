@@ -587,6 +587,8 @@ type ChatShareThemeEmoji struct {
 }
 
 // UnmarshalJSON Десериализация объекта ChatShareThemeEmoji с union-полями.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (cste *ChatShareThemeEmoji) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatShareThemeEmoji: не удалось разобрать union-поле %s: %v."
 	type chatShareThemeEmojiAlias ChatShareThemeEmoji

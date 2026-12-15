@@ -58,6 +58,8 @@ type StoryAreaTypeSuggestedReaction struct {
 }
 
 // UnmarshalJSON Десериализация объекта StoryAreaTypeSuggestedReaction с union-полями.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (satr *StoryAreaTypeSuggestedReaction) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "StoryAreaTypeSuggestedReaction: не удалось разобрать union-поле %s: %v."
 	type storyAreaTypeSuggestedReactionAlias StoryAreaTypeSuggestedReaction

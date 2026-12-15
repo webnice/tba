@@ -57,7 +57,7 @@ type InlineQueryResultArticle struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultArticle с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrArticle *InlineQueryResultArticle) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultArticle: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultArticleAlias InlineQueryResultArticle
@@ -113,7 +113,7 @@ type InlineQueryResultPhoto struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultPhoto с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrPhoto *InlineQueryResultPhoto) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultPhoto: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultPhotoAlias InlineQueryResultPhoto
@@ -171,7 +171,7 @@ type InlineQueryResultGif struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultGif с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrGif *InlineQueryResultGif) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultGif: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultGifAlias InlineQueryResultGif
@@ -229,7 +229,7 @@ type InlineQueryResultMpeg4Gif struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultMpeg4Gif с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrmGif *InlineQueryResultMpeg4Gif) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultMpeg4Gif: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultMpeg4GifAlias InlineQueryResultMpeg4Gif
@@ -289,7 +289,7 @@ type InlineQueryResultVideo struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultVideo с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrVideo *InlineQueryResultVideo) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultVideo: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultVideoAlias InlineQueryResultVideo
@@ -339,7 +339,7 @@ type InlineQueryResultAudio struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultAudio с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrAudio *InlineQueryResultAudio) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultAudio: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultAudioAlias InlineQueryResultAudio
@@ -387,7 +387,7 @@ type InlineQueryResultVoice struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultVoice с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrVoice *InlineQueryResultVoice) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultVoice: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultVoiceAlias InlineQueryResultVoice
@@ -443,7 +443,7 @@ type InlineQueryResultDocument struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultDocument с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrDocument *InlineQueryResultDocument) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultDocument: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultDocumentAlias InlineQueryResultDocument
@@ -499,7 +499,7 @@ type InlineQueryResultLocation struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultLocation с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrLocation *InlineQueryResultLocation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultLocation: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultLocationAlias InlineQueryResultLocation
@@ -557,7 +557,7 @@ type InlineQueryResultVenue struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultVenue с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrVenue *InlineQueryResultVenue) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultVenue: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultVenueAlias InlineQueryResultVenue
@@ -607,7 +607,7 @@ type InlineQueryResultContact struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultContact с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrContact *InlineQueryResultContact) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultContact: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultContactAlias InlineQueryResultContact
@@ -669,7 +669,7 @@ type InlineQueryResultCachedPhoto struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedPhoto с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcPhoto *InlineQueryResultCachedPhoto) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedPhoto: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedPhotoAlias InlineQueryResultCachedPhoto
@@ -717,7 +717,7 @@ type InlineQueryResultCachedGif struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedGif с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcGif *InlineQueryResultCachedGif) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedGif: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedGifAlias InlineQueryResultCachedGif
@@ -765,7 +765,7 @@ type InlineQueryResultCachedMpeg4Gif struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedMpeg4Gif с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcmGif *InlineQueryResultCachedMpeg4Gif) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedMpeg4Gif: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedMpeg4GifAlias InlineQueryResultCachedMpeg4Gif
@@ -803,7 +803,7 @@ type InlineQueryResultCachedSticker struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedSticker с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcSticker *InlineQueryResultCachedSticker) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedSticker: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedStickerAlias InlineQueryResultCachedSticker
@@ -851,7 +851,7 @@ type InlineQueryResultCachedDocument struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedDocument с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcDocument *InlineQueryResultCachedDocument) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedDocument: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedDocumentAlias InlineQueryResultCachedDocument
@@ -901,7 +901,7 @@ type InlineQueryResultCachedVideo struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedVideo с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcVideo *InlineQueryResultCachedVideo) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedVideo: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedVideoAlias InlineQueryResultCachedVideo
@@ -947,7 +947,7 @@ type InlineQueryResultCachedVoice struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedVoice с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcVoice *InlineQueryResultCachedVoice) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedVoice: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedVoiceAlias InlineQueryResultCachedVoice
@@ -991,7 +991,7 @@ type InlineQueryResultCachedAudio struct {
 
 // UnmarshalJSON Десериализация объекта InlineQueryResultCachedAudio с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (iqrcAudio *InlineQueryResultCachedAudio) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InlineQueryResultCachedAudio: не удалось разобрать union-поле %s: %v."
 	type inlineQueryResultCachedAudioAlias InlineQueryResultCachedAudio

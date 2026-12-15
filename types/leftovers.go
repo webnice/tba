@@ -53,7 +53,7 @@ type BackgroundTypeFill struct {
 
 // UnmarshalJSON Десериализация объекта BackgroundTypeFill с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (o *BackgroundTypeFill) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "BackgroundTypeFill: не удалось разобрать union-поле %s: %v."
 
@@ -97,7 +97,7 @@ type BackgroundTypePattern struct {
 
 // UnmarshalJSON Десериализация объекта BackgroundTypePattern с union-полями.
 //
-//goland:noinspection DuplicatedCode
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (o *BackgroundTypePattern) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "BackgroundTypePattern: не удалось разобрать union-поле %s: %v."
 

@@ -16,6 +16,8 @@ type ChatID struct {
 }
 
 // String Строковое представление идентификатора чата.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (cid ChatID) String() (ret string) {
 	if cid.Username != "" {
 		ret = "@" + cid.Username
@@ -27,6 +29,8 @@ func (cid ChatID) String() (ret string) {
 }
 
 // MarshalJSON Сериализация идентификатора чата: число или строка @username.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (cid ChatID) MarshalJSON() (ret []byte, err error) {
 	if cid.Username != "" {
 		ret, err = json.Marshal("@" + cid.Username)
@@ -38,6 +42,8 @@ func (cid ChatID) MarshalJSON() (ret []byte, err error) {
 }
 
 // UnmarshalJSON Десериализация идентификатора чата из числа или строки.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (cid *ChatID) UnmarshalJSON(data []byte) (err error) {
 	var (
 		num  int64

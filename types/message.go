@@ -842,6 +842,8 @@ func (ext *ExternalReplyInfo) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта Message с union-полями.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (msg *Message) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "Message: не удалось разобрать union-поле %s: %v."
 	type messageAlias Message

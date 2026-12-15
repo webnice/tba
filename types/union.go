@@ -187,8 +187,12 @@ func unmarshalBackgroundFill(data []byte) (ret BackgroundFill, err error) {
 type BackgroundType interface{ backgroundTypeUnion() }
 
 // Маркер-методы вариантов типа фона чата.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (BackgroundTypeFill) backgroundTypeUnion()      {}
 func (BackgroundTypeWallpaper) backgroundTypeUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
 func (BackgroundTypePattern) backgroundTypeUnion()   {}
 func (BackgroundTypeChatTheme) backgroundTypeUnion() {}
 
@@ -237,26 +241,64 @@ func unmarshalBotCommandScope(data []byte) (ret BotCommandScope, err error) {
 type InlineQueryResult interface{ inlineQueryResultUnion() }
 
 // Маркер-методы вариантов результата встроенного запроса.
-func (InlineQueryResultArticle) inlineQueryResultUnion()        {}
-func (InlineQueryResultPhoto) inlineQueryResultUnion()          {}
-func (InlineQueryResultGif) inlineQueryResultUnion()            {}
-func (InlineQueryResultMpeg4Gif) inlineQueryResultUnion()       {}
-func (InlineQueryResultVideo) inlineQueryResultUnion()          {}
-func (InlineQueryResultAudio) inlineQueryResultUnion()          {}
-func (InlineQueryResultVoice) inlineQueryResultUnion()          {}
-func (InlineQueryResultDocument) inlineQueryResultUnion()       {}
-func (InlineQueryResultLocation) inlineQueryResultUnion()       {}
-func (InlineQueryResultVenue) inlineQueryResultUnion()          {}
-func (InlineQueryResultContact) inlineQueryResultUnion()        {}
-func (InlineQueryResultGame) inlineQueryResultUnion()           {}
-func (InlineQueryResultCachedPhoto) inlineQueryResultUnion()    {}
-func (InlineQueryResultCachedGif) inlineQueryResultUnion()      {}
+//
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultArticle) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultPhoto) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultGif) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultMpeg4Gif) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultVideo) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultAudio) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultVoice) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultDocument) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultLocation) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultVenue) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultContact) inlineQueryResultUnion() {}
+func (InlineQueryResultGame) inlineQueryResultUnion()    {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultCachedPhoto) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultCachedGif) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
 func (InlineQueryResultCachedMpeg4Gif) inlineQueryResultUnion() {}
-func (InlineQueryResultCachedSticker) inlineQueryResultUnion()  {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultCachedSticker) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
 func (InlineQueryResultCachedDocument) inlineQueryResultUnion() {}
-func (InlineQueryResultCachedVideo) inlineQueryResultUnion()    {}
-func (InlineQueryResultCachedVoice) inlineQueryResultUnion()    {}
-func (InlineQueryResultCachedAudio) inlineQueryResultUnion()    {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultCachedVideo) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultCachedVoice) inlineQueryResultUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InlineQueryResultCachedAudio) inlineQueryResultUnion() {}
 
 // inlineQueryResultVariants Таблица вариантов результата встроенного запроса по полю type.
 var inlineQueryResultVariants = map[string]func() InlineQueryResult{
@@ -342,13 +384,17 @@ func unmarshalOwnedGift(data []byte) (ret OwnedGift, err error) {
 type TransactionPartner interface{ transactionPartnerUnion() }
 
 // Маркер-методы вариантов партнёра транзакции.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (TransactionPartnerUser) transactionPartnerUnion()             {}
 func (TransactionPartnerChat) transactionPartnerUnion()             {}
 func (TransactionPartnerAffiliateProgram) transactionPartnerUnion() {}
-func (TransactionPartnerFragment) transactionPartnerUnion()         {}
-func (TransactionPartnerTelegramAds) transactionPartnerUnion()      {}
-func (TransactionPartnerTelegramApi) transactionPartnerUnion()      {}
-func (TransactionPartnerOther) transactionPartnerUnion()            {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (TransactionPartnerFragment) transactionPartnerUnion()    {}
+func (TransactionPartnerTelegramAds) transactionPartnerUnion() {}
+func (TransactionPartnerTelegramApi) transactionPartnerUnion() {}
+func (TransactionPartnerOther) transactionPartnerUnion()       {}
 
 // transactionPartnerVariants Таблица вариантов партнёра транзакции по полю type.
 var transactionPartnerVariants = map[string]func() TransactionPartner{
@@ -486,7 +532,9 @@ func unmarshalRevenueWithdrawalState(data []byte) (ret RevenueWithdrawalState, e
 type StoryAreaType interface{ storyAreaTypeUnion() }
 
 // Маркер-методы вариантов области истории.
-func (StoryAreaTypeLocation) storyAreaTypeUnion()          {}
+func (StoryAreaTypeLocation) storyAreaTypeUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
 func (StoryAreaTypeSuggestedReaction) storyAreaTypeUnion() {}
 func (StoryAreaTypeLink) storyAreaTypeUnion()              {}
 func (StoryAreaTypeWeather) storyAreaTypeUnion()           {}
@@ -510,34 +558,80 @@ func unmarshalStoryAreaType(data []byte) (ret StoryAreaType, err error) {
 type RichText interface{ richTextUnion() }
 
 // Маркер-методы вариантов форматированного текста паспорта.
-func (RichTextText) richTextUnion()                   {}
-func (RichTextBold) richTextUnion()                   {}
-func (RichTextItalic) richTextUnion()                 {}
-func (RichTextUnderline) richTextUnion()              {}
-func (RichTextStrikethrough) richTextUnion()          {}
-func (RichTextSpoiler) richTextUnion()                {}
-func (RichTextDateTime) richTextUnion()               {}
-func (RichTextTextMention) richTextUnion()            {}
-func (RichTextSubscript) richTextUnion()              {}
-func (RichTextSuperscript) richTextUnion()            {}
-func (RichTextMarked) richTextUnion()                 {}
+func (RichTextText) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextBold) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextItalic) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextUnderline) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextStrikethrough) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextSpoiler) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextDateTime) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextTextMention) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextSubscript) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextSuperscript) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextMarked) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
 func (RichTextCode) richTextUnion()                   {}
 func (RichTextCustomEmoji) richTextUnion()            {}
 func (RichTextMathematicalExpression) richTextUnion() {}
-func (RichTextURL) richTextUnion()                    {}
-func (RichTextEmailAddress) richTextUnion()           {}
-func (RichTextPhoneNumber) richTextUnion()            {}
-func (RichTextBankCardNumber) richTextUnion()         {}
-func (RichTextTonAddress) richTextUnion()             {}
-func (RichTextMention) richTextUnion()                {}
-func (RichTextHashtag) richTextUnion()                {}
-func (RichTextCashtag) richTextUnion()                {}
-func (RichTextBotCommand) richTextUnion()             {}
-func (RichTextButton) richTextUnion()                 {}
-func (RichTextAnchor) richTextUnion()                 {}
-func (RichTextAnchorLink) richTextUnion()             {}
-func (RichTextReference) richTextUnion()              {}
-func (RichTextReferenceLink) richTextUnion()          {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextURL) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextEmailAddress) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextPhoneNumber) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextBankCardNumber) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextTonAddress) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextMention) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextHashtag) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextCashtag) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextBotCommand) richTextUnion() {}
+func (RichTextButton) richTextUnion()     {}
+func (RichTextAnchor) richTextUnion()     {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextAnchorLink) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextReference) richTextUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextReferenceLink) richTextUnion() {}
 
 // richTextVariants Таблица вариантов форматированного текста паспорта по полю type.
 var richTextVariants = map[string]func() RichText{
@@ -578,29 +672,51 @@ func unmarshalRichText(data []byte) (ret RichText, err error) {
 
 // richBlockVariantNames Список типов вариантов блока форматированного текста.
 // Маркер-методы вариантов блока форматированного текста.
-func (RichBlockParagraph) richBlockUnion()                {}
-func (RichBlockSectionHeading) richBlockUnion()           {}
-func (RichBlockPreformatted) richBlockUnion()             {}
-func (RichBlockFooter) richBlockUnion()                   {}
-func (RichBlockDivider) richBlockUnion()                  {}
-func (RichBlockMathematicalExpression) richBlockUnion()   {}
-func (RichBlockAnchor) richBlockUnion()                   {}
-func (RichBlockList) richBlockUnion()                     {}
-func (RichBlockBlockQuotation) richBlockUnion()           {}
+//
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockParagraph) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockSectionHeading) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockPreformatted) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockFooter) richBlockUnion()                 {}
+func (RichBlockDivider) richBlockUnion()                {}
+func (RichBlockMathematicalExpression) richBlockUnion() {}
+func (RichBlockAnchor) richBlockUnion()                 {}
+func (RichBlockList) richBlockUnion()                   {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockBlockQuotation) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
 func (RichBlockExpandableBlockQuotation) richBlockUnion() {}
-func (RichBlockPullQuotation) richBlockUnion()            {}
-func (RichBlockCollage) richBlockUnion()                  {}
-func (RichBlockSlideshow) richBlockUnion()                {}
-func (RichBlockTable) richBlockUnion()                    {}
-func (RichBlockDetails) richBlockUnion()                  {}
-func (RichBlockMap) richBlockUnion()                      {}
-func (RichBlockButtons) richBlockUnion()                  {}
-func (RichBlockAnimation) richBlockUnion()                {}
-func (RichBlockAudio) richBlockUnion()                    {}
-func (RichBlockDocument) richBlockUnion()                 {}
-func (RichBlockPhoto) richBlockUnion()                    {}
-func (RichBlockVideo) richBlockUnion()                    {}
-func (RichBlockVoiceNote) richBlockUnion()                {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockPullQuotation) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockCollage) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockSlideshow) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockTable) richBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (RichBlockDetails) richBlockUnion()   {}
+func (RichBlockMap) richBlockUnion()       {}
+func (RichBlockButtons) richBlockUnion()   {}
+func (RichBlockAnimation) richBlockUnion() {}
+func (RichBlockAudio) richBlockUnion()     {}
+func (RichBlockDocument) richBlockUnion()  {}
+func (RichBlockPhoto) richBlockUnion()     {}
+func (RichBlockVideo) richBlockUnion()     {}
+func (RichBlockVoiceNote) richBlockUnion() {}
 
 //goland:noinspection DuplicatedCode
 func (RichBlockThinking) richBlockUnion() {}
@@ -647,31 +763,53 @@ func unmarshalRichBlock(data []byte) (ret RichBlock, err error) {
 type InputRichBlock interface{ inputRichBlockUnion() }
 
 // Маркер-методы вариантов блока форматированного текста для отправки.
-func (InputRichBlockParagraph) inputRichBlockUnion()                {}
-func (InputRichBlockSectionHeading) inputRichBlockUnion()           {}
-func (InputRichBlockPreformatted) inputRichBlockUnion()             {}
-func (InputRichBlockFooter) inputRichBlockUnion()                   {}
-func (InputRichBlockDivider) inputRichBlockUnion()                  {}
-func (InputRichBlockMathematicalExpression) inputRichBlockUnion()   {}
-func (InputRichBlockAnchor) inputRichBlockUnion()                   {}
-func (InputRichBlockList) inputRichBlockUnion()                     {}
-func (InputRichBlockBlockQuotation) inputRichBlockUnion()           {}
-func (InputRichBlockExpandableBlockQuotation) inputRichBlockUnion() {}
-func (InputRichBlockPullQuotation) inputRichBlockUnion()            {}
-func (InputRichBlockCollage) inputRichBlockUnion()                  {}
-func (InputRichBlockSlideshow) inputRichBlockUnion()                {}
-func (InputRichBlockTable) inputRichBlockUnion()                    {}
-func (InputRichBlockDetails) inputRichBlockUnion()                  {}
-func (InputRichBlockMap) inputRichBlockUnion()                      {}
-func (InputRichBlockButtons) inputRichBlockUnion()                  {}
-func (InputRichBlockAnimation) inputRichBlockUnion()                {}
-func (InputRichBlockAudio) inputRichBlockUnion()                    {}
-func (InputRichBlockDocument) inputRichBlockUnion()                 {}
-func (InputRichBlockPhoto) inputRichBlockUnion()                    {}
-func (InputRichBlockVideo) inputRichBlockUnion()                    {}
-func (InputRichBlockVoiceNote) inputRichBlockUnion()                {}
+//
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockParagraph) inputRichBlockUnion() {}
 
-//goland:noinspection DuplicatedCode
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockSectionHeading) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockPreformatted) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockFooter) inputRichBlockUnion()                 {}
+func (InputRichBlockDivider) inputRichBlockUnion()                {}
+func (InputRichBlockMathematicalExpression) inputRichBlockUnion() {}
+func (InputRichBlockAnchor) inputRichBlockUnion()                 {}
+func (InputRichBlockList) inputRichBlockUnion()                   {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockBlockQuotation) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockExpandableBlockQuotation) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockPullQuotation) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockCollage) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockSlideshow) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockTable) inputRichBlockUnion() {}
+
+//goland:noinspection GoMixedReceiverTypes
+func (InputRichBlockDetails) inputRichBlockUnion()   {}
+func (InputRichBlockMap) inputRichBlockUnion()       {}
+func (InputRichBlockButtons) inputRichBlockUnion()   {}
+func (InputRichBlockAnimation) inputRichBlockUnion() {}
+func (InputRichBlockAudio) inputRichBlockUnion()     {}
+func (InputRichBlockDocument) inputRichBlockUnion()  {}
+func (InputRichBlockPhoto) inputRichBlockUnion()     {}
+func (InputRichBlockVideo) inputRichBlockUnion()     {}
+func (InputRichBlockVoiceNote) inputRichBlockUnion() {}
+
+//goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (InputRichBlockThinking) inputRichBlockUnion() {}
 
 // inputRichBlockVariants Таблица вариантов блока для отправки по значению поля type.
@@ -733,6 +871,8 @@ func unmarshalWidgetQueryType(data []byte) (ret WidgetQueryType, err error) {
 type ChatShareTheme interface{ chatShareThemeUnion() }
 
 // Маркер-методы вариантов темы оформления чата.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (ChatShareThemeEmoji) chatShareThemeUnion()      {}
 func (ChatShareThemeUniqueGift) chatShareThemeUnion() {}
 
@@ -852,6 +992,8 @@ func unmarshalReplyMarkup(data []byte) (ret ReplyMarkup, err error) {
 type MaybeInaccessibleMessage interface{ maybeInaccessibleMessageUnion() }
 
 // Маркер-методы вариантов сообщения или недоступного сообщения.
+//
+//goland:noinspection GoMixedReceiverTypes
 func (Message) maybeInaccessibleMessageUnion()             {}
 func (InaccessibleMessage) maybeInaccessibleMessageUnion() {}
 
