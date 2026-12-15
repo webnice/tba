@@ -22,9 +22,9 @@ func NewClient(appID int, appHash string, opt ...client.Option) (api *client.API
 	return
 }
 
-// NewHandlers Создаёт диспетчер событий поверх источника обновлений.
-func NewHandlers(src handlers.Source) (hnd *handlers.Handlers) {
-	hnd = handlers.New(src)
+// NewHandlers Создаёт диспетчер событий поверх клиента Bot API.
+func NewHandlers(api *bot.API, opt ...handlers.Option) (hnd *handlers.Handlers) {
+	hnd = handlers.New(api, opt...)
 
 	return
 }

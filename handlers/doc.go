@@ -1,8 +1,7 @@
 /*
-Package handlers — диспетчер событий обновлений Telegram.
-
-Пакет предоставляет единую модель обработки событий для Bot API и Client API:
-регистрацию обработчиков событий Update и middleware, маршрутизацию обновлений
-от источника Source к обработчикам.
+Package handlers — диспетчер событий Telegram Bot API: регистрация
+обработчиков на любые события справочника Update, middleware, запуск поверх
+long polling или webhook с worker-pool, точка входа Process для внешне
+принятых обновлений. Заменяет модуль kit/module/tgbot.
 */
 package handlers
