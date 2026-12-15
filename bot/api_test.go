@@ -358,3 +358,44 @@ func (c *flakyClient) Do(req *http.Request) (*http.Response, error) {
 
 	return c.ok.Do(req)
 }
+
+// TestGeneratedMethods Выборочная проверка сгенерированных методов: вызов,
+// параметры и результат.
+func TestGeneratedMethods(t *testing.T) {
+	const (
+		answerCount = `{"ok":true,"result":42}`
+		tplWrong    = "параметр %q: ожидалось %q, получено %q."
+	)
+
+	var (
+		m   *mockServer
+		api *API
+		err error
+		cnt int64
+		cid = types.ChatID{ID: 100}
+	)
+
+	m = newMockServer(answerCount)
+	defer m.close()
+	api = newMockClient(t, m)
+	// answerCallbackQuery: bool-метод без результата.
+	if err = api.AnswerCallbackQuery(AnswerCallbackQueryRequest{CallbackQueryID: "q-1"}); err != nil {
+		t.Fatalf("AnswerCallbackQuery() вернул ошибку: %v.", err)
+	}
+	if got := m.requests[0].Get("callback_query_id"); got != "q-1" {
+		t.Errorf(tplWrong, "callback_query_id", "q-1", got)
+	}
+	if got := m.methods[0]; got != "answerCallbackQuery" {
+		t.Errorf(tplWrong, "метод", "answerCallbackQuery", got)
+	}
+	// getChatMemberCount: результат int64.
+	if cnt, err = api.GetChatMemberCount(GetChatMemberCountRequest{ChatID: cid}); err != nil {
+		t.Fatalf("GetChatMemberCount() вернул ошибку: %v.", err)
+	}
+	if cnt != 42 {
+		t.Errorf("результат: ожидалось 42, получено %d.", cnt)
+	}
+	if got := m.requests[1].Get("chat_id"); got != "100" {
+		t.Errorf(tplWrong, "chat_id", "100", got)
+	}
+}

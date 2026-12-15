@@ -458,3 +458,54 @@ func (api *API) SendSticker(req SendStickerRequest) (ret types.Message, err erro
 
 	return
 }
+
+// SetChatPhotoRequest Параметры вызова SetChatPhoto.
+type SetChatPhotoRequest struct {
+	// ChatID Уникальный идентификатор целевого чата или имя канала в формате @username.
+	ChatID types.ChatID `json:"chat_id"`
+	// Photo Новое фото чата; передаётся содержимым.
+	Photo types.File `json:"photo"`
+}
+
+// SetChatPhoto Установка нового фото чата. При успехе возвращает true.
+func (api *API) SetChatPhoto(req SetChatPhotoRequest) (err error) {
+	const methodName = "setChatPhoto"
+
+	err = api.doRequest(api.ctx, methodName, req, nil)
+
+	return
+}
+
+// SetMyProfilePhotoRequest Параметры вызова SetMyProfilePhoto.
+type SetMyProfilePhotoRequest struct {
+	// Photo Новое фото профиля бота.
+	Photo types.InputProfilePhoto `json:"photo"`
+}
+
+// SetMyProfilePhoto Установка нового фото профиля бота.
+func (api *API) SetMyProfilePhoto(req SetMyProfilePhotoRequest) (err error) {
+	const methodName = "setMyProfilePhoto"
+
+	err = api.doRequest(api.ctx, methodName, req, nil)
+
+	return
+}
+
+// SetBusinessAccountProfilePhotoRequest Параметры вызова SetBusinessAccountProfilePhoto.
+type SetBusinessAccountProfilePhotoRequest struct {
+	// BusinessConnectionID Уникальный идентификатор бизнес-подключения.
+	BusinessConnectionID string `json:"business_connection_id"`
+	// Photo Новое фото профиля бизнес-аккаунта.
+	Photo types.InputProfilePhoto `json:"photo"`
+	// IsPublic Передаётся True, чтобы установить общедоступное фото профиля.
+	IsPublic *bool `json:"is_public,omitempty"`
+}
+
+// SetBusinessAccountProfilePhoto Установка фото профиля бизнес-аккаунта.
+func (api *API) SetBusinessAccountProfilePhoto(req SetBusinessAccountProfilePhotoRequest) (err error) {
+	const methodName = "setBusinessAccountProfilePhoto"
+
+	err = api.doRequest(api.ctx, methodName, req, nil)
+
+	return
+}
