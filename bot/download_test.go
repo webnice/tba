@@ -3,6 +3,7 @@ package bot
 import (
 	"bytes"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/webnice/tba/v11/types"
@@ -54,11 +55,11 @@ func TestDownloadLocal(t *testing.T) {
 	m = newMockServer()
 	defer m.close()
 	api = newMockClient(t, m)
-	if fh, err = os.CreateTemp("", "tba-download-*"); err != nil {
-		t.Fatalf("CreateTemp() вернул ошибку: %v.", err)
+	// Файл во временной директории теста; абсолютный путь режима auto читается с диска.
+	name = filepath.Join(t.TempDir(), "download.txt")
+	if fh, err = os.Create(name); err != nil {
+		t.Fatalf("Create() вернул ошибку: %v.", err)
 	}
-	name = fh.Name()
-	defer func() { _ = os.Remove(name) }()
 	if _, err = fh.WriteString(body); err != nil {
 		t.Fatalf("WriteString() вернул ошибку: %v.", err)
 	}

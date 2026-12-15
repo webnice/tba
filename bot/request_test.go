@@ -1,7 +1,6 @@
 package bot
 
 import (
-	"context"
 	"encoding/json"
 	"net/url"
 	"testing"
@@ -199,7 +198,7 @@ func TestLimiter(t *testing.T) {
 		err      error
 		interval = time.Millisecond * 50
 		lim      = NewSendLimiter(interval, interval)
-		ctx      = context.Background()
+		ctx      = t.Context()
 		first    time.Time
 		second   time.Time
 	)

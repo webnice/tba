@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"net/http"
@@ -152,9 +153,13 @@ func (api *API) downloadHTTP(path string) (ret io.ReadCloser, err error) {
 	var (
 		request *http.Request
 		resp    *http.Response
+		ctx     context.Context
 	)
 
-	if request, err = http.NewRequest(http.MethodGet, api.fileURL(path), nil); err != nil {
+	if ctx = api.ctx; ctx == nil {
+		ctx = context.Background()
+	}
+	if request, err = http.NewRequestWithContext(ctx, http.MethodGet, api.fileURL(path), nil); err != nil {
 		return
 	}
 	if resp, err = api.client.Do(request); err != nil {

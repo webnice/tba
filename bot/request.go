@@ -286,7 +286,7 @@ func (api *API) encode(req any) (ret url.Values, err error) {
 
 	ret = url.Values{}
 	rv, rt = reflect.ValueOf(req), reflect.TypeOf(req)
-	if rv.Kind() == reflect.Ptr {
+	if rv.Kind() == reflect.Pointer {
 		rv, rt = rv.Elem(), rt.Elem()
 	}
 	for n = 0; n < rt.NumField(); n++ {
@@ -323,7 +323,7 @@ func encodeValue(rv reflect.Value) (ret string, err error) {
 	)
 
 	// Разыменование указателей и извлечение динамического типа интерфейсов.
-	for rv.Kind() == reflect.Ptr || rv.Kind() == reflect.Interface {
+	for rv.Kind() == reflect.Pointer || rv.Kind() == reflect.Interface {
 		if rv.IsNil() {
 			return
 		}

@@ -1,12 +1,14 @@
 package main
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"maps"
 	"os"
-	"sort"
+	"slices"
 	"strings"
 )
 
@@ -317,12 +319,12 @@ func buildReportData(doc *schema, skipped []string) (rep *report) {
 			rep.topFields = append(rep.topFields, topField{key: key, count: n})
 		}
 	}
-	sort.Slice(rep.topFields, func(i int, j int) bool {
-		if rep.topFields[i].count != rep.topFields[j].count {
-			return rep.topFields[i].count > rep.topFields[j].count
+	slices.SortFunc(rep.topFields, func(a, b topField) int {
+		if a.count != b.count {
+			return cmp.Compare(b.count, a.count)
 		}
 
-		return rep.topFields[i].key < rep.topFields[j].key
+		return cmp.Compare(a.key, b.key)
 	})
 
 	return
@@ -353,11 +355,7 @@ func buildReport(doc *schema, rep *report, limit int) (text string) {
 	fmt.Fprintf(&b, tplHead, doc.Version, doc.Generated)
 	fmt.Fprintf(&b, tplCounts, len(doc.Types), len(doc.Methods), len(doc.Review), len(rep.skipped))
 	// Сводка review по видам.
-	kinds := make([]string, 0, len(rep.reviewByKind))
-	for k := range rep.reviewByKind {
-		kinds = append(kinds, k)
-	}
-	sort.Strings(kinds)
+	kinds := slices.Sorted(maps.Keys(rep.reviewByKind))
 	for _, k := range kinds {
 		fmt.Fprintf(&b, tplRev, k, rep.reviewByKind[k])
 	}

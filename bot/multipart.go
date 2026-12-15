@@ -37,16 +37,17 @@ func hasUpload(rv reflect.Value) (ret bool) {
 	if !rv.IsValid() {
 		return
 	}
-	for rv.Kind() == reflect.Ptr || rv.Kind() == reflect.Interface {
+	for rv.Kind() == reflect.Pointer || rv.Kind() == reflect.Interface {
 		if rv.IsNil() {
 			return
 		}
 		rv = rv.Elem()
 	}
-	if rv.Type() == reflect.TypeOf(types.File{}) {
+	if rv.Type() == reflect.TypeFor[types.File]() {
 		ret = rv.Interface().(types.File).IsUpload()
 		return
 	}
+	//goland:noinspection GoSwitchMissingCasesForIotaConsts
 	switch rv.Kind() {
 	case reflect.Struct:
 		for n = 0; n < rv.NumField(); n++ {
@@ -84,10 +85,11 @@ func (api *API) encodeMultipart(req any) (body *bytes.Buffer, contentType string
 	)
 
 	body = &bytes.Buffer{}
+	//goland:noinspection GoResourceLeak
 	writer = multipart.NewWriter(body)
 	collector = &uploadCollector{files: make(map[string]types.File)}
 	rv, rt = reflect.ValueOf(req), reflect.TypeOf(req)
-	if rv.Kind() == reflect.Ptr {
+	if rv.Kind() == reflect.Pointer {
 		rv, rt = rv.Elem(), rt.Elem()
 	}
 	for n = 0; n < rt.NumField(); n++ {
@@ -132,14 +134,14 @@ func (api *API) writeFieldPart(w *multipart.Writer, c *uploadCollector, name str
 	)
 
 	// Разыменование указателей и извлечение динамического типа интерфейсов.
-	for rv.Kind() == reflect.Ptr || rv.Kind() == reflect.Interface {
+	for rv.Kind() == reflect.Pointer || rv.Kind() == reflect.Interface {
 		if rv.IsNil() {
 			return
 		}
 		rv = rv.Elem()
 	}
 	// Прямое файловое поле: содержимое — файловая часть, иначе строка.
-	if rv.Type() == reflect.TypeOf(types.File{}) {
+	if rv.Type() == reflect.TypeFor[types.File]() {
 		if err = writeFileValue(w, c, name, rv.Interface().(types.File)); err != nil {
 			err = fmt.Errorf(errPartWrite, name, err)
 		}
@@ -176,13 +178,13 @@ func buildUploadTree(rv reflect.Value, c *uploadCollector) (ret any) {
 	if !rv.IsValid() {
 		return
 	}
-	for rv.Kind() == reflect.Ptr || rv.Kind() == reflect.Interface {
+	for rv.Kind() == reflect.Pointer || rv.Kind() == reflect.Interface {
 		if rv.IsNil() {
 			return
 		}
 		rv = rv.Elem()
 	}
-	if rv.Type() == reflect.TypeOf(types.File{}) {
+	if rv.Type() == reflect.TypeFor[types.File]() {
 		ret = fileAttachValue(rv.Interface().(types.File), c)
 		return
 	}

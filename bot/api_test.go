@@ -38,10 +38,12 @@ func newMockServer(answers ...string) (ret *mockServer) {
 // handler Обработчик мок-сервера: сохраняет параметры и выдаёт очередной ответ.
 func (m *mockServer) handler(w http.ResponseWriter, r *http.Request) {
 	var (
-		err error
+		err    error
+		method string
 	)
 
-	m.methods = append(m.methods, strings.TrimPrefix(r.URL.Path, "/botTOKEN/"))
+	method, _ = strings.CutPrefix(r.URL.Path, "/botTOKEN/")
+	m.methods = append(m.methods, method)
 	// Разбор тела: multipart-части либо параметры формы.
 	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/") {
 		if err = m.readMultipart(r); err != nil {
@@ -333,7 +335,7 @@ func TestAPIWithContext(t *testing.T) {
 	m = newMockServer(`{"ok":true,"result":{"message_id":1,"date":1700000000,"chat":{"id":100,"type":"private"}}}`)
 	defer m.close()
 	api = newMockClient(t, m)
-	ctx, cancel = context.WithCancel(context.Background())
+	ctx, cancel = context.WithCancel(t.Context())
 	cancel()
 	if _, err = api.WithContext(ctx).SendMessage(SendMessageRequest{ChatID: &cid, Text: "x"}); !errors.Is(err, context.Canceled) {
 		t.Fatalf("ожидалась ошибка context.Canceled, получено: %v.", err)

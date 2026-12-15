@@ -25,34 +25,34 @@ type unionSpec struct {
 
 // unionSamples Конкретные листовые варианты union-интерфейсов для филлера.
 var unionSamples = map[reflect.Type]unionSpec{
-	reflect.TypeOf((*types.ChatMember)(nil)).Elem():               {concrete: reflect.TypeOf(&types.ChatMemberOwner{}), discField: "status", discValue: "creator"},
-	reflect.TypeOf((*types.ReactionType)(nil)).Elem():             {concrete: reflect.TypeOf(&types.ReactionTypeEmoji{}), discField: "type", discValue: "emoji"},
-	reflect.TypeOf((*types.MessageOrigin)(nil)).Elem():            {concrete: reflect.TypeOf(&types.MessageOriginUser{}), discField: "type", discValue: "user"},
-	reflect.TypeOf((*types.PaidMedia)(nil)).Elem():                {concrete: reflect.TypeOf(&types.PaidMediaPreview{}), discField: "type", discValue: "preview"},
-	reflect.TypeOf((*types.BackgroundFill)(nil)).Elem():           {concrete: reflect.TypeOf(&types.BackgroundFillSolid{}), discField: "type", discValue: "solid"},
-	reflect.TypeOf((*types.BackgroundType)(nil)).Elem():           {concrete: reflect.TypeOf(&types.BackgroundTypeFill{}), discField: "type", discValue: "fill", deep: reflect.TypeOf(&types.BackgroundTypeWallpaper{}), deepDiscField: "type", deepDiscValue: "wallpaper"},
-	reflect.TypeOf((*types.BotCommandScope)(nil)).Elem():          {concrete: reflect.TypeOf(&types.BotCommandScopeDefault{}), discField: "type", discValue: "default"},
-	reflect.TypeOf((*types.InlineQueryResult)(nil)).Elem():        {concrete: reflect.TypeOf(&types.InlineQueryResultArticle{}), discField: "type", discValue: "article", deep: reflect.TypeOf(&types.InlineQueryResultGame{}), deepDiscField: "type", deepDiscValue: "game"},
-	reflect.TypeOf((*types.InputMedia)(nil)).Elem():               {concrete: reflect.TypeOf(&types.InputMediaPhoto{}), discField: "type", discValue: "photo"},
-	reflect.TypeOf((*types.OwnedGift)(nil)).Elem():                {concrete: reflect.TypeOf(&types.OwnedGiftRegular{}), discField: "type", discValue: "regular"},
-	reflect.TypeOf((*types.TransactionPartner)(nil)).Elem():       {concrete: reflect.TypeOf(&types.TransactionPartnerUser{}), discField: "type", discValue: "user"},
-	reflect.TypeOf((*types.MenuButton)(nil)).Elem():               {concrete: reflect.TypeOf(&types.MenuButtonCommands{}), discField: "type", discValue: "commands"},
-	reflect.TypeOf((*types.ChatBoostSource)(nil)).Elem():          {concrete: reflect.TypeOf(&types.ChatBoostSourcePremium{}), discField: "source", discValue: "premium"},
-	reflect.TypeOf((*types.InputStoryContent)(nil)).Elem():        {concrete: reflect.TypeOf(&types.InputStoryContentPhoto{}), discField: "type", discValue: "photo"},
-	reflect.TypeOf((*types.InputProfilePhoto)(nil)).Elem():        {concrete: reflect.TypeOf(&types.InputProfilePhotoStatic{}), discField: "type", discValue: "static"},
-	reflect.TypeOf((*types.InputPaidMedia)(nil)).Elem():           {concrete: reflect.TypeOf(&types.InputPaidMediaPhoto{}), discField: "type", discValue: "photo"},
-	reflect.TypeOf((*types.RevenueWithdrawalState)(nil)).Elem():   {concrete: reflect.TypeOf(&types.RevenueWithdrawalStatePending{}), discField: "type", discValue: "pending"},
-	reflect.TypeOf((*types.StoryAreaType)(nil)).Elem():            {concrete: reflect.TypeOf(&types.StoryAreaTypeLocation{}), discField: "type", discValue: "location"},
-	reflect.TypeOf((*types.RichText)(nil)).Elem():                 {concrete: reflect.TypeOf(&types.RichTextText{}), discField: "type", discValue: "text"},
-	reflect.TypeOf((*types.RichBlock)(nil)).Elem():                {concrete: reflect.TypeOf(&types.RichBlockDivider{}), discField: "type", discValue: "divider"},
-	reflect.TypeOf((*types.InputRichBlock)(nil)).Elem():           {concrete: reflect.TypeOf(&types.InputRichBlockDivider{}), discField: "type", discValue: "divider"},
-	reflect.TypeOf((*types.WidgetQueryType)(nil)).Elem():          {concrete: reflect.TypeOf(&types.WidgetQueryTypeData{}), discField: "type", discValue: "data"},
-	reflect.TypeOf((*types.ChatShareTheme)(nil)).Elem():           {concrete: reflect.TypeOf(&types.ChatShareThemeEmoji{}), discField: "type", discValue: "emoji"},
-	reflect.TypeOf((*types.EmojiType)(nil)).Elem():                {concrete: reflect.TypeOf(&types.EmojiTypeEmoji{}), discField: "type", discValue: "emoji"},
-	reflect.TypeOf((*types.InputMessageContent)(nil)).Elem():      {concrete: reflect.TypeOf(&types.InputTextMessageContent{})},
-	reflect.TypeOf((*types.PassportElementError)(nil)).Elem():     {concrete: reflect.TypeOf(&types.PassportElementErrorUnspecified{})},
-	reflect.TypeOf((*types.ReplyMarkup)(nil)).Elem():              {concrete: reflect.TypeOf(&types.InlineKeyboardMarkup{}), deep: reflect.TypeOf(&types.ReplyKeyboardRemove{})},
-	reflect.TypeOf((*types.MaybeInaccessibleMessage)(nil)).Elem(): {concrete: reflect.TypeOf(types.Message{}), deep: reflect.TypeOf(types.InaccessibleMessage{})},
+	reflect.TypeFor[types.ChatMember]():               {concrete: reflect.TypeFor[*types.ChatMemberOwner](), discField: "status", discValue: "creator"},
+	reflect.TypeFor[types.ReactionType]():             {concrete: reflect.TypeFor[*types.ReactionTypeEmoji](), discField: "type", discValue: "emoji"},
+	reflect.TypeFor[types.MessageOrigin]():            {concrete: reflect.TypeFor[*types.MessageOriginUser](), discField: "type", discValue: "user"},
+	reflect.TypeFor[types.PaidMedia]():                {concrete: reflect.TypeFor[*types.PaidMediaPreview](), discField: "type", discValue: "preview"},
+	reflect.TypeFor[types.BackgroundFill]():           {concrete: reflect.TypeFor[*types.BackgroundFillSolid](), discField: "type", discValue: "solid"},
+	reflect.TypeFor[types.BackgroundType]():           {concrete: reflect.TypeFor[*types.BackgroundTypeFill](), discField: "type", discValue: "fill", deep: reflect.TypeFor[*types.BackgroundTypeWallpaper](), deepDiscField: "type", deepDiscValue: "wallpaper"},
+	reflect.TypeFor[types.BotCommandScope]():          {concrete: reflect.TypeFor[*types.BotCommandScopeDefault](), discField: "type", discValue: "default"},
+	reflect.TypeFor[types.InlineQueryResult]():        {concrete: reflect.TypeFor[*types.InlineQueryResultArticle](), discField: "type", discValue: "article", deep: reflect.TypeFor[*types.InlineQueryResultGame](), deepDiscField: "type", deepDiscValue: "game"},
+	reflect.TypeFor[types.InputMedia]():               {concrete: reflect.TypeFor[*types.InputMediaPhoto](), discField: "type", discValue: "photo"},
+	reflect.TypeFor[types.OwnedGift]():                {concrete: reflect.TypeFor[*types.OwnedGiftRegular](), discField: "type", discValue: "regular"},
+	reflect.TypeFor[types.TransactionPartner]():       {concrete: reflect.TypeFor[*types.TransactionPartnerUser](), discField: "type", discValue: "user"},
+	reflect.TypeFor[types.MenuButton]():               {concrete: reflect.TypeFor[*types.MenuButtonCommands](), discField: "type", discValue: "commands"},
+	reflect.TypeFor[types.ChatBoostSource]():          {concrete: reflect.TypeFor[*types.ChatBoostSourcePremium](), discField: "source", discValue: "premium"},
+	reflect.TypeFor[types.InputStoryContent]():        {concrete: reflect.TypeFor[*types.InputStoryContentPhoto](), discField: "type", discValue: "photo"},
+	reflect.TypeFor[types.InputProfilePhoto]():        {concrete: reflect.TypeFor[*types.InputProfilePhotoStatic](), discField: "type", discValue: "static"},
+	reflect.TypeFor[types.InputPaidMedia]():           {concrete: reflect.TypeFor[*types.InputPaidMediaPhoto](), discField: "type", discValue: "photo"},
+	reflect.TypeFor[types.RevenueWithdrawalState]():   {concrete: reflect.TypeFor[*types.RevenueWithdrawalStatePending](), discField: "type", discValue: "pending"},
+	reflect.TypeFor[types.StoryAreaType]():            {concrete: reflect.TypeFor[*types.StoryAreaTypeLocation](), discField: "type", discValue: "location"},
+	reflect.TypeFor[types.RichText]():                 {concrete: reflect.TypeFor[*types.RichTextText](), discField: "type", discValue: "text"},
+	reflect.TypeFor[types.RichBlock]():                {concrete: reflect.TypeFor[*types.RichBlockDivider](), discField: "type", discValue: "divider"},
+	reflect.TypeFor[types.InputRichBlock]():           {concrete: reflect.TypeFor[*types.InputRichBlockDivider](), discField: "type", discValue: "divider"},
+	reflect.TypeFor[types.WidgetQueryType]():          {concrete: reflect.TypeFor[*types.WidgetQueryTypeData](), discField: "type", discValue: "data"},
+	reflect.TypeFor[types.ChatShareTheme]():           {concrete: reflect.TypeFor[*types.ChatShareThemeEmoji](), discField: "type", discValue: "emoji"},
+	reflect.TypeFor[types.EmojiType]():                {concrete: reflect.TypeFor[*types.EmojiTypeEmoji](), discField: "type", discValue: "emoji"},
+	reflect.TypeFor[types.InputMessageContent]():      {concrete: reflect.TypeFor[*types.InputTextMessageContent]()},
+	reflect.TypeFor[types.PassportElementError]():     {concrete: reflect.TypeFor[*types.PassportElementErrorUnspecified]()},
+	reflect.TypeFor[types.ReplyMarkup]():              {concrete: reflect.TypeFor[*types.InlineKeyboardMarkup](), deep: reflect.TypeFor[*types.ReplyKeyboardRemove]()},
+	reflect.TypeFor[types.MaybeInaccessibleMessage](): {concrete: reflect.TypeFor[types.Message](), deep: reflect.TypeFor[types.InaccessibleMessage]()},
 }
 
 // TestRoundTripAll Проверяет JSON round-trip для всех структур пакета.
@@ -120,10 +120,11 @@ func fillValue(v reflect.Value, depth int, maxDepth int, ifaceDepth int) {
 	if !v.CanSet() {
 		return
 	}
-	if v.Type() == reflect.TypeOf(types.Time{}) {
+	if v.Type() == reflect.TypeFor[types.Time]() {
 		v.Set(reflect.ValueOf(types.Time{Time: time.Unix(1700000000, 0).UTC()}))
 		return
 	}
+	//goland:noinspection GoSwitchMissingCasesForIotaConsts
 	switch v.Kind() {
 	case reflect.Pointer:
 		if depth >= maxDepth {
@@ -200,7 +201,7 @@ func fillValue(v reflect.Value, depth int, maxDepth int, ifaceDepth int) {
 		if deepMode {
 			for j = 0; j < target.NumField(); j++ {
 				field = target.Type().Field(j)
-				if field.Type == reflect.TypeOf(types.Time{}) {
+				if field.Type == reflect.TypeFor[types.Time]() {
 					target.Field(j).Set(reflect.ValueOf(types.Time{Time: time.Unix(0, 0).UTC()}))
 				}
 			}

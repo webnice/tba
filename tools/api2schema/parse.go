@@ -24,7 +24,8 @@ func parseEntities(text string) (ents []entity, skipped []string) {
 		trimmed = strings.TrimSpace(line)
 		// Заголовок секции.
 		if strings.HasPrefix(line, "### ") && !strings.HasPrefix(line, "#### ") {
-			section = strings.TrimSpace(strings.TrimPrefix(line, "### "))
+			line, _ = strings.CutPrefix(line, "### ")
+			section = strings.TrimSpace(line)
 			cur = nil
 			inTable = false
 			seenTable = false
@@ -35,8 +36,9 @@ func parseEntities(text string) (ents []entity, skipped []string) {
 		}
 		// Заголовок сущности.
 		if strings.HasPrefix(line, "#### ") {
+			line, _ = strings.CutPrefix(line, "#### ")
 			ents = append(ents, entity{
-				name:    strings.TrimSpace(strings.TrimPrefix(line, "#### ")),
+				name:    strings.TrimSpace(line),
 				section: section,
 			})
 			cur = &ents[len(ents)-1]
@@ -267,10 +269,10 @@ func buildField(name string, apiType string, description string, required bool, 
 
 	desc = strings.TrimSpace(description)
 	// Снятие префикса необязательности у полей типов.
-	if strings.HasPrefix(desc, "Optional .") {
-		desc = strings.TrimSpace(strings.TrimPrefix(desc, "Optional ."))
-	} else if strings.HasPrefix(desc, "Optional.") {
-		desc = strings.TrimSpace(strings.TrimPrefix(desc, "Optional."))
+	if rest, ok := strings.CutPrefix(desc, "Optional ."); ok {
+		desc = strings.TrimSpace(rest)
+	} else if rest, ok := strings.CutPrefix(desc, "Optional."); ok {
+		desc = strings.TrimSpace(rest)
 	}
 	goType, refs, unknown = mapType(name, apiType, typeNames)
 	// Файловые поля объектов отправки: документация описывает их как String
@@ -375,7 +377,8 @@ func mapType(fieldName string, apiType string, typeNames map[string]bool) (goTyp
 	s = normalizeSpaces(apiType)
 	// Массивы: «Array of X» и вложенные массивы.
 	if strings.HasPrefix(s, "Array of ") {
-		innerGo, innerRf, innerUn = mapType(fieldName, strings.TrimPrefix(s, "Array of "), typeNames)
+		rest, _ := strings.CutPrefix(s, "Array of ")
+		innerGo, innerRf, innerUn = mapType(fieldName, rest, typeNames)
 		unknown = innerUn
 		refs = innerRf
 		if innerUn {

@@ -57,7 +57,8 @@ func (cid *ChatID) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &name); err != nil {
 		return
 	}
-	cid.ID, cid.Username = 0, strings.TrimPrefix(name, "@")
+	name, _ = strings.CutPrefix(name, "@")
+	cid.ID, cid.Username = 0, name
 
 	return
 }

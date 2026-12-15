@@ -38,8 +38,8 @@ const tplSchemaRead = "не удалось прочитать схему %q: %v.
 // tplSchemaParse Шаблон ошибки разбора схемы.
 const tplSchemaParse = "не удалось разобрать схему %q: %v."
 
-// tplParseDir Шаблон ошибки разбора директории пакета.
-const tplParseDir = "не удалось разобрать директорию %q: %v."
+// tplParseFile Шаблон ошибки разбора файла пакета.
+const tplParseFile = "не удалось разобрать файл %q: %v."
 
 // tplCheck Шаблон ошибки проверки.
 const tplCheck = "пакет types: %s."
@@ -156,7 +156,8 @@ func fieldTypeName(field schemaField) (ret string, ok bool) {
 	}
 	if strings.HasPrefix(goType, "[]") {
 		var elem string
-		if elem, ok = fieldTypeName(schemaField{GoType: strings.TrimPrefix(goType, "[]"), APIType: field.APIType}); ok {
+		rest, _ := strings.CutPrefix(goType, "[]")
+		if elem, ok = fieldTypeName(schemaField{GoType: rest, APIType: field.APIType}); ok {
 			ret, ok = "[]"+elem, true
 		}
 		return
@@ -194,34 +195,46 @@ func loadPackageTypes(t *testing.T) (ret map[string]types.Object) {
 	)
 
 	var (
-		fset   = token.NewFileSet()
-		pkgs   map[string]*ast.Package
-		pkg    *types.Package
-		conf   types.Config
-		dir    string
-		filter = func(fi os.FileInfo) bool { return !strings.HasSuffix(fi.Name(), "_test.go") }
-		files  []*ast.File
-		err    error
+		fset    = token.NewFileSet()
+		entries []os.DirEntry
+		fh      *os.File
+		file    *ast.File
+		pkg     *types.Package
+		conf    types.Config
+		dir     string
+		path    string
+		name    string
+		files   []*ast.File
+		err     error
 	)
 
 	if dir, err = filepath.Abs(typesDir); err != nil {
 		t.Fatalf(tplCheck, err)
 	}
-	if pkgs, err = parser.ParseDir(fset, dir, filter, parser.AllErrors); err != nil {
-		t.Fatalf(tplParseDir, typesDir, err)
+	if entries, err = os.ReadDir(dir); err != nil {
+		t.Fatalf(tplCheck, err)
 	}
 	conf.Importer = importer.Default()
-	for _, pkgAST := range pkgs {
-		files = files[:0]
-		for _, f := range pkgAST.Files {
-			files = append(files, f)
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".go") || strings.HasSuffix(entry.Name(), "_test.go") {
+			continue
 		}
-		if pkg, err = conf.Check(packageName, fset, files, nil); err != nil {
-			t.Fatalf(tplCheck, err)
+		path = filepath.Join(dir, entry.Name())
+		if fh, err = os.Open(path); err != nil {
+			t.Fatalf(tplParseFile, path, err)
 		}
+		if file, err = parser.ParseFile(fset, path, fh, parser.AllErrors); err != nil {
+			_ = fh.Close()
+			t.Fatalf(tplParseFile, path, err)
+		}
+		_ = fh.Close()
+		files = append(files, file)
+	}
+	if pkg, err = conf.Check(packageName, fset, files, nil); err != nil {
+		t.Fatalf(tplCheck, err)
 	}
 	ret = make(map[string]types.Object)
-	for _, name := range pkg.Scope().Names() {
+	for _, name = range pkg.Scope().Names() {
 		ret[name] = pkg.Scope().Lookup(name)
 	}
 
