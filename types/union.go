@@ -11,7 +11,9 @@ const errTemplateUnionValue = "union-тип %s: неизвестное знач�
 // errTemplateUnionKey Шаблон ошибки отсутствия известных ключей union-объекта.
 const errTemplateUnionKey = "union-тип %s: не найдено ни одного известного ключа объекта."
 
-// unmarshalUnion Разбор union-значения со строковым дискриминатором.
+// Разбор union-значения со строковым дискриминатором.
+//
+//goland:noinspection GoErrorStringFormat
 func unmarshalUnion[T any](family, field string, data []byte, variants map[string]func() T) (ret T, err error) {
 	var (
 		probe  map[string]json.RawMessage
@@ -49,7 +51,9 @@ type unionKeyRule[T any] struct {
 	create func() T
 }
 
-// unmarshalUnionByKey Разбор union-значения по наличию ключей JSON-объекта.
+// Разбор union-значения по наличию ключей JSON-объекта.
+//
+//goland:noinspection GoErrorStringFormat
 func unmarshalUnionByKey[T any](family string, data []byte, rules []unionKeyRule[T]) (ret T, err error) {
 	var (
 		probe map[string]json.RawMessage
@@ -94,7 +98,7 @@ var chatMemberVariants = map[string]func() ChatMember{
 	"kicked":        func() ChatMember { return &ChatMemberBanned{} },
 }
 
-// unmarshalChatMember Десериализация участника чата по полю status.
+// Десериализация участника чата по полю status.
 func unmarshalChatMember(data []byte) (ret ChatMember, err error) {
 	return unmarshalUnion("ChatMember", "status", data, chatMemberVariants)
 }
@@ -114,7 +118,7 @@ var reactionTypeVariants = map[string]func() ReactionType{
 	"paid":         func() ReactionType { return &ReactionTypePaid{} },
 }
 
-// unmarshalReactionType Десериализация типа реакции по полю type.
+// Десериализация типа реакции по полю type.
 func unmarshalReactionType(data []byte) (ret ReactionType, err error) {
 	return unmarshalUnion("ReactionType", "type", data, reactionTypeVariants)
 }
@@ -136,7 +140,7 @@ var messageOriginVariants = map[string]func() MessageOrigin{
 	"channel":     func() MessageOrigin { return &MessageOriginChannel{} },
 }
 
-// unmarshalMessageOrigin Десериализация происхождения сообщения по полю type.
+// Десериализация происхождения сообщения по полю type.
 func unmarshalMessageOrigin(data []byte) (ret MessageOrigin, err error) {
 	return unmarshalUnion("MessageOrigin", "type", data, messageOriginVariants)
 }
@@ -158,7 +162,7 @@ var paidMediaVariants = map[string]func() PaidMedia{
 	"live_photo": func() PaidMedia { return &PaidMediaLivePhoto{} },
 }
 
-// unmarshalPaidMedia Десериализация купленного медиаконтента по полю type.
+// Десериализация купленного медиаконтента по полю type.
 func unmarshalPaidMedia(data []byte) (ret PaidMedia, err error) {
 	return unmarshalUnion("PaidMedia", "type", data, paidMediaVariants)
 }
@@ -178,7 +182,7 @@ var backgroundFillVariants = map[string]func() BackgroundFill{
 	"freeform_gradient": func() BackgroundFill { return &BackgroundFillFreeformGradient{} },
 }
 
-// unmarshalBackgroundFill Десериализация заливки фона по полю type.
+// Десериализация заливки фона по полю type.
 func unmarshalBackgroundFill(data []byte) (ret BackgroundFill, err error) {
 	return unmarshalUnion("BackgroundFill", "type", data, backgroundFillVariants)
 }
@@ -204,7 +208,7 @@ var backgroundTypeVariants = map[string]func() BackgroundType{
 	"chat_theme": func() BackgroundType { return &BackgroundTypeChatTheme{} },
 }
 
-// unmarshalBackgroundType Десериализация типа фона чата по полю type.
+// Десериализация типа фона чата по полю type.
 func unmarshalBackgroundType(data []byte) (ret BackgroundType, err error) {
 	return unmarshalUnion("BackgroundType", "type", data, backgroundTypeVariants)
 }
@@ -232,7 +236,7 @@ var botCommandScopeVariants = map[string]func() BotCommandScope{
 	"chat_member":             func() BotCommandScope { return &BotCommandScopeChatMember{} },
 }
 
-// unmarshalBotCommandScope Десериализация области действия команд по полю type.
+// Десериализация области действия команд по полю type.
 func unmarshalBotCommandScope(data []byte) (ret BotCommandScope, err error) {
 	return unmarshalUnion("BotCommandScope", "type", data, botCommandScopeVariants)
 }
@@ -319,7 +323,7 @@ var inlineQueryResultVariants = map[string]func() InlineQueryResult{
 	// Разбор кэшированных вариантов выполняется методом отправки в пакете bot.
 }
 
-// unmarshalInlineQueryResult Десериализация результата встроенного запроса по полю type.
+// Десериализация результата встроенного запроса по полю type.
 // Замечание: кэшированные варианты неотличимы по дискриминатору и разбираются
 // как соответствующие обычные варианты; для отправки используйте пакет bot.
 func unmarshalInlineQueryResult(data []byte) (ret InlineQueryResult, err error) {
@@ -357,7 +361,7 @@ var inputMediaVariants = map[string]func() InputMedia{
 	"sticker":    func() InputMedia { return &InputMediaSticker{} },
 }
 
-// unmarshalInputMedia Десериализация медиаконтента по полю type.
+// Десериализация медиаконтента по полю type.
 func unmarshalInputMedia(data []byte) (ret InputMedia, err error) {
 	return unmarshalUnion("InputMedia", "type", data, inputMediaVariants)
 }
@@ -375,7 +379,7 @@ var ownedGiftVariants = map[string]func() OwnedGift{
 	"unique":  func() OwnedGift { return &OwnedGiftUnique{} },
 }
 
-// unmarshalOwnedGift Десериализация подарка владельца по полю type.
+// Десериализация подарка владельца по полю type.
 func unmarshalOwnedGift(data []byte) (ret OwnedGift, err error) {
 	return unmarshalUnion("OwnedGift", "type", data, ownedGiftVariants)
 }
@@ -407,7 +411,7 @@ var transactionPartnerVariants = map[string]func() TransactionPartner{
 	"other":             func() TransactionPartner { return &TransactionPartnerOther{} },
 }
 
-// unmarshalTransactionPartner Десериализация партнёра транзакции по полю type.
+// Десериализация партнёра транзакции по полю type.
 func unmarshalTransactionPartner(data []byte) (ret TransactionPartner, err error) {
 	return unmarshalUnion("TransactionPartner", "type", data, transactionPartnerVariants)
 }
@@ -427,7 +431,7 @@ var menuButtonVariants = map[string]func() MenuButton{
 	"default":  func() MenuButton { return &MenuButtonDefault{} },
 }
 
-// unmarshalMenuButton Десериализация кнопки меню по полю type.
+// Десериализация кнопки меню по полю type.
 func unmarshalMenuButton(data []byte) (ret MenuButton, err error) {
 	return unmarshalUnion("MenuButton", "type", data, menuButtonVariants)
 }
@@ -447,7 +451,7 @@ var chatBoostSourceVariants = map[string]func() ChatBoostSource{
 	"giveaway":  func() ChatBoostSource { return &ChatBoostSourceGiveaway{} },
 }
 
-// unmarshalChatBoostSource Десериализация источника буста чата по полю source.
+// Десериализация источника буста чата по полю source.
 func unmarshalChatBoostSource(data []byte) (ret ChatBoostSource, err error) {
 	return unmarshalUnion("ChatBoostSource", "source", data, chatBoostSourceVariants)
 }
@@ -465,7 +469,7 @@ var inputStoryContentVariants = map[string]func() InputStoryContent{
 	"video": func() InputStoryContent { return &InputStoryContentVideo{} },
 }
 
-// unmarshalInputStoryContent Десериализация контента истории по полю type.
+// Десериализация контента истории по полю type.
 func unmarshalInputStoryContent(data []byte) (ret InputStoryContent, err error) {
 	return unmarshalUnion("InputStoryContent", "type", data, inputStoryContentVariants)
 }
@@ -483,7 +487,7 @@ var inputProfilePhotoVariants = map[string]func() InputProfilePhoto{
 	"animated": func() InputProfilePhoto { return &InputProfilePhotoAnimated{} },
 }
 
-// unmarshalInputProfilePhoto Десериализация фото профиля по полю type.
+// Десериализация фото профиля по полю type.
 func unmarshalInputProfilePhoto(data []byte) (ret InputProfilePhoto, err error) {
 	return unmarshalUnion("InputProfilePhoto", "type", data, inputProfilePhotoVariants)
 }
@@ -503,7 +507,7 @@ var inputPaidMediaVariants = map[string]func() InputPaidMedia{
 	"live_photo": func() InputPaidMedia { return &InputPaidMediaLivePhoto{} },
 }
 
-// unmarshalInputPaidMedia Десериализация платного медиаконтента по полю type.
+// Десериализация платного медиаконтента по полю type.
 func unmarshalInputPaidMedia(data []byte) (ret InputPaidMedia, err error) {
 	return unmarshalUnion("InputPaidMedia", "type", data, inputPaidMediaVariants)
 }
@@ -523,7 +527,7 @@ var revenueWithdrawalStateVariants = map[string]func() RevenueWithdrawalState{
 	"failed":    func() RevenueWithdrawalState { return &RevenueWithdrawalStateFailed{} },
 }
 
-// unmarshalRevenueWithdrawalState Десериализация состояния вывода дохода по полю type.
+// Десериализация состояния вывода дохода по полю type.
 func unmarshalRevenueWithdrawalState(data []byte) (ret RevenueWithdrawalState, err error) {
 	return unmarshalUnion("RevenueWithdrawalState", "type", data, revenueWithdrawalStateVariants)
 }
@@ -549,7 +553,7 @@ var storyAreaTypeVariants = map[string]func() StoryAreaType{
 	"unique_gift":        func() StoryAreaType { return &StoryAreaTypeUniqueGift{} },
 }
 
-// unmarshalStoryAreaType Десериализации области истории по полю type.
+// Десериализации области истории по полю type.
 func unmarshalStoryAreaType(data []byte) (ret StoryAreaType, err error) {
 	return unmarshalUnion("StoryAreaType", "type", data, storyAreaTypeVariants)
 }
@@ -665,7 +669,7 @@ var richTextVariants = map[string]func() RichText{
 	"reference_link":          func() RichText { return &RichTextReferenceLink{} },
 }
 
-// unmarshalRichText Десериализация форматированного текста паспорта по полю type.
+// Десериализация форматированного текста паспорта по полю type.
 func unmarshalRichText(data []byte) (ret RichText, err error) {
 	return unmarshalUnion("RichText", "type", data, richTextVariants)
 }
@@ -754,7 +758,7 @@ var richBlockVariants = map[string]func() RichBlock{
 // RichBlock Блок форматированного текста паспорта — union-тип с дискриминацией по полю type.
 type RichBlock interface{ richBlockUnion() }
 
-// unmarshalRichBlock Десериализация блока форматированного текста по полю type.
+// Десериализация блока форматированного текста по полю type.
 func unmarshalRichBlock(data []byte) (ret RichBlock, err error) {
 	return unmarshalUnion("RichBlock", "type", data, richBlockVariants)
 }
@@ -842,7 +846,7 @@ var inputRichBlockVariants = map[string]func() InputRichBlock{
 	"thinking":                func() InputRichBlock { return &InputRichBlockThinking{} },
 }
 
-// unmarshalInputRichBlock Десериализация блока для отправки по полю type.
+// Десериализация блока для отправки по полю type.
 func unmarshalInputRichBlock(data []byte) (ret InputRichBlock, err error) {
 	return unmarshalUnion("InputRichBlock", "type", data, inputRichBlockVariants)
 }
@@ -862,7 +866,7 @@ var widgetQueryTypeVariants = map[string]func() WidgetQueryType{
 	"sent_transaction": func() WidgetQueryType { return &WidgetQueryTypeSentTransaction{} },
 }
 
-// unmarshalWidgetQueryType Десериализация типа виджет-запроса по полю type.
+// Десериализация типа виджет-запроса по полю type.
 func unmarshalWidgetQueryType(data []byte) (ret WidgetQueryType, err error) {
 	return unmarshalUnion("WidgetQueryType", "type", data, widgetQueryTypeVariants)
 }
@@ -882,7 +886,7 @@ var chatShareThemeVariants = map[string]func() ChatShareTheme{
 	"unique_gift": func() ChatShareTheme { return &ChatShareThemeUniqueGift{} },
 }
 
-// unmarshalChatShareTheme Десериализация темы оформления чата по полю type.
+// Десериализация темы оформления чата по полю type.
 func unmarshalChatShareTheme(data []byte) (ret ChatShareTheme, err error) {
 	return unmarshalUnion("ChatShareTheme", "type", data, chatShareThemeVariants)
 }
@@ -900,7 +904,7 @@ var emojiTypeVariants = map[string]func() EmojiType{
 	"custom_emoji": func() EmojiType { return &EmojiTypeCustomEmoji{} },
 }
 
-// unmarshalEmojiType Десериализация типа эмодзи по полю type.
+// Десериализация типа эмодзи по полю type.
 func unmarshalEmojiType(data []byte) (ret EmojiType, err error) {
 	return unmarshalUnion("EmojiType", "type", data, emojiTypeVariants)
 }
@@ -925,7 +929,7 @@ var inputMessageContentRules = []unionKeyRule[InputMessageContent]{
 	{key: "phone_number", create: func() InputMessageContent { return &InputContactMessageContent{} }},
 }
 
-// unmarshalInputMessageContent Десериализация содержимого сообщения по наличию ключей.
+// Десериализация содержимого сообщения по наличию ключей.
 func unmarshalInputMessageContent(data []byte) (ret InputMessageContent, err error) {
 	return unmarshalUnionByKey("InputMessageContent", data, inputMessageContentRules)
 }
@@ -959,7 +963,7 @@ var passportElementErrorRules = []unionKeyRule[PassportElementError]{
 	{key: "file_path", create: func() PassportElementError { return &PassportElementErrorFile{} }},
 }
 
-// unmarshalPassportElementError Десериализация ошибки элемента паспорта по ключам.
+// Десериализация ошибки элемента паспорта по ключам.
 func unmarshalPassportElementError(data []byte) (ret PassportElementError, err error) {
 	return unmarshalUnionByKey("PassportElementError", data, passportElementErrorRules)
 }
@@ -982,7 +986,7 @@ var replyMarkupRules = []unionKeyRule[ReplyMarkup]{
 	{key: "force_reply", create: func() ReplyMarkup { return &ForceReply{} }},
 }
 
-// unmarshalReplyMarkup Десериализация опций интерфейса сообщения по наличию ключей.
+// Десериализация опций интерфейса сообщения по наличию ключей.
 func unmarshalReplyMarkup(data []byte) (ret ReplyMarkup, err error) {
 	return unmarshalUnionByKey("ReplyMarkup", data, replyMarkupRules)
 }
@@ -997,7 +1001,7 @@ type MaybeInaccessibleMessage interface{ maybeInaccessibleMessageUnion() }
 func (Message) maybeInaccessibleMessageUnion()             {}
 func (InaccessibleMessage) maybeInaccessibleMessageUnion() {}
 
-// unmarshalMaybeInaccessibleMessage Десериализация сообщения: дата 0 означает недоступное сообщение.
+// Десериализация сообщения: дата 0 означает недоступное сообщение.
 func unmarshalMaybeInaccessibleMessage(data []byte) (ret MaybeInaccessibleMessage, err error) {
 	var (
 		probe struct {

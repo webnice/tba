@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// writeSchema Записывает JSON-схему в файл.
+// Записывает JSON-схему в файл.
 func writeSchema(path string, doc *schema) (err error) {
 	const (
 		tplMarshal = "маршалинг схемы: %w"
@@ -45,7 +45,7 @@ func writeSchema(path string, doc *schema) (err error) {
 	return
 }
 
-// writeRegistry Записывает человекочитаемый реестр структур в файл.
+// Записывает человекочитаемый реестр структур в файл.
 func writeRegistry(path string, doc *schema, rep *report) (err error) {
 	const (
 		tplWrite = "запись файла реестра: %w"
@@ -173,7 +173,7 @@ func buildRegistry(doc *schema, rep *report) (text string) {
 	return
 }
 
-// escCell Экранирует ячейку Markdown-таблицы.
+// Экранирует ячейку Markdown-таблицы.
 func escCell(s string) (out string) {
 	out = strings.ReplaceAll(s, "|", "\\|")
 	out = strings.ReplaceAll(out, "\n", " ")

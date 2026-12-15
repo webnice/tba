@@ -4,7 +4,7 @@ import (
 	"strings"
 )
 
-// parseEntities Разбирает документ на черновики сущностей и список пропущенных подсекций.
+// Разбирает документ на черновики сущностей и список пропущенных подсекций.
 func parseEntities(text string) (ents []entity, skipped []string) {
 	var (
 		section   string
@@ -129,7 +129,7 @@ func parseEntities(text string) (ents []entity, skipped []string) {
 	return
 }
 
-// splitRow Разбивает одну логическую строку таблицы на ячейки.
+// Разбивает одну логическую строку таблицы на ячейки.
 func splitRow(row string) (cells []string) {
 	var (
 		parts []string
@@ -144,7 +144,7 @@ func splitRow(row string) (cells []string) {
 	return
 }
 
-// buildSchema Собирает схему из черновиков сущностей.
+// Собирает схему из черновиков сущностей.
 func buildSchema(ents []entity, version string, generated string, srcPath string) (doc *schema) {
 	var (
 		typeNames map[string]bool
@@ -197,7 +197,7 @@ func buildSchema(ents []entity, version string, generated string, srcPath string
 	return
 }
 
-// buildType Собирает описание типа из черновика сущности.
+// Собирает описание типа из черновика сущности.
 func buildType(ent entity, typeNames map[string]bool, doc *schema) (td typeDef) {
 	var (
 		fd  fieldDef
@@ -221,7 +221,7 @@ func buildType(ent entity, typeNames map[string]bool, doc *schema) (td typeDef) 
 	return
 }
 
-// buildMethod Собирает описание метода из черновика сущности.
+// Собирает описание метода из черновика сущности.
 func buildMethod(ent entity, typeNames map[string]bool, doc *schema) (m method) {
 	var (
 		fd  fieldDef
@@ -256,7 +256,7 @@ func buildMethod(ent entity, typeNames map[string]bool, doc *schema) (m method) 
 	return
 }
 
-// buildField Собирает описание одного поля или параметра.
+// Собирает описание одного поля или параметра.
 func buildField(name string, apiType string, description string, required bool, context string, typeNames map[string]bool, doc *schema) (fd fieldDef) {
 	var (
 		goType  string
@@ -292,14 +292,14 @@ func buildField(name string, apiType string, description string, required bool, 
 	return
 }
 
-// isOptional Проверяет префикс необязательности в описании поля типа.
+// Проверяет префикс необязательности в описании поля типа.
 func isOptional(description string) (opt bool) {
 	opt = strings.HasPrefix(strings.TrimSpace(description), "Optional")
 
 	return
 }
 
-// truncate Обрезает строку до заданной длины в рунах.
+// Обрезает строку до заданной длины в рунах.
 func truncate(s string, max int) (out string) {
 	var (
 		runes []rune
@@ -333,7 +333,7 @@ var dateFieldNames = map[string]bool{
 	"next_date":   true,
 }
 
-// mapType Преобразует тип API в тип Go и список ссылок на типы.
+// Преобразует тип API в тип Go и список ссылок на типы.
 func mapType(fieldName string, apiType string, typeNames map[string]bool) (goType string, refs []string, unknown bool) {
 	var (
 		s       string
@@ -386,7 +386,7 @@ func mapType(fieldName string, apiType string, typeNames map[string]bool) (goTyp
 	return
 }
 
-// mapSingle Преобразует одиночный (не составной) тип API.
+// Преобразует одиночный (не составной) тип API.
 func mapSingle(fieldName string, apiType string, typeNames map[string]bool) (goType string, refs []string, unknown bool) {
 	switch apiType {
 	case "String":
@@ -421,7 +421,7 @@ func mapSingle(fieldName string, apiType string, typeNames map[string]bool) (goT
 	return
 }
 
-// splitUnion Разбивает составной тип на части объединения.
+// Разбивает составной тип на части объединения.
 func splitUnion(s string) (parts []string) {
 	var (
 		rest  string
@@ -447,14 +447,14 @@ func splitUnion(s string) (parts []string) {
 	return
 }
 
-// normalizeSpaces Схлопывает пробелы в строке типа.
+// Схлопывает пробелы в строке типа.
 func normalizeSpaces(s string) (out string) {
 	out = strings.Join(strings.Fields(strings.TrimSpace(s)), " ")
 
 	return
 }
 
-// containsStr Проверяет наличие строки в списке.
+// Проверяет наличие строки в списке.
 func containsStr(list []string, v string) (ok bool) {
 	var item string
 
@@ -469,7 +469,7 @@ func containsStr(list []string, v string) (ok bool) {
 	return
 }
 
-// appendRefs Добавляет ссылки без дубликатов с сохранением порядка.
+// Добавляет ссылки без дубликатов с сохранением порядка.
 func appendRefs(list []string, add []string) (out []string) {
 	var item string
 
@@ -483,7 +483,7 @@ func appendRefs(list []string, add []string) (out []string) {
 	return
 }
 
-// parseReturns Извлекает возвращаемое значение метода из первого абзаца.
+// Извлекает возвращаемое значение метода из первого абзаца.
 func parseReturns(paragraph string, typeNames map[string]bool) (ret string) {
 	var (
 		candidates []int
@@ -555,7 +555,7 @@ func parseReturns(paragraph string, typeNames map[string]bool) (ret string) {
 	return
 }
 
-// findTypeNames Ищет имена известных типов в тексте в порядке появления.
+// Ищет имена известных типов в тексте в порядке появления.
 func findTypeNames(text string, typeNames map[string]bool) (found []string) {
 	var (
 		name string
@@ -576,7 +576,7 @@ func findTypeNames(text string, typeNames map[string]bool) (found []string) {
 	return
 }
 
-// indexWord Ищет слово в тексте с границами слов.
+// Ищет слово в тексте с границами слов.
 func indexWord(text string, word string) (idx int) {
 	var (
 		from int
@@ -607,14 +607,14 @@ func indexWord(text string, word string) (idx int) {
 	return
 }
 
-// isWordByte Проверяет, является ли байт частью слова.
+// Проверяет, является ли байт частью слова.
 func isWordByte(b byte) (ok bool) {
 	ok = b == '_' || b >= '0' && b <= '9' || b >= 'A' && b <= 'Z' || b >= 'a' && b <= 'z'
 
 	return
 }
 
-// indexOfStr Ищет строку в списке.
+// Ищет строку в списке.
 func indexOfStr(list []string, v string) (idx int) {
 	var (
 		i int
@@ -632,7 +632,7 @@ func indexOfStr(list []string, v string) (idx int) {
 	return
 }
 
-// sortByPos Сортирует имена типов по позиции первого вхождения в текст.
+// Сортирует имена типов по позиции первого вхождения в текст.
 func sortByPos(text string, names []string) {
 	var (
 		i   int

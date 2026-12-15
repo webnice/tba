@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// schema Документ машиночитаемой схемы Bot API.
+// Документ машиночитаемой схемы Bot API.
 type schema struct {
 	Version   string    `json:"version"`
 	Generated string    `json:"generated"`
@@ -20,7 +20,7 @@ type schema struct {
 	Review    []review  `json:"review"`
 }
 
-// typeDef Описание одного типа Bot API.
+// Описание одного типа Bot API.
 type typeDef struct {
 	Name        string     `json:"name"`
 	Section     string     `json:"section"`
@@ -28,7 +28,7 @@ type typeDef struct {
 	Fields      []fieldDef `json:"fields"`
 }
 
-// method Описание одного метода Bot API.
+// Описание одного метода Bot API.
 type method struct {
 	Name        string     `json:"name"`
 	Section     string     `json:"section"`
@@ -37,7 +37,7 @@ type method struct {
 	Params      []fieldDef `json:"params"`
 }
 
-// fieldDef Описание одного поля типа или параметра метода.
+// Описание одного поля типа или параметра метода.
 type fieldDef struct {
 	Name        string   `json:"name"`
 	ApiType     string   `json:"apiType"`
@@ -47,14 +47,14 @@ type fieldDef struct {
 	TypesRef    []string `json:"typesRef,omitempty"`
 }
 
-// review Запись ручной проверки.
+// Запись ручной проверки.
 type review struct {
 	Kind    string `json:"kind"`
 	Context string `json:"context"`
 	Detail  string `json:"detail"`
 }
 
-// entity Черновик одной сущности из документа.
+// Черновик одной сущности из документа.
 type entity struct {
 	name      string
 	section   string
@@ -64,7 +64,7 @@ type entity struct {
 	kind      string
 }
 
-// main Точка входа генератора.
+// Точка входа генератора.
 func main() {
 	const (
 		tplUsage = "Использование: api2schema -src <api.txt> -schema-out <файл> -registry-out <файл> [-raw-out <файл>] [-translate <файл>] [-report-out <файл>] [-version 10.5] [-generated 2026-12-15]\n"
@@ -142,7 +142,7 @@ func main() {
 	}
 }
 
-// generate Читает документ и строит схему с отчётом.
+// Читает документ и строит схему с отчётом.
 func generate(srcPath string, version string, generated string) (doc *schema, rep *report, err error) {
 	const (
 		tplRead = "чтение исходного файла: %w"
@@ -164,7 +164,7 @@ func generate(srcPath string, version string, generated string) (doc *schema, re
 	return
 }
 
-// loadTranslate Читает каталог переводов; отсутствующий файл — пустой каталог.
+// Читает каталог переводов; отсутствующий файл — пустой каталог.
 func loadTranslate(path string) (cat map[string]string, err error) {
 	const (
 		tplRead  = "чтение каталога переводов: %w"
@@ -203,7 +203,7 @@ func loadTranslate(path string) (cat map[string]string, err error) {
 	return
 }
 
-// applyTranslate Подставляет переводы описаний и собирает статистику каталога.
+// Подставляет переводы описаний и собирает статистику каталога.
 func applyTranslate(doc *schema, cat map[string]string, rep *report) {
 	var (
 		seen map[string]bool
@@ -232,7 +232,7 @@ func applyTranslate(doc *schema, cat map[string]string, rep *report) {
 	}
 }
 
-// joinDesc Возвращает перевод описания или исходный текст и обновляет статистику.
+// Возвращает перевод описания или исходный текст и обновляет статистику.
 func joinDesc(desc string, cat map[string]string, seen map[string]bool, rep *report) (out string) {
 	out = desc
 	key := normalizeSpaces(desc)
@@ -256,7 +256,7 @@ func joinDesc(desc string, cat map[string]string, seen map[string]bool, rep *rep
 	return
 }
 
-// report Данные отчёта генерации.
+// Данные отчёта генерации.
 type report struct {
 	skipped      []string
 	noTable      []string
@@ -267,13 +267,13 @@ type report struct {
 	trMissing    []string
 }
 
-// topField Повторяющийся блок полей метода.
+// Повторяющийся блок полей метода.
 type topField struct {
 	key   string
 	count int
 }
 
-// buildReportData Собирает данные отчёта из готовой схемы.
+// Собирает данные отчёта из готовой схемы.
 func buildReportData(doc *schema, skipped []string) (rep *report) {
 	var (
 		counts map[string]int
@@ -328,7 +328,7 @@ func buildReportData(doc *schema, skipped []string) (rep *report) {
 	return
 }
 
-// buildReport Формирует текстовый отчёт; limit > 0 ограничивает список недостающих переводов.
+// Формирует текстовый отчёт; limit > 0 ограничивает список недостающих переводов.
 func buildReport(doc *schema, rep *report, limit int) (text string) {
 	const (
 		tplHead   = "api2schema: версия %s, сгенерировано %s\n"
@@ -389,7 +389,7 @@ func buildReport(doc *schema, rep *report, limit int) (text string) {
 	return
 }
 
-// boolStr Преобразует обязательность в строку для ключей блоков.
+// Преобразует обязательность в строку для ключей блоков.
 func boolStr(v bool) (s string) {
 	if v {
 		s = "Yes"
