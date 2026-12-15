@@ -200,6 +200,8 @@ type ChatBackground struct {
 }
 
 // UnmarshalJSON Десериализация объекта ChatBackground с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (cb *ChatBackground) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatBackground: не удалось разобрать union-поле %s: %v."
 	type chatBackgroundAlias ChatBackground

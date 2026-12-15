@@ -601,9 +601,13 @@ func (RichBlockDocument) richBlockUnion()                 {}
 func (RichBlockPhoto) richBlockUnion()                    {}
 func (RichBlockVideo) richBlockUnion()                    {}
 func (RichBlockVoiceNote) richBlockUnion()                {}
-func (RichBlockThinking) richBlockUnion()                 {}
+
+//goland:noinspection DuplicatedCode
+func (RichBlockThinking) richBlockUnion() {}
 
 // richBlockVariants Таблица вариантов блока форматированного текста по полю type.
+//
+//goland:noinspection DuplicatedCode
 var richBlockVariants = map[string]func() RichBlock{
 	"paragraph":               func() RichBlock { return &RichBlockParagraph{} },
 	"heading":                 func() RichBlock { return &RichBlockSectionHeading{} },
@@ -666,9 +670,13 @@ func (InputRichBlockDocument) inputRichBlockUnion()                 {}
 func (InputRichBlockPhoto) inputRichBlockUnion()                    {}
 func (InputRichBlockVideo) inputRichBlockUnion()                    {}
 func (InputRichBlockVoiceNote) inputRichBlockUnion()                {}
-func (InputRichBlockThinking) inputRichBlockUnion()                 {}
+
+//goland:noinspection DuplicatedCode
+func (InputRichBlockThinking) inputRichBlockUnion() {}
 
 // inputRichBlockVariants Таблица вариантов блока для отправки по значению поля type.
+//
+//goland:noinspection DuplicatedCode
 var inputRichBlockVariants = map[string]func() InputRichBlock{
 	"paragraph":               func() InputRichBlock { return &InputRichBlockParagraph{} },
 	"heading":                 func() InputRichBlock { return &InputRichBlockSectionHeading{} },

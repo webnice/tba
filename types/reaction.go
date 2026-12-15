@@ -36,6 +36,8 @@ type ReactionCount struct {
 }
 
 // UnmarshalJSON Десериализация объекта ReactionCount с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (rc *ReactionCount) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ReactionCount: не удалось разобрать union-поле %s: %v."
 	type reactionCountAlias ReactionCount

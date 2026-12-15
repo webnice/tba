@@ -14,6 +14,8 @@ type RichMessage struct {
 }
 
 // UnmarshalJSON Десериализация объекта RichMessage с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (rm *RichMessage) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichMessage: не удалось разобрать union-поле %s: %v."
 	type richMessageAlias RichMessage
@@ -58,6 +60,8 @@ type InputRichMessage struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichMessage с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irm *InputRichMessage) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichMessage: не удалось разобрать union-поле %s: %v."
 	type inputRichMessageAlias InputRichMessage
@@ -143,6 +147,8 @@ type RichMessageButton struct {
 }
 
 // UnmarshalJSON Десериализация объекта RichMessageButton с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (rmb *RichMessageButton) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "RichMessageButton: не удалось разобрать union-поле %s: %v."
 	type richMessageButtonAlias RichMessageButton
@@ -246,6 +252,8 @@ type WidgetQuery struct {
 }
 
 // UnmarshalJSON Десериализация объекта WidgetQuery с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (wq *WidgetQuery) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "WidgetQuery: не удалось разобрать union-поле %s: %v."
 	type widgetQueryAlias WidgetQuery
@@ -283,6 +291,8 @@ type SharedWidgetQuery struct {
 }
 
 // UnmarshalJSON Десериализация объекта SharedWidgetQuery с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (swq *SharedWidgetQuery) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "SharedWidgetQuery: не удалось разобрать union-поле %s: %v."
 	type sharedWidgetQueryAlias SharedWidgetQuery

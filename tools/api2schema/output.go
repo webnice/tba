@@ -76,6 +76,8 @@ func writeRegistry(path string, doc *schema, rep *report) (err error) {
 }
 
 // buildRegistry Формирует текст реестра структур.
+//
+//goland:noinspection DuplicatedCode
 func buildRegistry(doc *schema, rep *report) (text string) {
 	const (
 		tplTitle   = "# Реестр структур Bot API %s\n\n"

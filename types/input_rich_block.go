@@ -14,6 +14,8 @@ type InputRichBlockParagraph struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockParagraph с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbp *InputRichBlockParagraph) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockParagraph: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockParagraphAlias InputRichBlockParagraph
@@ -47,6 +49,8 @@ type InputRichBlockSectionHeading struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockSectionHeading с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbsh *InputRichBlockSectionHeading) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockSectionHeading: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockSectionHeadingAlias InputRichBlockSectionHeading
@@ -80,6 +84,8 @@ type InputRichBlockPreformatted struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockPreformatted с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbpre *InputRichBlockPreformatted) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockPreformatted: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockPreformattedAlias InputRichBlockPreformatted
@@ -111,6 +117,8 @@ type InputRichBlockFooter struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockFooter с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbf *InputRichBlockFooter) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockFooter: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockFooterAlias InputRichBlockFooter
@@ -174,6 +182,8 @@ type InputRichBlockBlockQuotation struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockBlockQuotation с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbbq *InputRichBlockBlockQuotation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockBlockQuotation: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockBlockQuotationAlias InputRichBlockBlockQuotation
@@ -219,6 +229,8 @@ type InputRichBlockExpandableBlockQuotation struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockExpandableBlockQuotation с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbebq *InputRichBlockExpandableBlockQuotation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockExpandableBlockQuotation: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockExpandableBlockQuotationAlias InputRichBlockExpandableBlockQuotation
@@ -264,6 +276,8 @@ type InputRichBlockPullQuotation struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockPullQuotation с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbpq *InputRichBlockPullQuotation) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockPullQuotation: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockPullQuotationAlias InputRichBlockPullQuotation
@@ -304,6 +318,8 @@ type InputRichBlockCollage struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockCollage с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbcol *InputRichBlockCollage) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockCollage: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockCollageAlias InputRichBlockCollage
@@ -342,6 +358,8 @@ type InputRichBlockSlideshow struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockSlideshow с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbs *InputRichBlockSlideshow) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockSlideshow: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockSlideshowAlias InputRichBlockSlideshow
@@ -386,6 +404,8 @@ type InputRichBlockTable struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockTable с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbt *InputRichBlockTable) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockTable: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockTableAlias InputRichBlockTable
@@ -421,6 +441,8 @@ type InputRichBlockDetails struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockDetails с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbdet *InputRichBlockDetails) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockDetails: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockDetailsAlias InputRichBlockDetails
@@ -550,6 +572,8 @@ type InputRichBlockThinking struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockThinking с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irbth *InputRichBlockThinking) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockThinking: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockThinkingAlias InputRichBlockThinking
@@ -587,6 +611,8 @@ type InputRichBlockListItem struct {
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockListItem с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (irli *InputRichBlockListItem) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "InputRichBlockListItem: не удалось разобрать union-поле %s: %v."
 	type inputRichBlockListItemAlias InputRichBlockListItem

@@ -769,6 +769,8 @@ func (cbq *CallbackQuery) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта ChatBoost с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (cb *ChatBoost) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatBoost: не удалось разобрать union-поле %s: %v."
 	type chatBoostAlias ChatBoost
@@ -792,6 +794,8 @@ func (cb *ChatBoost) UnmarshalJSON(data []byte) (err error) {
 }
 
 // UnmarshalJSON Десериализация объекта ChatBoostRemoved с union-полями.
+//
+//goland:noinspection DuplicatedCode
 func (cbr *ChatBoostRemoved) UnmarshalJSON(data []byte) (err error) {
 	const errTemplate = "ChatBoostRemoved: не удалось разобрать union-поле %s: %v."
 	type chatBoostRemovedAlias ChatBoostRemoved
