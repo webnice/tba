@@ -184,8 +184,6 @@ func floodRetryAfter(resp *http.Response, apiErr *Error) (ret time.Duration) {
 	)
 
 	if raw = resp.Header.Get(dic.Header().RetryAfter.String()); raw != "" {
-		// TODO: после появления в webnice/transport конструктора Response из
-		// готового *http.Response перейти на response.RetryAfter().
 		if sec, err = strconv.ParseInt(raw, 10, 64); err == nil {
 			ret = time.Duration(sec) * time.Second
 		}
