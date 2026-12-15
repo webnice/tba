@@ -10831,16 +10831,22 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "thumbnail",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": false,
-          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai"
+          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "caption",
@@ -10918,16 +10924,22 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "thumbnail",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": false,
-          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai"
+          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "caption",
@@ -10991,16 +11003,22 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "thumbnail",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": false,
-          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai"
+          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "caption",
@@ -11071,9 +11089,12 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Видео живого фото для отправки. Передайте file_id, чтобы отправить файл, существующий на серверах Telegram (рекомендуется), или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл с помощью multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее см. в разделе «Отправка файлов » . Отправка живых фотографий по URL cu"
+          "description": "Видео живого фото для отправки. Передайте file_id, чтобы отправить файл, существующий на серверах Telegram (рекомендуется), или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл с помощью multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее см. в разделе «Отправка файлов » . Отправка живых фотографий по URL cu",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "photo",
@@ -11172,9 +11193,12 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "caption",
@@ -11231,9 +11255,12 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил стикер .WEBP из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый стикер .WEBP, .TGS или .WEBM через multipart/form-data под именем \u003cfile_attach_name"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил стикер .WEBP из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый стикер .WEBP, .TGS или .WEBM через multipart/form-data под именем \u003cfile_attach_name",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "emoji",
@@ -11329,16 +11356,22 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "thumbnail",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": false,
-          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai"
+          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "cover",
@@ -11437,9 +11470,12 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "caption",
@@ -11501,9 +11537,12 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Видео живого фото для отправки. Передайте file_id, чтобы отправить файл, существующий на серверах Telegram (рекомендуется), или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл с помощью multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее см. в разделе «Отправка файлов » . Отправка живых фотографий по URL cu"
+          "description": "Видео живого фото для отправки. Передайте file_id, чтобы отправить файл, существующий на серверах Telegram (рекомендуется), или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл с помощью multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее см. в разделе «Отправка файлов » . Отправка живых фотографий по URL cu",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "photo",
@@ -11529,9 +11568,12 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         }
       ]
     },
@@ -11550,16 +11592,22 @@
         {
           "name": "media",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке"
+          "description": "Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах Telegram (рекомендуется), передайте HTTP URL, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data под именем \u003cfile_attach_name\u003e. Подробнее об отправке",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "thumbnail",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": false,
-          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai"
+          "description": "Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла поддерживается на стороне сервера. Миниатюра должна быть в формате JPEG и размером менее 200 КБ. Ширина и высота миниатюры не должны превышать 320. Игнорируется, если файл не загружается с использованием multipart/form-data. Thumbnai",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "cover",
@@ -11941,9 +11989,12 @@
         {
           "name": "sticker",
           "apiType": "String",
-          "goType": "string",
+          "goType": "File",
           "required": true,
-          "description": "Добавленный стикер. Передайте file_id строкой, чтобы отправить файл, уже существующий на серверах Telegram, передайте HTTP URL строкой, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data с именем \u003cfile_attach_name\u003e. Ani"
+          "description": "Добавленный стикер. Передайте file_id строкой, чтобы отправить файл, уже существующий на серверах Telegram, передайте HTTP URL строкой, чтобы Telegram получил файл из интернета, или передайте “attach://\u003cfile_attach_name\u003e”, чтобы загрузить новый файл через multipart/form-data с именем \u003cfile_attach_name\u003e. Ani",
+          "typesRef": [
+            "File"
+          ]
         },
         {
           "name": "format",

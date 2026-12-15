@@ -63,7 +63,7 @@ type MaskPosition struct {
 // InputSticker Этот объект описывает стикер для добавления в набор стикеров.
 type InputSticker struct {
 	// Sticker Добавленный стикер. Передайте file_id строкой, чтобы отправить файл, уже существующий на серверах Telegram, передайте HTTP URL строкой, чтобы.
-	Sticker string `json:"sticker"`
+	Sticker File `json:"sticker"`
 	// Format Формат добавленного стикера; должен быть одним из: “static” для изображения .WEBP или .PNG, “animated” для анимации .TGS, “video” для видео .WEBM.
 	Format string `json:"format"`
 	// EmojiList Список из 1–20 эмодзи, связанных со стикером.

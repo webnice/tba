@@ -31,6 +31,8 @@ func (api *API) GetUpdates(req GetUpdatesRequest) (ret []types.Update, err error
 type SetWebhookRequest struct {
 	// URL HTTPS-адрес для доставки обновлений; пустая строка отключает webhook.
 	URL string `json:"url"`
+	// Certificate Открытый сертификат собственного сервера для проверки webhook.
+	Certificate *types.File `json:"certificate,omitempty"`
 	// IPAddress Фиксированный IP-адрес для доставки обновлений вместо резолва адреса из URL.
 	IPAddress *string `json:"ip_address,omitempty"`
 	// MaxConnections Максимальное число одновременных HTTPS-соединений для доставки обновлений, 1-100.

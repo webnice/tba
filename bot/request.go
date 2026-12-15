@@ -41,14 +41,24 @@ type requestValidator interface {
 	Validate() (err error)
 }
 
+// requestPayload Тело запроса и служебные данные для HTTP-вызова.
+type requestPayload struct {
+	// body Тело запроса.
+	body io.Reader
+	// contentType Тип содержимого тела.
+	contentType string
+	// chatID Идентификатор чата из параметров для лимитера отправки.
+	chatID string
+}
+
 // doRequest Выполнение вызова метода API: валидация, кодирование параметров,
 // лимитер отправки, повторы сетевых ошибок и ожидание лимита частоты.
 // Результат успешного вызова декодируется в ret; ret nil — вызов без результата.
 func (api *API) doRequest(ctx context.Context, method string, req any, ret any) (err error) {
 	var (
-		values url.Values
-		verr   error
-		end    bool
+		payload requestPayload
+		verr    error
+		end     bool
 	)
 
 	if ctx == nil {
@@ -62,27 +72,52 @@ func (api *API) doRequest(ctx context.Context, method string, req any, ret any) 
 				return
 			}
 		}
-		if values, err = api.encode(req); err != nil {
+		if payload, err = api.encodePayload(req); err != nil {
 			return
 		}
 	}
 	// Проактивное ограничение скорости отправки.
 	if api.limiter != nil {
-		if err = api.limiter.Wait(ctx, values.Get(paramChatID)); err != nil {
+		if err = api.limiter.Wait(ctx, payload.chatID); err != nil {
 			return
 		}
 	}
 	// Цикл попыток вызова с обработкой сетевых сбоев и лимита частоты.
 	for n := 0; !end; n++ {
-		end, err = api.attempt(ctx, method, values, ret, n)
+		end, err = api.attempt(ctx, method, payload, ret, n)
 	}
+
+	return
+}
+
+// encodePayload Кодирование запроса: multipart/form-data при наличии файлов
+// с содержимым, иначе application/x-www-form-urlencoded.
+func (api *API) encodePayload(req any) (ret requestPayload, err error) {
+	var (
+		values url.Values
+		body   *bytes.Buffer
+	)
+
+	if hasUpload(reflect.ValueOf(req)) {
+		if body, ret.contentType, err = api.encodeMultipart(req); err != nil {
+			return
+		}
+		ret.body = body
+		return
+	}
+	if values, err = api.encode(req); err != nil {
+		return
+	}
+	ret.body = strings.NewReader(values.Encode())
+	ret.contentType = contentTypeForm
+	ret.chatID = values.Get(paramChatID)
 
 	return
 }
 
 // attempt Одна попытка вызова метода API. Возвращает флаг завершения цикла
 // попыток и ошибку попытки; при повторе флаг завершения снят.
-func (api *API) attempt(ctx context.Context, method string, values url.Values, ret any, n int) (end bool, err error) {
+func (api *API) attempt(ctx context.Context, method string, payload requestPayload, ret any, n int) (end bool, err error) {
 	var (
 		request *http.Request
 		resp    *http.Response
@@ -91,11 +126,11 @@ func (api *API) attempt(ctx context.Context, method string, values url.Values, r
 		verr    error
 	)
 
-	if request, err = http.NewRequestWithContext(ctx, http.MethodPost, api.methodURL(method), strings.NewReader(values.Encode())); err != nil {
+	if request, err = http.NewRequestWithContext(ctx, http.MethodPost, api.methodURL(method), payload.body); err != nil {
 		end = true
 		return
 	}
-	request.Header.Set("Content-Type", contentTypeForm)
+	request.Header.Set("Content-Type", payload.contentType)
 	// Выполнение HTTP-вызова.
 	if resp, err = api.client.Do(request); err != nil {
 		// Сетевая ошибка: повтор с экспоненциальной задержкой, если включён.
@@ -236,7 +271,7 @@ func drainAndClose(body io.ReadCloser) {
 // encode Кодирование request-структуры в параметры вызова: скаляры — строки,
 // объекты и списки — сериализованный JSON, даты — unixtime.
 //
-//goland:noinspection GoErrorStringFormat
+//goland:noinspection GoErrorStringFormat,DuplicatedCode
 func (api *API) encode(req any) (ret url.Values, err error) {
 	var (
 		rv    reflect.Value
@@ -323,6 +358,8 @@ func encodeValue(rv reflect.Value) (ret string, err error) {
 			return
 		}
 		ret = strconv.FormatInt(v.ID, 10)
+	case types.File:
+		ret = v.Value()
 	default:
 		// Остальные типы — объекты, списки, карты — сериализуются в JSON.
 		if data, err = json.Marshal(rv.Interface()); err != nil {

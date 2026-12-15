@@ -403,9 +403,9 @@ type InputMediaAnimation struct {
 	// Type Тип медиа, должно быть animation.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Thumbnail Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла.
-	Thumbnail string `json:"thumbnail,omitempty"`
+	Thumbnail File `json:"thumbnail,omitempty"`
 	// Caption Подпись анимации для отправки, 0–1024 символов после разбора сущностей.
 	Caption string `json:"caption,omitempty"`
 	// ParseMode Режим разбора сущностей в подписи анимации. Подробнее см. параметры форматирования.
@@ -429,9 +429,9 @@ type InputMediaAudio struct {
 	// Type Тип медиа, должно быть audio.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Thumbnail Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла.
-	Thumbnail string `json:"thumbnail,omitempty"`
+	Thumbnail File `json:"thumbnail,omitempty"`
 	// Caption Подпись аудио для отправки, 0–1024 символов после разбора сущностей.
 	Caption string `json:"caption,omitempty"`
 	// ParseMode Режим разбора сущностей в подписи аудио. Подробнее см. параметры форматирования.
@@ -451,9 +451,9 @@ type InputMediaDocument struct {
 	// Type Тип медиа, должно быть document.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Thumbnail Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла.
-	Thumbnail string `json:"thumbnail,omitempty"`
+	Thumbnail File `json:"thumbnail,omitempty"`
 	// Caption Подпись документа для отправки, 0–1024 символов после разбора сущностей.
 	Caption string `json:"caption,omitempty"`
 	// ParseMode Режим разбора сущностей в подписи документа. Подробнее см. параметры форматирования.
@@ -477,7 +477,7 @@ type InputMediaLivePhoto struct {
 	// Type Тип медиа, должно быть live_photo.
 	Type string `json:"type"`
 	// Media Видео живого фото для отправки. Передайте file_id, чтобы отправить файл, существующий на.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Photo Статичное фото для отправки. Передайте file_id, чтобы отправить файл, существующий на.
 	Photo string `json:"photo"`
 	// Caption Подпись живого фото для отправки, 0–1024 символов после разбора сущностей.
@@ -509,7 +509,7 @@ type InputMediaPhoto struct {
 	// Type Тип медиа, должно быть photo.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Caption Подпись фотографии для отправки, 0–1024 символов после разбора сущностей.
 	Caption string `json:"caption,omitempty"`
 	// ParseMode Режим разбора сущностей в подписи фото. Подробнее см. параметры форматирования.
@@ -527,7 +527,7 @@ type InputMediaSticker struct {
 	// Type Тип медиа, должно быть sticker.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Emoji Эмодзи, связанный со стикером; только для только что загруженных стикеров.
 	Emoji string `json:"emoji,omitempty"`
 }
@@ -559,9 +559,9 @@ type InputMediaVideo struct {
 	// Type Тип медиа, должно быть video.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Thumbnail Миниатюра отправленного файла; можно игнорировать, если генерация миниатюры для файла.
-	Thumbnail string `json:"thumbnail,omitempty"`
+	Thumbnail File `json:"thumbnail,omitempty"`
 	// Cover Обложка видео в сообщении. Передайте file_id, чтобы отправить файл, существующий на.
 	Cover string `json:"cover,omitempty"`
 	// StartTimestamp Начальная метка времени видео в сообщении.
@@ -591,7 +591,7 @@ type InputMediaVoiceNote struct {
 	// Type Тип медиа, должно быть voice_note.
 	Type string `json:"type"`
 	// Media Файл для отправки. Передайте file_id, чтобы отправить файл, уже существующий на серверах.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Caption Подпись голосового сообщения для отправки, 0–1024 символов после разбора сущностей.
 	Caption string `json:"caption,omitempty"`
 	// ParseMode Режим разбора сущностей в подписи к голосовому сообщению. Подробнее см. параметры форматирования.

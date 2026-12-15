@@ -18,6 +18,18 @@ type (
 	SendLimiter = bot.SendLimiter
 	// Error Ошибка вызова Bot API: код, описание и параметры ошибки Telegram.
 	Error = bot.Error
+	// FileMode Режим загрузки файлов с сервера Telegram.
+	FileMode = bot.FileMode
+)
+
+// Режимы загрузки файлов с сервера Telegram.
+const (
+	// FileModeAuto Автоматический выбор источника файла.
+	FileModeAuto = bot.FileModeAuto
+	// FileModeHTTP Загрузка файлов всегда по HTTP.
+	FileModeHTTP = bot.FileModeHTTP
+	// FileModeLocal Загрузка файлов всегда с диска собственного сервера.
+	FileModeLocal = bot.FileModeLocal
 )
 
 // Опорные типы пакета types.
@@ -39,6 +51,7 @@ type (
 	DeleteWebhookRequest           = bot.DeleteWebhookRequest
 	EditMessageCaptionRequest      = bot.EditMessageCaptionRequest
 	EditMessageLiveLocationRequest = bot.EditMessageLiveLocationRequest
+	EditMessageMediaRequest        = bot.EditMessageMediaRequest
 	EditMessageReplyMarkupRequest  = bot.EditMessageReplyMarkupRequest
 	EditMessageTextRequest         = bot.EditMessageTextRequest
 	ForwardMessageRequest          = bot.ForwardMessageRequest
@@ -49,16 +62,28 @@ type (
 	GetUpdatesRequest              = bot.GetUpdatesRequest
 	GetUserProfilePhotosRequest    = bot.GetUserProfilePhotosRequest
 	LeaveChatRequest               = bot.LeaveChatRequest
+	SendAnimationRequest           = bot.SendAnimationRequest
+	SendAudioRequest               = bot.SendAudioRequest
 	SendChatActionRequest          = bot.SendChatActionRequest
 	SendContactRequest             = bot.SendContactRequest
 	SendDiceRequest                = bot.SendDiceRequest
+	SendDocumentRequest            = bot.SendDocumentRequest
+	SendLivePhotoRequest           = bot.SendLivePhotoRequest
 	SendLocationRequest            = bot.SendLocationRequest
+	SendMediaGroupRequest          = bot.SendMediaGroupRequest
 	SendMessageRequest             = bot.SendMessageRequest
+	SendPaidMediaRequest           = bot.SendPaidMediaRequest
+	SendPhotoRequest               = bot.SendPhotoRequest
 	SendPollRequest                = bot.SendPollRequest
+	SendStickerRequest             = bot.SendStickerRequest
 	SendVenueRequest               = bot.SendVenueRequest
+	SendVideoNoteRequest           = bot.SendVideoNoteRequest
+	SendVideoRequest               = bot.SendVideoRequest
+	SendVoiceRequest               = bot.SendVoiceRequest
 	SetMessageReactionRequest      = bot.SetMessageReactionRequest
 	SetWebhookRequest              = bot.SetWebhookRequest
 	StopMessageLiveLocationRequest = bot.StopMessageLiveLocationRequest
+	UploadStickerFileRequest       = bot.UploadStickerFileRequest
 )
 
 // Конструкторы опорных типов пакета bot.

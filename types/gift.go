@@ -300,7 +300,7 @@ type InputPaidMediaPhoto struct {
 	// Type Тип медиа, должно быть photo.
 	Type string `json:"type"`
 	// Media Файл для отправки: file_id, HTTP URL или attach://<file_attach_name>.
-	Media string `json:"media"`
+	Media File `json:"media"`
 }
 
 // InputPaidMediaVideo Отправляемое платное медиа — видео.
@@ -308,9 +308,9 @@ type InputPaidMediaVideo struct {
 	// Type Тип медиа, должно быть video.
 	Type string `json:"type"`
 	// Media Файл для отправки: file_id, HTTP URL или attach://<file_attach_name>.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Thumbnail Миниатюра отправленного файла в формате JPEG размером менее 200 КБ.
-	Thumbnail string `json:"thumbnail,omitempty"`
+	Thumbnail File `json:"thumbnail,omitempty"`
 	// Cover Обложка видео в сообщении: file_id, HTTP URL или attach://<file_attach_name>.
 	Cover string `json:"cover,omitempty"`
 	// StartTimestamp Начальная метка времени видео в сообщении.
@@ -330,7 +330,7 @@ type InputPaidMediaLivePhoto struct {
 	// Type Тип медиа, должно быть live_photo.
 	Type string `json:"type"`
 	// Media Видео живого фото для отправки: file_id или attach://<file_attach_name>.
-	Media string `json:"media"`
+	Media File `json:"media"`
 	// Photo Статичное фото для отправки: file_id или attach://<file_attach_name>.
 	Photo string `json:"photo"`
 }

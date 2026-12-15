@@ -3,6 +3,8 @@ package bot
 import (
 	"context"
 	"errors"
+	"io"
+	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -16,10 +18,13 @@ import (
 // mockServer Мок HTTP-сервер Bot API: фиксирует параметры запросов и отдаёт
 // ответы по очереди из очереди.
 type mockServer struct {
-	srv      *httptest.Server
-	requests []url.Values
-	methods  []string
-	answers  []string
+	srv         *httptest.Server
+	requests    []url.Values
+	methods     []string
+	contentType []string
+	parts       []map[string]string
+	files       []map[string][]byte
+	answers     []string
 }
 
 // newMockServer Создание мок-сервера с заданной очередью ответов.
@@ -36,12 +41,20 @@ func (m *mockServer) handler(w http.ResponseWriter, r *http.Request) {
 		err error
 	)
 
-	if err = r.ParseForm(); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
 	m.methods = append(m.methods, strings.TrimPrefix(r.URL.Path, "/botTOKEN/"))
-	m.requests = append(m.requests, r.PostForm)
+	// Разбор тела: multipart-части либо параметры формы.
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/") {
+		if err = m.readMultipart(r); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+	} else {
+		if err = r.ParseForm(); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		m.requests = append(m.requests, r.PostForm)
+	}
 	if len(m.answers) == 0 {
 		_, _ = w.Write([]byte(`{"ok":true,"result":true}`))
 		return
@@ -50,6 +63,44 @@ func (m *mockServer) handler(w http.ResponseWriter, r *http.Request) {
 	if len(m.answers) > 1 {
 		m.answers = m.answers[1:]
 	}
+}
+
+// readMultipart Сохранение частей multipart-запроса: текстовые части и файлы.
+func (m *mockServer) readMultipart(r *http.Request) (err error) {
+	var (
+		reader *multipart.Reader
+		part   *multipart.Part
+		data   []byte
+		values map[string]string
+		files  map[string][]byte
+	)
+
+	if reader, err = r.MultipartReader(); err != nil {
+		return
+	}
+	m.contentType = append(m.contentType, r.Header.Get("Content-Type"))
+	values, files = make(map[string]string), make(map[string][]byte)
+	for {
+		if part, err = reader.NextPart(); err == io.EOF {
+			err = nil
+			break
+		}
+		if err != nil {
+			return
+		}
+		if data, err = io.ReadAll(part); err != nil {
+			return
+		}
+		if part.FileName() != "" {
+			files[part.FormName()] = data
+			continue
+		}
+		values[part.FormName()] = string(data)
+	}
+	m.parts = append(m.parts, values)
+	m.files = append(m.files, files)
+
+	return
 }
 
 // close Остановка мок-сервера.

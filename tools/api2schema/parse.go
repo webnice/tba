@@ -273,6 +273,11 @@ func buildField(name string, apiType string, description string, required bool, 
 		desc = strings.TrimSpace(strings.TrimPrefix(desc, "Optional."))
 	}
 	goType, refs, unknown = mapType(name, apiType, typeNames)
+	// Файловые поля объектов отправки: документация описывает их как String
+	// (file_id, URL или attach://имя), целевой тип Go — File.
+	if isUploadField(context, name) {
+		goType, refs, unknown = "File", []string{"File"}, false
+	}
 	if unknown {
 		doc.Review = append(doc.Review, review{
 			Kind:    "unknown-type",
@@ -295,6 +300,28 @@ func buildField(name string, apiType string, description string, required bool, 
 // Проверяет префикс необязательности в описании поля типа.
 func isOptional(description string) (opt bool) {
 	opt = strings.HasPrefix(strings.TrimSpace(description), "Optional")
+
+	return
+}
+
+// isUploadField Является ли поле файловым полем объекта отправки: объекты
+// InputMedia*/InputPaidMedia* (поля media и thumbnail) и InputSticker
+// (поле sticker) передают файлы как file_id, URL или multipart-часть.
+func isUploadField(context string, name string) (ret bool) {
+	var (
+		mediaPrefixes = []string{"InputMedia", "InputPaidMedia"}
+		n             int
+	)
+
+	for n = range mediaPrefixes {
+		if strings.HasPrefix(context, mediaPrefixes[n]) && (name == "media" || name == "thumbnail") {
+			ret = true
+			return
+		}
+	}
+	if context == "InputSticker" && name == "sticker" {
+		ret = true
+	}
 
 	return
 }
