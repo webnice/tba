@@ -7,6 +7,7 @@ import (
 )
 
 // NewBot Создаёт клиент Bot API по токену бота и необязательным опциям.
+// Сетевые вызовы не выполняются.
 func NewBot(token string, opt ...bot.Option) (api *bot.API, err error) {
 	api, err = bot.New(token, opt...)
 
@@ -27,3 +28,7 @@ func NewHandlers(src handlers.Source) (hnd *handlers.Handlers) {
 
 	return
 }
+
+// Ref Возвращает указатель на значение; помощник для заполнения
+// необязательных pointer-полей request-структур.
+func Ref[T any](v T) *T { return &v }
