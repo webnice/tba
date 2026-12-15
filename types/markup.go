@@ -20,6 +20,8 @@ type ReplyKeyboardMarkup struct {
 	InputFieldPlaceholder string `json:"input_field_placeholder,omitempty"`
 	// Selective Используйте этот параметр, если нужно показать клавиатуру только определённым пользователям.
 	Selective bool `json:"selective,omitempty"`
+	// ForceReply Передайте Истина, если пользователю должен показываться интерфейс ответа.
+	ForceReply bool `json:"force_reply,omitempty"`
 }
 
 // KeyboardButton Этот объект представляет одну кнопку клавиатуры ответа.
@@ -118,6 +120,8 @@ type ReplyKeyboardRemove struct {
 type InlineKeyboardMarkup struct {
 	// InlineKeyboard Массив рядов кнопок, каждый из которых представлен массивом объектов InlineKeyboardButton.
 	InlineKeyboard [][]InlineKeyboardButton `json:"inline_keyboard"`
+	// ForceReply Передайте Истина, если пользователю должен показываться интерфейс ответа.
+	ForceReply bool `json:"force_reply,omitempty"`
 }
 
 // InlineKeyboardButton Этот объект представляет одну кнопку встроенной клавиатуры.
