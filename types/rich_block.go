@@ -314,7 +314,7 @@ type RichBlockCollage struct {
 	// Blocks Элементы коллажа.
 	Blocks []RichBlock `json:"blocks"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // UnmarshalJSON Десериализация объекта RichBlockCollage с union-полями.
@@ -354,7 +354,7 @@ type RichBlockSlideshow struct {
 	// Blocks Элементы слайд-шоу.
 	Blocks []RichBlock `json:"blocks"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // UnmarshalJSON Десериализация объекта RichBlockSlideshow с union-полями.
@@ -490,7 +490,7 @@ type RichBlockMap struct {
 	// Height Ожидаемая высота карты.
 	Height int32 `json:"height"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockButtons Блок со списком кнопок, отображаемых в одном ряду, соответствует пользовательскому HTML-тегу `<tg-button-row>`.
@@ -512,7 +512,7 @@ type RichBlockAnimation struct {
 	// HasSpoiler Истина, если предпросмотр медиа закрыт анимацией спойлера.
 	HasSpoiler bool `json:"has_spoiler,omitempty"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockAudio Блок с музыкальным файлом, соответствующий HTML-тегу `<audio>`.
@@ -522,7 +522,7 @@ type RichBlockAudio struct {
 	// Audio Аудио.
 	Audio Audio `json:"audio"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockDocument Блок с обычным файлом, соответствующий пользовательскому HTML-тегу `<tg-document>`.
@@ -532,7 +532,7 @@ type RichBlockDocument struct {
 	// Document Документ.
 	Document Document `json:"document"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockPhoto Блок с фотографией, соответствующий HTML-тегу `<img>`.
@@ -544,7 +544,7 @@ type RichBlockPhoto struct {
 	// HasSpoiler Истина, если предпросмотр медиа закрыт анимацией спойлера.
 	HasSpoiler bool `json:"has_spoiler,omitempty"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockVideo Блок с видео, соответствующий HTML-тегу `<video>`.
@@ -556,7 +556,7 @@ type RichBlockVideo struct {
 	// HasSpoiler Истина, если предпросмотр медиа закрыт анимацией спойлера.
 	HasSpoiler bool `json:"has_spoiler,omitempty"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockVoiceNote Блок с голосовым сообщением, соответствующий HTML-тегу `<audio>`.
@@ -566,7 +566,7 @@ type RichBlockVoiceNote struct {
 	// VoiceNote Голосовое сообщение.
 	VoiceNote Voice `json:"voice_note"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // RichBlockThinking Блок с заполнителем «Thinking…», соответствующий пользовательскому HTML-тегу `<tg-thinking>`.

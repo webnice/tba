@@ -38,11 +38,11 @@ type Gift struct {
 	// PersonalRemainingCount Число оставшихся подарков этого типа, которые может отправить бот; только для ограниченных подарков.
 	PersonalRemainingCount int64 `json:"personal_remaining_count,omitempty"`
 	// Background Фон подарка.
-	Background GiftBackground `json:"background,omitempty"`
+	Background *GiftBackground `json:"background,omitempty"`
 	// UniqueGiftVariantCount Общее число различных уникальных подарков, которые можно получить при улучшении подарка.
 	UniqueGiftVariantCount int64 `json:"unique_gift_variant_count,omitempty"`
 	// PublisherChat Информация о чате, опубликовавшем подарок.
-	PublisherChat Chat `json:"publisher_chat,omitempty"`
+	PublisherChat *Chat `json:"publisher_chat,omitempty"`
 }
 
 // Gifts Этот объект представляет список подарков.
@@ -134,9 +134,9 @@ type UniqueGift struct {
 	// IsFromBlockchain Истина, если подарок назначен из блокчейна TON и не может быть перепродан или передан в Telegram.
 	IsFromBlockchain bool `json:"is_from_blockchain,omitempty"`
 	// Colors Цветовая схема владельца подарка для имени чата, ответов и предпросмотра ссылок.
-	Colors UniqueGiftColors `json:"colors,omitempty"`
+	Colors *UniqueGiftColors `json:"colors,omitempty"`
 	// PublisherChat Информация о чате, опубликовавшем подарок.
-	PublisherChat Chat `json:"publisher_chat,omitempty"`
+	PublisherChat *Chat `json:"publisher_chat,omitempty"`
 }
 
 // GiftInfo Описывает служебное сообщение об обычном подарке, который был отправлен или получен.
@@ -196,7 +196,7 @@ type OwnedGiftRegular struct {
 	// OwnedGiftID Уникальный идентификатор подарка для бота; только для подарков, полученных от имени бизнес-аккаунтов.
 	OwnedGiftID string `json:"owned_gift_id,omitempty"`
 	// SenderUser Отправитель подарка, если это известный пользователь.
-	SenderUser User `json:"sender_user,omitempty"`
+	SenderUser *User `json:"sender_user,omitempty"`
 	// SendDate Дата отправки подарка в формате Unix-времени.
 	SendDate int64 `json:"send_date"`
 	// Text Текст сообщения, добавленного к подарку.
@@ -230,7 +230,7 @@ type OwnedGiftUnique struct {
 	// OwnedGiftID Уникальный идентификатор полученного подарка для бота; только для подарков, полученных от имени бизнес-аккаунтов.
 	OwnedGiftID string `json:"owned_gift_id,omitempty"`
 	// SenderUser Отправитель подарка, если это известный пользователь.
-	SenderUser User `json:"sender_user,omitempty"`
+	SenderUser *User `json:"sender_user,omitempty"`
 	// SendDate Дата отправки подарка в формате Unix-времени.
 	SendDate int64 `json:"send_date"`
 	// IsSaved Истина, если подарок отображается на странице профиля аккаунта; только для подарков, полученных от имени бизнес-аккаунтов.

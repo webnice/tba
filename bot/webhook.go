@@ -10,8 +10,8 @@ import (
 
 // Тексты ошибок обработчика webhook.
 const (
-	errWebhookMethod = "требуется метод POST."
-	errWebhookDecode = "не удалось разобрать обновление."
+	errWebhookMethod = "Требуется метод POST."
+	errWebhookDecode = "Не удалось разобрать обновление."
 )
 
 // WebhookHandler Возвращает HTTP-обработчик приёма обновлений Telegram:

@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// fixture Фрагмент api.txt для проверки парсера и маппинга типов.
+// Фрагмент api.txt для проверки парсера и маппинга типов.
 const fixture = `### Available types
 
 #### User
@@ -66,7 +66,7 @@ Use this method to receive incoming updates using long polling. Returns an Array
 This subsection is not a type or a method and must be skipped.
 `
 
-// findType Ищет тип по имени в схеме.
+// Ищет тип по имени в схеме.
 func findType(sch *schema, name string) (typ *typeDef) {
 	for i := range sch.Types {
 		if sch.Types[i].Name == name {
@@ -79,7 +79,7 @@ func findType(sch *schema, name string) (typ *typeDef) {
 	return
 }
 
-// findMethod Ищет метод по имени в схеме.
+// Ищет метод по имени в схеме.
 func findMethod(sch *schema, name string) (m *method) {
 	for i := range sch.Methods {
 		if sch.Methods[i].Name == name {
@@ -92,7 +92,7 @@ func findMethod(sch *schema, name string) (m *method) {
 	return
 }
 
-// findField Ищет поле по имени в списке полей.
+// Ищет поле по имени в списке полей.
 func findField(fields []fieldDef, name string) (f *fieldDef) {
 	for i := range fields {
 		if fields[i].Name == name {

@@ -8,7 +8,7 @@ import (
 	"github.com/webnice/tba/v11/types"
 )
 
-// TestUpdatesFlow Получение обновлений long polling: смещение и таймаут по
+// TestUpdatesFlow Получение обновлений long polling: смещение и тайм-аут по
 // умолчанию, остановка по отмене контекста handle.
 func TestUpdatesFlow(t *testing.T) {
 	const (
@@ -47,12 +47,12 @@ func TestUpdatesFlow(t *testing.T) {
 	if second.UpdateID != 6 {
 		t.Fatalf("второе обновление: ожидался update_id 6, получено %d.", second.UpdateID)
 	}
-	// Ожидание второго вызова опроса: смещение и таймаут по умолчанию.
+	// Ожидание второго вызова опроса: смещение и тайм-аут по умолчанию.
 	waitRequests(t, m, 2)
-	if got := m.requests[1].Get("offset"); got != "7" {
+	if got := m.getRequests()[1].Get("offset"); got != "7" {
 		t.Errorf(tplWrong, "offset", 2, "7", got)
 	}
-	if got := m.requests[0].Get("timeout"); got != "30" {
+	if got := m.getRequests()[0].Get("timeout"); got != "30" {
 		t.Errorf(tplWrong, "timeout", 1, "30", got)
 	}
 	// Остановка потока по отмене контекста: канал закрывается.
@@ -63,16 +63,16 @@ func TestUpdatesFlow(t *testing.T) {
 			t.Fatalf("канал не закрыт после отмены контекста.")
 		}
 	case <-time.After(time.Second * 5):
-		t.Fatalf("канал не закрыт после отмены контекста: таймаут.")
+		t.Fatalf("канал не закрыт после отмены контекста: тайм-аут.")
 	}
 }
 
-// waitRequests Ожидание заданного числа зафиксированных запросов мока.
+// Ожидание заданного числа зафиксированных запросов мока.
 func waitRequests(t *testing.T, m *mockServer, n int) {
 	t.Helper()
 
 	const (
-		tplWait = "ожидание %d запросов мока: таймаут, получено %d."
+		tplWait = "ожидание %d запросов мока: тайм-аут, получено %d."
 	)
 
 	var (
@@ -80,12 +80,12 @@ func waitRequests(t *testing.T, m *mockServer, n int) {
 	)
 
 	for time.Now().Before(deadline) {
-		if len(m.requests) >= n {
+		if len(m.getRequests()) >= n {
 			return
 		}
 		time.Sleep(time.Millisecond)
 	}
-	t.Fatalf(tplWait, n, len(m.requests))
+	t.Fatalf(tplWait, n, len(m.getRequests()))
 }
 
 // TestUpdatesFlowStop Остановка потока обновлений вызовом Stop.
@@ -109,6 +109,6 @@ func TestUpdatesFlowStop(t *testing.T) {
 			t.Fatalf("канал не закрыт после Stop.")
 		}
 	case <-time.After(time.Second * 5):
-		t.Fatalf("канал не закрыт после Stop: таймаут.")
+		t.Fatalf("канал не закрыт после Stop: тайм-аут.")
 	}
 }

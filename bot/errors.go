@@ -9,34 +9,38 @@ import (
 
 // Шаблоны ошибок справочника пакета.
 const (
-	errConfigurationInvalid  = "некорректная конфигурация клиента: %s."
-	errConfigurationConflict = "опции %q и %q несовместимы: полная замена HTTP-клиента исключает настройку транспорта прокси и семейства протоколов."
-	errInvalidRequest        = "некорректный запрос метода %s: %s."
-	errFloodWait             = "превышен лимит частоты запросов, повтор через %d сек."
-	errChatMigrated          = "чат перенесён в супергруппу с идентификатором %d."
+	errConfigurationInvalid  = "Некорректная конфигурация клиента: %s."
+	errConfigurationConflict = "Опции %q и %q несовместимы: полная замена HTTP-клиента исключает настройку транспорта прокси и семейства протоколов."
+	errInvalidRequest        = "Некорректный запрос метода %s: %s."
+	errDecode                = "Ошибка разбора ответа метода %s: %s."
+	errFloodWait             = "Превышен лимит частоты запросов, повтор через %d сек."
+	errChatMigrated          = "Чат перенесён в супергруппу с идентификатором %d."
 )
 
 // Catalog Справочник ошибок пакета bot.
 type Catalog struct {
 	dic.Errors
-	// ConfigurationInvalid Некорректное значение опции конфигурации.
+	// ConfigurationInvalid Некорректная конфигурация клиента: ...
 	ConfigurationInvalid dic.IError
-	// ConfigurationConflict Конфликт опций конфигурации.
+	// ConfigurationConflict Опции ... и ... несовместимы: полная замена HTTP-клиента исключает настройку транспорта прокси и семейства протоколов.
 	ConfigurationConflict dic.IError
-	// InvalidRequest Некорректные данные запроса метода API.
+	// InvalidRequest Некорректный запрос метода ...: ...
 	InvalidRequest dic.IError
-	// FloodWait Превышен лимит частоты запросов.
+	// Decode Ошибка разбора ответа метода ...: ...
+	Decode dic.IError
+	// FloodWait Превышен лимит частоты запросов, повтор через ... сек.
 	FloodWait dic.IError
-	// ChatMigrated Чат перенесён в супергруппу.
+	// ChatMigrated Чат перенесён в супергруппу с идентификатором ...
 	ChatMigrated dic.IError
 }
 
-// catalog Справочник ошибок пакета bot.
+// Справочник ошибок пакета bot.
 var catalog = &Catalog{
 	Errors:                dic.Error(),
 	ConfigurationInvalid:  dic.NewError(errConfigurationInvalid, "описание"),
 	ConfigurationConflict: dic.NewError(errConfigurationConflict, "первая опция", "вторая опция"),
 	InvalidRequest:        dic.NewError(errInvalidRequest, "метод", "ошибка"),
+	Decode:                dic.NewError(errDecode, "метод", "ошибка"),
 	FloodWait:             dic.NewError(errFloodWait, "секунды"),
 	ChatMigrated:          dic.NewError(errChatMigrated, "идентификатор"),
 }

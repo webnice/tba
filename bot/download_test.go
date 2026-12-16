@@ -80,8 +80,8 @@ func TestDownloadLocal(t *testing.T) {
 	if buf.String() != body {
 		t.Errorf("содержимое: ожидалось %q, получено %q.", body, buf.String())
 	}
-	if len(m.methods) != 0 {
-		t.Errorf("выполнен HTTP-вызов при чтении с диска: %v.", m.methods)
+	if len(m.getMethods()) != 0 {
+		t.Errorf("выполнен HTTP-вызов при чтении с диска: %v.", m.getMethods())
 	}
 }
 

@@ -52,7 +52,7 @@ type OrderInfo struct {
 	// Email Электронная почта пользователя.
 	Email string `json:"email,omitempty"`
 	// ShippingAddress Адрес доставки пользователя.
-	ShippingAddress ShippingAddress `json:"shipping_address,omitempty"`
+	ShippingAddress *ShippingAddress `json:"shipping_address,omitempty"`
 }
 
 // ShippingOption Этот объект представляет один вариант доставки.
@@ -82,7 +82,7 @@ type SuccessfulPayment struct {
 	// ShippingOptionID Идентификатор варианта доставки, выбранного пользователем.
 	ShippingOptionID string `json:"shipping_option_id,omitempty"`
 	// OrderInfo Информация о заказе, предоставленная пользователем.
-	OrderInfo OrderInfo `json:"order_info,omitempty"`
+	OrderInfo *OrderInfo `json:"order_info,omitempty"`
 	// TelegramPaymentChargeID Идентификатор платежа Telegram.
 	TelegramPaymentChargeID string `json:"telegram_payment_charge_id"`
 	// ProviderPaymentChargeID Идентификатор платежа провайдера.
@@ -130,7 +130,7 @@ type PreCheckoutQuery struct {
 	// ShippingOptionID Идентификатор выбранного пользователем варианта доставки.
 	ShippingOptionID string `json:"shipping_option_id,omitempty"`
 	// OrderInfo Информация о заказе, предоставленная пользователем.
-	OrderInfo OrderInfo `json:"order_info,omitempty"`
+	OrderInfo *OrderInfo `json:"order_info,omitempty"`
 }
 
 // RevenueWithdrawalStatePending Вывод выполняется.
@@ -158,9 +158,9 @@ type RevenueWithdrawalStateFailed struct {
 // AffiliateInfo Содержит информацию о партнёре, получившем комиссию по этой транзакции.
 type AffiliateInfo struct {
 	// AffiliateUser Бот или пользователь, получивший партнёрскую комиссию.
-	AffiliateUser User `json:"affiliate_user,omitempty"`
+	AffiliateUser *User `json:"affiliate_user,omitempty"`
 	// AffiliateChat Чат, получивший партнёрскую комиссию, если её получил чат.
-	AffiliateChat Chat `json:"affiliate_chat,omitempty"`
+	AffiliateChat *Chat `json:"affiliate_chat,omitempty"`
 	// CommissionPerMille Число Telegram Stars партнёра за каждые 1000 Stars приглашённых пользователей.
 	CommissionPerMille int64 `json:"commission_per_mille"`
 	// Amount Целочисленное количество Telegram Stars, полученных партнёром.
@@ -178,7 +178,7 @@ type TransactionPartnerUser struct {
 	// User Информация о пользователе.
 	User User `json:"user"`
 	// Affiliate Информация о партнёре, получившем комиссию по этой транзакции.
-	Affiliate AffiliateInfo `json:"affiliate,omitempty"`
+	Affiliate *AffiliateInfo `json:"affiliate,omitempty"`
 	// InvoicePayload Указанная ботом полезная нагрузка счёта; только для транзакций «invoice_payment».
 	InvoicePayload string `json:"invoice_payload,omitempty"`
 	// SubscriptionPeriod Длительность платной подписки; только для транзакций «invoice_payment».
@@ -188,7 +188,7 @@ type TransactionPartnerUser struct {
 	// PaidMediaPayload Указанная ботом полезная нагрузка платного медиа.
 	PaidMediaPayload string `json:"paid_media_payload,omitempty"`
 	// Gift Подарок, отправленный ботом пользователю; только для транзакций «gift_purchase».
-	Gift Gift `json:"gift,omitempty"`
+	Gift *Gift `json:"gift,omitempty"`
 	// PremiumSubscriptionDuration Количество месяцев подаренной подписки Telegram Premium.
 	PremiumSubscriptionDuration int32 `json:"premium_subscription_duration,omitempty"`
 }
@@ -238,7 +238,7 @@ type TransactionPartnerChat struct {
 	// Chat Информация о чате.
 	Chat Chat `json:"chat"`
 	// Gift Подарок, отправленный ботом в чат.
-	Gift Gift `json:"gift,omitempty"`
+	Gift *Gift `json:"gift,omitempty"`
 }
 
 // TransactionPartnerAffiliateProgram Партнёрская программа, начислившая комиссию по транзакции.
@@ -246,7 +246,7 @@ type TransactionPartnerAffiliateProgram struct {
 	// Type Тип партнёра по транзакции, всегда «affiliate_program».
 	Type string `json:"type"`
 	// SponsorUser Информация о боте, спонсировавшем партнёрскую программу.
-	SponsorUser User `json:"sponsor_user,omitempty"`
+	SponsorUser *User `json:"sponsor_user,omitempty"`
 	// CommissionPerMille Число Telegram Stars бота за каждые 1000 Stars приглашённых пользователей.
 	CommissionPerMille int64 `json:"commission_per_mille"`
 }

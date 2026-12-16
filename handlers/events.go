@@ -55,7 +55,7 @@ const (
 	EventMessageStory             Event = "message_story"
 )
 
-// eventSource Источник события обновления: payload из поля Update.
+// Источник события обновления: payload из поля Update.
 type eventSource struct {
 	// event Событие источника.
 	event Event
@@ -65,7 +65,7 @@ type eventSource struct {
 	payload func(update *types.Update) (payload any, found bool)
 }
 
-// subtypeSource Источник подтипа контента сообщения.
+// Источник подтипа контента сообщения.
 type subtypeSource struct {
 	// event Событие подтипа.
 	event Event
@@ -73,7 +73,7 @@ type subtypeSource struct {
 	match func(message *types.Message) (ret bool)
 }
 
-// updateEventSources Источники событий в порядке полей Update.
+// Источники событий в порядке полей Update.
 //
 //goland:noinspection DuplicatedCode
 func updateEventSources() (ret []eventSource) {
@@ -82,8 +82,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventMessage,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.Message) {
-					payload, found = &update.Message, true
+				if update.Message != nil {
+					payload, found = update.Message, true
 				}
 
 				return
@@ -93,8 +93,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventEditedMessage,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.EditedMessage) {
-					payload, found = &update.EditedMessage, true
+				if update.EditedMessage != nil {
+					payload, found = update.EditedMessage, true
 				}
 
 				return
@@ -104,8 +104,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventChannelPost,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ChannelPost) {
-					payload, found = &update.ChannelPost, true
+				if update.ChannelPost != nil {
+					payload, found = update.ChannelPost, true
 				}
 
 				return
@@ -115,8 +115,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventEditedChannelPost,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.EditedChannelPost) {
-					payload, found = &update.EditedChannelPost, true
+				if update.EditedChannelPost != nil {
+					payload, found = update.EditedChannelPost, true
 				}
 
 				return
@@ -125,8 +125,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventBusinessConnection,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.BusinessConnection) {
-					payload, found = &update.BusinessConnection, true
+				if update.BusinessConnection != nil {
+					payload, found = update.BusinessConnection, true
 				}
 
 				return
@@ -136,8 +136,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventBusinessMessage,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.BusinessMessage) {
-					payload, found = &update.BusinessMessage, true
+				if update.BusinessMessage != nil {
+					payload, found = update.BusinessMessage, true
 				}
 
 				return
@@ -147,8 +147,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventEditedBusinessMessage,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.EditedBusinessMessage) {
-					payload, found = &update.EditedBusinessMessage, true
+				if update.EditedBusinessMessage != nil {
+					payload, found = update.EditedBusinessMessage, true
 				}
 
 				return
@@ -157,8 +157,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventDeletedBusinessMessages,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.DeletedBusinessMessages) {
-					payload, found = &update.DeletedBusinessMessages, true
+				if update.DeletedBusinessMessages != nil {
+					payload, found = update.DeletedBusinessMessages, true
 				}
 
 				return
@@ -168,8 +168,8 @@ func updateEventSources() (ret []eventSource) {
 			event:   EventGuestMessage,
 			message: true,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.GuestMessage) {
-					payload, found = &update.GuestMessage, true
+				if update.GuestMessage != nil {
+					payload, found = update.GuestMessage, true
 				}
 
 				return
@@ -178,8 +178,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventMessageReaction,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.MessageReaction) {
-					payload, found = &update.MessageReaction, true
+				if update.MessageReaction != nil {
+					payload, found = update.MessageReaction, true
 				}
 
 				return
@@ -188,8 +188,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventMessageReactionCount,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.MessageReactionCount) {
-					payload, found = &update.MessageReactionCount, true
+				if update.MessageReactionCount != nil {
+					payload, found = update.MessageReactionCount, true
 				}
 
 				return
@@ -198,8 +198,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventInlineQuery,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.InlineQuery) {
-					payload, found = &update.InlineQuery, true
+				if update.InlineQuery != nil {
+					payload, found = update.InlineQuery, true
 				}
 
 				return
@@ -208,8 +208,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventChosenInlineResult,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ChosenInlineResult) {
-					payload, found = &update.ChosenInlineResult, true
+				if update.ChosenInlineResult != nil {
+					payload, found = update.ChosenInlineResult, true
 				}
 
 				return
@@ -218,8 +218,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventCallbackQuery,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.CallbackQuery) {
-					payload, found = &update.CallbackQuery, true
+				if update.CallbackQuery != nil {
+					payload, found = update.CallbackQuery, true
 				}
 
 				return
@@ -228,8 +228,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventWidgetQuery,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.WidgetQuery) {
-					payload, found = &update.WidgetQuery, true
+				if update.WidgetQuery != nil {
+					payload, found = update.WidgetQuery, true
 				}
 
 				return
@@ -238,8 +238,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventSharedWidgetQuery,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.SharedWidgetQuery) {
-					payload, found = &update.SharedWidgetQuery, true
+				if update.SharedWidgetQuery != nil {
+					payload, found = update.SharedWidgetQuery, true
 				}
 
 				return
@@ -248,8 +248,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventShippingQuery,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ShippingQuery) {
-					payload, found = &update.ShippingQuery, true
+				if update.ShippingQuery != nil {
+					payload, found = update.ShippingQuery, true
 				}
 
 				return
@@ -258,8 +258,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventPreCheckoutQuery,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.PreCheckoutQuery) {
-					payload, found = &update.PreCheckoutQuery, true
+				if update.PreCheckoutQuery != nil {
+					payload, found = update.PreCheckoutQuery, true
 				}
 
 				return
@@ -268,8 +268,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventPurchasedPaidMedia,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.PurchasedPaidMedia) {
-					payload, found = &update.PurchasedPaidMedia, true
+				if update.PurchasedPaidMedia != nil {
+					payload, found = update.PurchasedPaidMedia, true
 				}
 
 				return
@@ -278,8 +278,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventPoll,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.Poll) {
-					payload, found = &update.Poll, true
+				if update.Poll != nil {
+					payload, found = update.Poll, true
 				}
 
 				return
@@ -288,8 +288,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventPollAnswer,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.PollAnswer) {
-					payload, found = &update.PollAnswer, true
+				if update.PollAnswer != nil {
+					payload, found = update.PollAnswer, true
 				}
 
 				return
@@ -298,8 +298,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventMyChatMember,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.MyChatMember) {
-					payload, found = &update.MyChatMember, true
+				if update.MyChatMember != nil {
+					payload, found = update.MyChatMember, true
 				}
 
 				return
@@ -308,8 +308,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventChatMember,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ChatMember) {
-					payload, found = &update.ChatMember, true
+				if update.ChatMember != nil {
+					payload, found = update.ChatMember, true
 				}
 
 				return
@@ -318,8 +318,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventChatJoinRequest,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ChatJoinRequest) {
-					payload, found = &update.ChatJoinRequest, true
+				if update.ChatJoinRequest != nil {
+					payload, found = update.ChatJoinRequest, true
 				}
 
 				return
@@ -328,8 +328,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventChatBoost,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ChatBoost) {
-					payload, found = &update.ChatBoost, true
+				if update.ChatBoost != nil {
+					payload, found = update.ChatBoost, true
 				}
 
 				return
@@ -338,8 +338,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventRemovedChatBoost,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.RemovedChatBoost) {
-					payload, found = &update.RemovedChatBoost, true
+				if update.RemovedChatBoost != nil {
+					payload, found = update.RemovedChatBoost, true
 				}
 
 				return
@@ -348,8 +348,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventManagedBot,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.ManagedBot) {
-					payload, found = &update.ManagedBot, true
+				if update.ManagedBot != nil {
+					payload, found = update.ManagedBot, true
 				}
 
 				return
@@ -358,8 +358,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventSubscription,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.Subscription) {
-					payload, found = &update.Subscription, true
+				if update.Subscription != nil {
+					payload, found = update.Subscription, true
 				}
 
 				return
@@ -368,8 +368,8 @@ func updateEventSources() (ret []eventSource) {
 		{
 			event: EventStoppedMessageGeneration,
 			payload: func(update *types.Update) (payload any, found bool) {
-				if !isZeroValue(update.StoppedMessageGeneration) {
-					payload, found = &update.StoppedMessageGeneration, true
+				if update.StoppedMessageGeneration != nil {
+					payload, found = update.StoppedMessageGeneration, true
 				}
 
 				return
@@ -380,7 +380,7 @@ func updateEventSources() (ret []eventSource) {
 	return
 }
 
-// subtypeSources Подтипы контента сообщения.
+// Подтипы контента сообщения.
 //
 //goland:noinspection DuplicatedCode
 func subtypeSources() (ret []subtypeSource) {
@@ -404,7 +404,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageAudio,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Audio)
+				ret = message.Audio != nil
 
 				return
 			},
@@ -412,7 +412,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageDocument,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Document)
+				ret = message.Document != nil
 
 				return
 			},
@@ -420,7 +420,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageSticker,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Sticker)
+				ret = message.Sticker != nil
 
 				return
 			},
@@ -428,7 +428,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageVideo,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Video)
+				ret = message.Video != nil
 
 				return
 			},
@@ -436,7 +436,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageVideoNote,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.VideoNote)
+				ret = message.VideoNote != nil
 
 				return
 			},
@@ -444,7 +444,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageVoice,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Voice)
+				ret = message.Voice != nil
 
 				return
 			},
@@ -452,7 +452,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessagePoll,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Poll)
+				ret = message.Poll != nil
 
 				return
 			},
@@ -460,7 +460,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageLocation,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Location)
+				ret = message.Location != nil
 
 				return
 			},
@@ -468,7 +468,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageVenue,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Venue)
+				ret = message.Venue != nil
 
 				return
 			},
@@ -476,7 +476,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageContact,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Contact)
+				ret = message.Contact != nil
 
 				return
 			},
@@ -484,7 +484,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageDice,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Dice)
+				ret = message.Dice != nil
 
 				return
 			},
@@ -492,7 +492,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageGame,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Game)
+				ret = message.Game != nil
 
 				return
 			},
@@ -500,7 +500,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageInvoice,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Invoice)
+				ret = message.Invoice != nil
 
 				return
 			},
@@ -508,7 +508,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageChecklist,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Checklist)
+				ret = message.Checklist != nil
 
 				return
 			},
@@ -516,7 +516,7 @@ func subtypeSources() (ret []subtypeSource) {
 		{
 			event: EventMessageStory,
 			match: func(message *types.Message) (ret bool) {
-				ret = !isZeroValue(message.Story)
+				ret = message.Story != nil
 
 				return
 			},
@@ -527,236 +527,246 @@ func subtypeSources() (ret []subtypeSource) {
 }
 
 // Message Регистрация обработчика события message; payload — *types.Message.
-func (h *Handlers) Message(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessage, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) Message(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessage, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // EditedMessage Регистрация обработчика события edited_message; payload — *types.Message.
-func (h *Handlers) EditedMessage(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventEditedMessage, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) EditedMessage(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventEditedMessage, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // ChannelPost Регистрация обработчика события channel_post; payload — *types.Message.
-func (h *Handlers) ChannelPost(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventChannelPost, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) ChannelPost(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventChannelPost, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // EditedChannelPost Регистрация обработчика события edited_channel_post; payload — *types.Message.
-func (h *Handlers) EditedChannelPost(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventEditedChannelPost, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) EditedChannelPost(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventEditedChannelPost, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // BusinessConnection Регистрация обработчика события business_connection; payload — *types.BusinessConnection.
-func (h *Handlers) BusinessConnection(fn func(ctx Context, connection *types.BusinessConnection) error, mw ...MiddlewareFunc) {
-	h.register(EventBusinessConnection, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.BusinessConnection)) }, mw)
+func (h *Handlers) BusinessConnection(fn func(ctx BotContext, connection *types.BusinessConnection) error, mw ...MiddlewareFunc) {
+	h.register(EventBusinessConnection, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.BusinessConnection)) }, mw)
 }
 
 // BusinessMessage Регистрация обработчика события business_message; payload — *types.Message.
-func (h *Handlers) BusinessMessage(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventBusinessMessage, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) BusinessMessage(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventBusinessMessage, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // EditedBusinessMessage Регистрация обработчика события edited_business_message; payload — *types.Message.
-func (h *Handlers) EditedBusinessMessage(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventEditedBusinessMessage, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) EditedBusinessMessage(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventEditedBusinessMessage, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // DeletedBusinessMessages Регистрация обработчика события deleted_business_messages; payload — *types.BusinessMessagesDeleted.
-func (h *Handlers) DeletedBusinessMessages(fn func(ctx Context, deleted *types.BusinessMessagesDeleted) error, mw ...MiddlewareFunc) {
-	h.register(EventDeletedBusinessMessages, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.BusinessMessagesDeleted)) }, mw)
+func (h *Handlers) DeletedBusinessMessages(fn func(ctx BotContext, deleted *types.BusinessMessagesDeleted) error, mw ...MiddlewareFunc) {
+	h.register(EventDeletedBusinessMessages, func(ctx Context, payload any) error {
+		return fn(ctx.(BotContext), payload.(*types.BusinessMessagesDeleted))
+	}, mw)
 }
 
 // GuestMessage Регистрация обработчика события guest_message; payload — *types.Message.
-func (h *Handlers) GuestMessage(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventGuestMessage, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) GuestMessage(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventGuestMessage, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageReaction Регистрация обработчика события message_reaction; payload — *types.MessageReactionUpdated.
-func (h *Handlers) MessageReaction(fn func(ctx Context, reaction *types.MessageReactionUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageReaction, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.MessageReactionUpdated)) }, mw)
+func (h *Handlers) MessageReaction(fn func(ctx BotContext, reaction *types.MessageReactionUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageReaction, func(ctx Context, payload any) error {
+		return fn(ctx.(BotContext), payload.(*types.MessageReactionUpdated))
+	}, mw)
 }
 
 // MessageReactionCount Регистрация обработчика события message_reaction_count; payload — *types.MessageReactionCountUpdated.
-func (h *Handlers) MessageReactionCount(fn func(ctx Context, reaction *types.MessageReactionCountUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageReactionCount, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.MessageReactionCountUpdated)) }, mw)
+func (h *Handlers) MessageReactionCount(fn func(ctx BotContext, reaction *types.MessageReactionCountUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageReactionCount, func(ctx Context, payload any) error {
+		return fn(ctx.(BotContext), payload.(*types.MessageReactionCountUpdated))
+	}, mw)
 }
 
 // InlineQuery Регистрация обработчика события inline_query; payload — *types.InlineQuery.
-func (h *Handlers) InlineQuery(fn func(ctx Context, query *types.InlineQuery) error, mw ...MiddlewareFunc) {
-	h.register(EventInlineQuery, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.InlineQuery)) }, mw)
+func (h *Handlers) InlineQuery(fn func(ctx BotContext, query *types.InlineQuery) error, mw ...MiddlewareFunc) {
+	h.register(EventInlineQuery, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.InlineQuery)) }, mw)
 }
 
 // ChosenInlineResult Регистрация обработчика события chosen_inline_result; payload — *types.ChosenInlineResult.
-func (h *Handlers) ChosenInlineResult(fn func(ctx Context, result *types.ChosenInlineResult) error, mw ...MiddlewareFunc) {
-	h.register(EventChosenInlineResult, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ChosenInlineResult)) }, mw)
+func (h *Handlers) ChosenInlineResult(fn func(ctx BotContext, result *types.ChosenInlineResult) error, mw ...MiddlewareFunc) {
+	h.register(EventChosenInlineResult, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ChosenInlineResult)) }, mw)
 }
 
 // CallbackQuery Регистрация обработчика события callback_query; payload — *types.CallbackQuery.
-func (h *Handlers) CallbackQuery(fn func(ctx Context, query *types.CallbackQuery) error, mw ...MiddlewareFunc) {
-	h.register(EventCallbackQuery, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.CallbackQuery)) }, mw)
+func (h *Handlers) CallbackQuery(fn func(ctx BotContext, query *types.CallbackQuery) error, mw ...MiddlewareFunc) {
+	h.register(EventCallbackQuery, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.CallbackQuery)) }, mw)
 }
 
 // WidgetQuery Регистрация обработчика события widget_query; payload — *types.WidgetQuery.
-func (h *Handlers) WidgetQuery(fn func(ctx Context, query *types.WidgetQuery) error, mw ...MiddlewareFunc) {
-	h.register(EventWidgetQuery, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.WidgetQuery)) }, mw)
+func (h *Handlers) WidgetQuery(fn func(ctx BotContext, query *types.WidgetQuery) error, mw ...MiddlewareFunc) {
+	h.register(EventWidgetQuery, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.WidgetQuery)) }, mw)
 }
 
 // SharedWidgetQuery Регистрация обработчика события shared_widget_query; payload — *types.SharedWidgetQuery.
-func (h *Handlers) SharedWidgetQuery(fn func(ctx Context, query *types.SharedWidgetQuery) error, mw ...MiddlewareFunc) {
-	h.register(EventSharedWidgetQuery, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.SharedWidgetQuery)) }, mw)
+func (h *Handlers) SharedWidgetQuery(fn func(ctx BotContext, query *types.SharedWidgetQuery) error, mw ...MiddlewareFunc) {
+	h.register(EventSharedWidgetQuery, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.SharedWidgetQuery)) }, mw)
 }
 
 // ShippingQuery Регистрация обработчика события shipping_query; payload — *types.ShippingQuery.
-func (h *Handlers) ShippingQuery(fn func(ctx Context, query *types.ShippingQuery) error, mw ...MiddlewareFunc) {
-	h.register(EventShippingQuery, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ShippingQuery)) }, mw)
+func (h *Handlers) ShippingQuery(fn func(ctx BotContext, query *types.ShippingQuery) error, mw ...MiddlewareFunc) {
+	h.register(EventShippingQuery, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ShippingQuery)) }, mw)
 }
 
 // PreCheckoutQuery Регистрация обработчика события pre_checkout_query; payload — *types.PreCheckoutQuery.
-func (h *Handlers) PreCheckoutQuery(fn func(ctx Context, query *types.PreCheckoutQuery) error, mw ...MiddlewareFunc) {
-	h.register(EventPreCheckoutQuery, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.PreCheckoutQuery)) }, mw)
+func (h *Handlers) PreCheckoutQuery(fn func(ctx BotContext, query *types.PreCheckoutQuery) error, mw ...MiddlewareFunc) {
+	h.register(EventPreCheckoutQuery, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.PreCheckoutQuery)) }, mw)
 }
 
 // PurchasedPaidMedia Регистрация обработчика события purchased_paid_media; payload — *types.PaidMediaPurchased.
-func (h *Handlers) PurchasedPaidMedia(fn func(ctx Context, purchased *types.PaidMediaPurchased) error, mw ...MiddlewareFunc) {
-	h.register(EventPurchasedPaidMedia, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.PaidMediaPurchased)) }, mw)
+func (h *Handlers) PurchasedPaidMedia(fn func(ctx BotContext, purchased *types.PaidMediaPurchased) error, mw ...MiddlewareFunc) {
+	h.register(EventPurchasedPaidMedia, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.PaidMediaPurchased)) }, mw)
 }
 
 // Poll Регистрация обработчика события poll; payload — *types.Poll.
-func (h *Handlers) Poll(fn func(ctx Context, poll *types.Poll) error, mw ...MiddlewareFunc) {
-	h.register(EventPoll, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Poll)) }, mw)
+func (h *Handlers) Poll(fn func(ctx BotContext, poll *types.Poll) error, mw ...MiddlewareFunc) {
+	h.register(EventPoll, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Poll)) }, mw)
 }
 
 // PollAnswer Регистрация обработчика события poll_answer; payload — *types.PollAnswer.
-func (h *Handlers) PollAnswer(fn func(ctx Context, answer *types.PollAnswer) error, mw ...MiddlewareFunc) {
-	h.register(EventPollAnswer, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.PollAnswer)) }, mw)
+func (h *Handlers) PollAnswer(fn func(ctx BotContext, answer *types.PollAnswer) error, mw ...MiddlewareFunc) {
+	h.register(EventPollAnswer, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.PollAnswer)) }, mw)
 }
 
 // MyChatMember Регистрация обработчика события my_chat_member; payload — *types.ChatMemberUpdated.
-func (h *Handlers) MyChatMember(fn func(ctx Context, updated *types.ChatMemberUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventMyChatMember, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ChatMemberUpdated)) }, mw)
+func (h *Handlers) MyChatMember(fn func(ctx BotContext, updated *types.ChatMemberUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventMyChatMember, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ChatMemberUpdated)) }, mw)
 }
 
 // ChatMember Регистрация обработчика события chat_member; payload — *types.ChatMemberUpdated.
-func (h *Handlers) ChatMember(fn func(ctx Context, updated *types.ChatMemberUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventChatMember, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ChatMemberUpdated)) }, mw)
+func (h *Handlers) ChatMember(fn func(ctx BotContext, updated *types.ChatMemberUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventChatMember, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ChatMemberUpdated)) }, mw)
 }
 
 // ChatJoinRequest Регистрация обработчика события chat_join_request; payload — *types.ChatJoinRequest.
-func (h *Handlers) ChatJoinRequest(fn func(ctx Context, request *types.ChatJoinRequest) error, mw ...MiddlewareFunc) {
-	h.register(EventChatJoinRequest, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ChatJoinRequest)) }, mw)
+func (h *Handlers) ChatJoinRequest(fn func(ctx BotContext, request *types.ChatJoinRequest) error, mw ...MiddlewareFunc) {
+	h.register(EventChatJoinRequest, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ChatJoinRequest)) }, mw)
 }
 
 // ChatBoost Регистрация обработчика события chat_boost; payload — *types.ChatBoostUpdated.
-func (h *Handlers) ChatBoost(fn func(ctx Context, updated *types.ChatBoostUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventChatBoost, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ChatBoostUpdated)) }, mw)
+func (h *Handlers) ChatBoost(fn func(ctx BotContext, updated *types.ChatBoostUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventChatBoost, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ChatBoostUpdated)) }, mw)
 }
 
 // RemovedChatBoost Регистрация обработчика события removed_chat_boost; payload — *types.ChatBoostRemoved.
-func (h *Handlers) RemovedChatBoost(fn func(ctx Context, removed *types.ChatBoostRemoved) error, mw ...MiddlewareFunc) {
-	h.register(EventRemovedChatBoost, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ChatBoostRemoved)) }, mw)
+func (h *Handlers) RemovedChatBoost(fn func(ctx BotContext, removed *types.ChatBoostRemoved) error, mw ...MiddlewareFunc) {
+	h.register(EventRemovedChatBoost, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ChatBoostRemoved)) }, mw)
 }
 
 // ManagedBot Регистрация обработчика события managed_bot; payload — *types.ManagedBotUpdated.
-func (h *Handlers) ManagedBot(fn func(ctx Context, updated *types.ManagedBotUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventManagedBot, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.ManagedBotUpdated)) }, mw)
+func (h *Handlers) ManagedBot(fn func(ctx BotContext, updated *types.ManagedBotUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventManagedBot, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.ManagedBotUpdated)) }, mw)
 }
 
 // Subscription Регистрация обработчика события subscription; payload — *types.BotSubscriptionUpdated.
-func (h *Handlers) Subscription(fn func(ctx Context, updated *types.BotSubscriptionUpdated) error, mw ...MiddlewareFunc) {
-	h.register(EventSubscription, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.BotSubscriptionUpdated)) }, mw)
+func (h *Handlers) Subscription(fn func(ctx BotContext, updated *types.BotSubscriptionUpdated) error, mw ...MiddlewareFunc) {
+	h.register(EventSubscription, func(ctx Context, payload any) error {
+		return fn(ctx.(BotContext), payload.(*types.BotSubscriptionUpdated))
+	}, mw)
 }
 
 // StoppedMessageGeneration Регистрация обработчика события stopped_message_generation; payload — *types.MessageGenerationStopped.
-func (h *Handlers) StoppedMessageGeneration(fn func(ctx Context, stopped *types.MessageGenerationStopped) error, mw ...MiddlewareFunc) {
-	h.register(EventStoppedMessageGeneration, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.MessageGenerationStopped)) }, mw)
+func (h *Handlers) StoppedMessageGeneration(fn func(ctx BotContext, stopped *types.MessageGenerationStopped) error, mw ...MiddlewareFunc) {
+	h.register(EventStoppedMessageGeneration, func(ctx Context, payload any) error {
+		return fn(ctx.(BotContext), payload.(*types.MessageGenerationStopped))
+	}, mw)
 }
 
 // TelegramUser Регистрация обработчика сквозного события telegram_user; payload — *types.User.
-func (h *Handlers) TelegramUser(fn func(ctx Context, user *types.User) error, mw ...MiddlewareFunc) {
-	h.register(EventTelegramUser, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.User)) }, mw)
+func (h *Handlers) TelegramUser(fn func(ctx BotContext, user *types.User) error, mw ...MiddlewareFunc) {
+	h.register(EventTelegramUser, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.User)) }, mw)
 }
 
 // MessageText Регистрация обработчика подтипа контента message_text; payload — *types.Message.
-func (h *Handlers) MessageText(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageText, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageText(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageText, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessagePhoto Регистрация обработчика подтипа контента message_photo; payload — *types.Message.
-func (h *Handlers) MessagePhoto(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessagePhoto, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessagePhoto(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessagePhoto, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageAudio Регистрация обработчика подтипа контента message_audio; payload — *types.Message.
-func (h *Handlers) MessageAudio(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageAudio, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageAudio(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageAudio, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageDocument Регистрация обработчика подтипа контента message_document; payload — *types.Message.
-func (h *Handlers) MessageDocument(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageDocument, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageDocument(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageDocument, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageSticker Регистрация обработчика подтипа контента message_sticker; payload — *types.Message.
-func (h *Handlers) MessageSticker(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageSticker, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageSticker(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageSticker, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageVideo Регистрация обработчика подтипа контента message_video; payload — *types.Message.
-func (h *Handlers) MessageVideo(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageVideo, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageVideo(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageVideo, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageVideoNote Регистрация обработчика подтипа контента message_video_note; payload — *types.Message.
-func (h *Handlers) MessageVideoNote(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageVideoNote, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageVideoNote(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageVideoNote, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageVoice Регистрация обработчика подтипа контента message_voice; payload — *types.Message.
-func (h *Handlers) MessageVoice(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageVoice, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageVoice(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageVoice, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessagePoll Регистрация обработчика подтипа контента message_poll; payload — *types.Message.
-func (h *Handlers) MessagePoll(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessagePoll, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessagePoll(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessagePoll, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageLocation Регистрация обработчика подтипа контента message_location; payload — *types.Message.
-func (h *Handlers) MessageLocation(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageLocation, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageLocation(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageLocation, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageVenue Регистрация обработчика подтипа контента message_venue; payload — *types.Message.
-func (h *Handlers) MessageVenue(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageVenue, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageVenue(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageVenue, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageContact Регистрация обработчика подтипа контента message_contact; payload — *types.Message.
-func (h *Handlers) MessageContact(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageContact, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageContact(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageContact, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageDice Регистрация обработчика подтипа контента message_dice; payload — *types.Message.
-func (h *Handlers) MessageDice(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageDice, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageDice(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageDice, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageGame Регистрация обработчика подтипа контента message_game; payload — *types.Message.
-func (h *Handlers) MessageGame(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageGame, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageGame(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageGame, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageInvoice Регистрация обработчика подтипа контента message_invoice; payload — *types.Message.
-func (h *Handlers) MessageInvoice(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageInvoice, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageInvoice(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageInvoice, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageChecklist Регистрация обработчика подтипа контента message_checklist; payload — *types.Message.
-func (h *Handlers) MessageChecklist(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageChecklist, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageChecklist(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageChecklist, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }
 
 // MessageStory Регистрация обработчика подтипа контента message_story; payload — *types.Message.
-func (h *Handlers) MessageStory(fn func(ctx Context, message *types.Message) error, mw ...MiddlewareFunc) {
-	h.register(EventMessageStory, func(ctx Context, payload any) error { return fn(ctx, payload.(*types.Message)) }, mw)
+func (h *Handlers) MessageStory(fn func(ctx BotContext, message *types.Message) error, mw ...MiddlewareFunc) {
+	h.register(EventMessageStory, func(ctx Context, payload any) error { return fn(ctx.(BotContext), payload.(*types.Message)) }, mw)
 }

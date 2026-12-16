@@ -20,10 +20,10 @@ import (
 
 // Шаблоны сообщений и заголовков запросов.
 const (
-	tplLogRetryNetwork        = "сетевая ошибка вызова %s, повтор через %s: %v."
-	tplLogRetryFlood          = "превышен лимит частоты вызова %s, повтор через %s."
+	tplLogRetryNetwork        = "Сетевая ошибка вызова %s, повтор через %s: %v."
+	tplLogRetryFlood          = "Превышен лимит частоты вызова %s, повтор через %s."
+	errEncodeUnsupportedField = "Не удалось закодировать параметр %q типа %s: %v."
 	contentTypeForm           = "application/x-www-form-urlencoded"
-	errEncodeUnsupportedField = "не удалось закодировать параметр %q типа %s: %v."
 	floodWaitDefault          = time.Second
 )
 
@@ -36,12 +36,12 @@ type apiResponseEnvelope struct {
 	Parameters  *types.ResponseParameters `json:"parameters,omitempty"`
 }
 
-// requestValidator Интерфейс валидации запроса перед отправкой.
+// Интерфейс валидации запроса перед отправкой.
 type requestValidator interface {
 	Validate() (err error)
 }
 
-// requestPayload Тело запроса и служебные данные для HTTP-вызова.
+// Тело запроса и служебные данные для HTTP-вызова.
 type requestPayload struct {
 	// body Тело запроса.
 	body io.Reader
@@ -51,7 +51,7 @@ type requestPayload struct {
 	chatID string
 }
 
-// doRequest Выполнение вызова метода API: валидация, кодирование параметров,
+// Выполнение вызова метода API: валидация, кодирование параметров,
 // лимитер отправки, повторы сетевых ошибок и ожидание лимита частоты.
 // Результат успешного вызова декодируется в ret; ret nil — вызов без результата.
 func (api *API) doRequest(ctx context.Context, method string, req any, ret any) (err error) {
@@ -90,7 +90,7 @@ func (api *API) doRequest(ctx context.Context, method string, req any, ret any) 
 	return
 }
 
-// encodePayload Кодирование запроса: multipart/form-data при наличии файлов
+// Кодирование запроса: multipart/form-data при наличии файлов
 // с содержимым, иначе application/x-www-form-urlencoded.
 func (api *API) encodePayload(req any) (ret requestPayload, err error) {
 	var (
@@ -115,7 +115,7 @@ func (api *API) encodePayload(req any) (ret requestPayload, err error) {
 	return
 }
 
-// attempt Одна попытка вызова метода API. Возвращает флаг завершения цикла
+// Одна попытка вызова метода API. Возвращает флаг завершения цикла
 // попыток и ошибку попытки; при повторе флаг завершения снят.
 func (api *API) attempt(ctx context.Context, method string, payload requestPayload, ret any, n int) (end bool, err error) {
 	var (
@@ -169,21 +169,21 @@ func (api *API) attempt(ctx context.Context, method string, payload requestPaylo
 	return
 }
 
-// methodURL Адрес вызова метода API по шаблону эндпоинта.
+// Адрес вызова метода API по шаблону эндпоинта.
 func (api *API) methodURL(method string) (ret string) {
 	ret = fmt.Sprintf(api.endpointApi, api.token, method)
 
 	return
 }
 
-// fileURL Адрес загрузки файла по шаблону файлового эндпоинта.
+// Адрес загрузки файла по шаблону файлового эндпоинта.
 func (api *API) fileURL(path string) (ret string) {
 	ret = fmt.Sprintf(api.endpointFile, api.token, path)
 
 	return
 }
 
-// decodeEnvelope Десериализация конверта ответа и результата вызова.
+// Десериализация конверта ответа и результата вызова.
 func (api *API) decodeEnvelope(resp *http.Response, ret any) (err error) {
 	var (
 		env apiResponseEnvelope
@@ -200,16 +200,22 @@ func (api *API) decodeEnvelope(resp *http.Response, ret any) (err error) {
 		err = apiErr
 		return
 	}
-	// Методы с результатом «Message or True» возвращают true без объекта.
-	if ret == nil || len(env.Result) == 0 || bytes.Equal(bytes.TrimSpace(env.Result), []byte("true")) {
+	// Методы с результатом «Message or True» возвращают true без объекта;
+	// булев результат (доступность имени и подобное) разбирается всегда.
+	if ret == nil || len(env.Result) == 0 {
 		return
+	}
+	if bytes.Equal(bytes.TrimSpace(env.Result), []byte("true")) {
+		if _, ok := ret.(*bool); !ok {
+			return
+		}
 	}
 	err = json.Unmarshal(env.Result, ret)
 
 	return
 }
 
-// floodRetryAfter Вычисление времени ожидания повтора при превышении лимита
+// Вычисление времени ожидания повтора при превышении лимита
 // частоты: заголовок Retry-After, при его отсутствии — параметр retry_after.
 func floodRetryAfter(resp *http.Response, apiErr *Error) (ret time.Duration) {
 	var (
@@ -230,7 +236,7 @@ func floodRetryAfter(resp *http.Response, apiErr *Error) (ret time.Duration) {
 	return
 }
 
-// backoff Вычисление задержки повтора сетевой ошибки: base, 2×base, 4×base…
+// Вычисление задержки повтора сетевой ошибки: base, 2×base, 4×base…
 func (rc *retryConfiguration) backoff(n int) (ret time.Duration) {
 	var (
 		delay time.Duration
@@ -245,7 +251,7 @@ func (rc *retryConfiguration) backoff(n int) (ret time.Duration) {
 	return
 }
 
-// sleepContext Ожидание с возможностью отмены через контекст.
+// Ожидание с возможностью отмены через контекст.
 func sleepContext(ctx context.Context, d time.Duration) (err error) {
 	var (
 		timer *time.Timer
@@ -262,13 +268,13 @@ func sleepContext(ctx context.Context, d time.Duration) (err error) {
 	return
 }
 
-// drainAndClose Освобождение тела ответа для повторного использования соединения.
+// Освобождение тела ответа для повторного использования соединения.
 func drainAndClose(body io.ReadCloser) {
 	_, _ = io.Copy(io.Discard, io.LimitReader(body, 4096))
 	_ = body.Close()
 }
 
-// encode Кодирование request-структуры в параметры вызова: скаляры — строки,
+// Кодирование request-структуры в параметры вызова: скаляры — строки,
 // объекты и списки — сериализованный JSON, даты — unixtime.
 //
 //goland:noinspection GoErrorStringFormat,DuplicatedCode
@@ -316,7 +322,7 @@ func (api *API) encode(req any) (ret url.Values, err error) {
 	return
 }
 
-// encodeValue Кодирование одного значения параметра в строку.
+// Кодирование одного значения параметра в строку.
 func encodeValue(rv reflect.Value) (ret string, err error) {
 	var (
 		data []byte

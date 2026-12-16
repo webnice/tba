@@ -26,25 +26,25 @@ import (
 	"testing"
 )
 
-// schemaTypesFile Путь к машиночитаемой схеме Bot API относительно пакета теста.
+// Путь к машиночитаемой схеме Bot API относительно пакета теста.
 const schemaTypesFile = "../../schema/bot-api.json"
 
-// typesDir Директория проверяемого пакета types относительно пакета теста.
+// Директория проверяемого пакета types относительно пакета теста.
 const typesDir = "../../types"
 
-// tplSchemaRead Шаблон ошибки чтения схемы.
+// Шаблон ошибки чтения схемы.
 const tplSchemaRead = "не удалось прочитать схему %q: %v."
 
-// tplSchemaParse Шаблон ошибки разбора схемы.
+// Шаблон ошибки разбора схемы.
 const tplSchemaParse = "не удалось разобрать схему %q: %v."
 
-// tplParseFile Шаблон ошибки разбора файла пакета.
+// Шаблон ошибки разбора файла пакета.
 const tplParseFile = "не удалось разобрать файл %q: %v."
 
-// tplCheck Шаблон ошибки проверки.
+// Шаблон ошибки проверки.
 const tplCheck = "пакет types: %s."
 
-// schemaField Поле типа или параметр метода в схеме Bot API.
+// Поле типа или параметр метода в схеме Bot API.
 type schemaField struct {
 	Name        string `json:"name"`
 	APIType     string `json:"apiType"`
@@ -53,7 +53,7 @@ type schemaField struct {
 	Description string `json:"description"`
 }
 
-// schemaType Тип объекта Bot API в схеме.
+// Тип объекта Bot API в схеме.
 type schemaType struct {
 	Name        string        `json:"name"`
 	Section     string        `json:"section"`
@@ -61,13 +61,13 @@ type schemaType struct {
 	Fields      []schemaField `json:"fields"`
 }
 
-// schema Корневая структура схемы Bot API.
+// Корневая структура схемы Bot API.
 type schema struct {
 	Version string       `json:"version"`
 	Types   []schemaType `json:"types"`
 }
 
-// normalizeName Приведение имени сущности или поля Bot API к имени Go:
+// Приведение имени сущности или поля Bot API к имени Go:
 // snake_case → CamelCase с исправлением аббревиатур (Id → ID, Url → URL,
 // Uri → URI), например message_id → MessageID, inline_url → InlineURL.
 // Имена типов в схеме записаны в CamelCase (MessageId, LoginUrl) — они
@@ -131,7 +131,7 @@ func normalizeName(name string) (ret string) {
 	return
 }
 
-// fieldTypeName Ожидаемое строковое представление типа поля по данным схемы.
+// Ожидаемое строковое представление типа поля по данным схемы.
 func fieldTypeName(field schemaField) (ret string, ok bool) {
 	var (
 		goType string
@@ -166,7 +166,17 @@ func fieldTypeName(field schemaField) (ret string, ok bool) {
 	return
 }
 
-// loadSchema Загрузка машиночитаемой схемы Bot API.
+// Поля отправки файлов: схема Bot API описывает их строкой
+// (идентификатор, URL или attach://имя), пакет использует File для
+// загрузки содержимого multipart-запроса.
+var fileUploadExceptions = map[string]map[string]bool{
+	"InputProfilePhotoStatic":   {"Photo": true},
+	"InputProfilePhotoAnimated": {"Animation": true},
+	"InputStoryContentPhoto":    {"Photo": true},
+	"InputStoryContentVideo":    {"Video": true},
+}
+
+// Загрузка машиночитаемой схемы Bot API.
 func loadSchema(t *testing.T) (ret *schema) {
 	t.Helper()
 
@@ -186,7 +196,7 @@ func loadSchema(t *testing.T) (ret *schema) {
 	return
 }
 
-// loadPackageTypes Загрузка объявленных типов пакета types через go/types.
+// Загрузка объявленных типов пакета types через go/types.
 func loadPackageTypes(t *testing.T) (ret map[string]types.Object) {
 	t.Helper()
 
@@ -241,7 +251,7 @@ func loadPackageTypes(t *testing.T) (ret map[string]types.Object) {
 	return
 }
 
-// unionInterfaces Имена union-интерфейсов пакета types (union.go).
+// Имена union-интерфейсов пакета types (union.go).
 var unionInterfaces = map[string]bool{
 	"ChatMember": true, "ReactionType": true, "MessageOrigin": true,
 	"PaidMedia": true, "BackgroundFill": true, "BackgroundType": true,
@@ -255,7 +265,7 @@ var unionInterfaces = map[string]bool{
 	"ReplyMarkup": true, "MaybeInaccessibleMessage": true,
 }
 
-// hasUnionUnmarshal Проверка наличия метода UnmarshalJSON у типа.
+// Проверка наличия метода UnmarshalJSON у типа.
 func hasUnionUnmarshal(tname *types.TypeName) (ret bool) {
 	var (
 		ms = types.NewMethodSet(types.NewPointer(tname.Type()))
@@ -272,7 +282,7 @@ func hasUnionUnmarshal(tname *types.TypeName) (ret bool) {
 	return
 }
 
-// unionFieldNeed Проверка, является ли тип поля union-интерфейсом.
+// Проверка, является ли тип поля union-интерфейсом.
 func unionFieldNeed(ft types.Type) (ret bool) {
 	var (
 		named *types.Named
@@ -292,7 +302,7 @@ func unionFieldNeed(ft types.Type) (ret bool) {
 	return
 }
 
-// checkType Сверка одного типа схемы с объявленным типом пакета.
+// Сверка одного типа схемы с объявленным типом пакета.
 func checkType(t *testing.T, objects map[string]types.Object, st schemaType) {
 	t.Helper()
 
@@ -361,7 +371,13 @@ func checkType(t *testing.T, objects map[string]types.Object, st schemaType) {
 				t.Errorf(tplTag, goName, goField, st.Fields[n].Name+",omitempty", tag)
 			}
 			// Проверка типа поля.
-			if expType, ok = fieldTypeName(st.Fields[n]); ok {
+			if fileUploadExceptions[goName][goField] {
+				// Поле отправки файла: допускается только пакетный File.
+				got := types.TypeString(strct.Field(m).Type(), func(p *types.Package) string { return "" })
+				if got != "File" {
+					t.Errorf(tplType, goName, goField, "File", got)
+				}
+			} else if expType, ok = fieldTypeName(st.Fields[n]); ok {
 				got := types.TypeString(strct.Field(m).Type(), func(p *types.Package) string { return "" })
 				if got != expType {
 					t.Errorf(tplType, goName, goField, expType, got)

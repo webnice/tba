@@ -118,7 +118,7 @@ type EditEphemeralMessageCaptionRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле caption_entities.
-	CaptionEntities []types.MessageEntity `json:"caption_entities"`
+	CaptionEntities []types.MessageEntity `json:"caption_entities,omitempty"`
 	// Поле show_caption_above_media.
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
 	// Поле reply_markup.
@@ -191,9 +191,9 @@ type EditEphemeralMessageTextRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле entities.
-	Entities []types.MessageEntity `json:"entities"`
+	Entities []types.MessageEntity `json:"entities,omitempty"`
 	// Поле rich_message.
-	RichMessage types.InputRichMessage `json:"rich_message"`
+	RichMessage types.InputRichMessage `json:"rich_message,omitempty"`
 	// Поле link_preview_options.
 	LinkPreviewOptions *types.LinkPreviewOptions `json:"link_preview_options,omitempty"`
 	// Поле reply_markup.
@@ -237,6 +237,31 @@ func (r EditMessageChecklistRequest) Validate() (err error) {
 // EditMessageChecklist Вызов метода Bot API editMessageChecklist.
 func (api *API) EditMessageChecklist(req EditMessageChecklistRequest) (ret types.Message, err error) {
 	const methodName = "editMessageChecklist"
+
+	err = api.doRequest(api.ctx, methodName, req, &ret)
+
+	return
+}
+
+// EditMessageMediaRequest Параметры вызова EditMessageMedia.
+type EditMessageMediaRequest struct {
+	// Поле business_connection_id.
+	BusinessConnectionID *string `json:"business_connection_id,omitempty"`
+	// Поле chat_id.
+	ChatID *types.ChatID `json:"chat_id,omitempty"`
+	// Поле message_id.
+	MessageID *int64 `json:"message_id,omitempty"`
+	// Поле inline_message_id.
+	InlineMessageID *string `json:"inline_message_id,omitempty"`
+	// Поле media.
+	Media types.InputMedia `json:"media"`
+	// Поле reply_markup.
+	ReplyMarkup *types.InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+}
+
+// EditMessageMedia Вызов метода Bot API editMessageMedia.
+func (api *API) EditMessageMedia(req EditMessageMediaRequest) (ret types.Message, err error) {
+	const methodName = "editMessageMedia"
 
 	err = api.doRequest(api.ctx, methodName, req, &ret)
 

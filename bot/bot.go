@@ -185,7 +185,7 @@ func (api *API) WithContext(ctx context.Context) (ret *API) {
 	return
 }
 
-// makeHTTPClient Создание HTTP-клиента по умолчанию с настройками прокси
+// Создание HTTP-клиента по умолчанию с настройками прокси
 // и семейства протоколов.
 func makeHTTPClient(proxy *url.URL, family string) (ret *http.Client) {
 	var (
@@ -207,7 +207,7 @@ func makeHTTPClient(proxy *url.URL, family string) (ret *http.Client) {
 	return
 }
 
-// logf Запись служебного сообщения в логгер; при отключённом логгере — ничего.
+// Запись служебного сообщения в логгер; при отключённом логгере — ничего.
 func (api *API) logf(format string, args ...any) {
 	if api.logger != nil {
 		api.logger.Printf(format, args...)

@@ -247,7 +247,7 @@ type InputPollOption struct {
 	// TextEntities Сериализованный в JSON список специальных сущностей, встречающихся в тексте варианта опроса. Можно указать вместо text_parse_mode .
 	TextEntities []MessageEntity `json:"text_entities,omitempty"`
 	// Media Медиа, добавленное в вариант опроса.
-	Media InputPollOptionMedia `json:"media,omitempty"`
+	Media *InputPollOptionMedia `json:"media,omitempty"`
 }
 
 // InputPollOptionMedia Этот объект представляет содержимое варианта опроса для отправки. Это должно быть одно из следующего:.
@@ -267,9 +267,9 @@ type PollAnswer struct {
 	// PollID Уникальный идентификатор опроса.
 	PollID string `json:"poll_id"`
 	// VoterChat Чат, изменивший ответ в опросе, если голосующий анонимен.
-	VoterChat Chat `json:"voter_chat,omitempty"`
+	VoterChat *Chat `json:"voter_chat,omitempty"`
 	// User Пользователь, изменивший ответ на опрос, если голосующий не анонимен.
-	User User `json:"user,omitempty"`
+	User *User `json:"user,omitempty"`
 	// OptionIDs Идентификаторы выбранных вариантов ответа с нумерацией от 0. Может быть пустым, если голос был отозван.
 	OptionIDs []int64 `json:"option_ids"`
 	// OptionPersistentIDs Постоянные идентификаторы выбранных вариантов ответа. Может быть пустым, если голос был отозван.

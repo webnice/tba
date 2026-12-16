@@ -10,7 +10,7 @@ import (
 	"github.com/webnice/tba/v11/types"
 )
 
-// fakeContext Фейковый контекст события для тестов middleware.
+// Фейковый контекст события для тестов middleware.
 type fakeContext struct {
 	// Встроенный контекст.
 	context.Context
@@ -38,6 +38,24 @@ func (f *fakeContext) Chat() *types.Chat { return f.chat }
 
 // Sender Пользователь — инициатор события.
 func (f *fakeContext) Sender() *types.User { return f.sender }
+
+// ChatID Идентификатор чата события; 0, если событие не привязано к чату.
+func (f *fakeContext) ChatID() (ret int64) {
+	if f.chat != nil {
+		ret = f.chat.ID
+	}
+
+	return
+}
+
+// SenderID Идентификатор пользователя — инициатора события.
+func (f *fakeContext) SenderID() (ret int64) {
+	if f.sender != nil {
+		ret = f.sender.ID
+	}
+
+	return
+}
 
 // TestChatAllowlist Разрешённый чат проходит, запрещённый блокируется, обновление без чата проходит.
 func TestChatAllowlist(t *testing.T) {

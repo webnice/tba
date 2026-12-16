@@ -32,7 +32,7 @@ type Animation struct {
 	// Duration Длительность видео в секундах, заданная отправителем.
 	Duration int32 `json:"duration"`
 	// Thumbnail Миниатюра анимации, заданная отправителем.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 	// FileName Исходное имя файла анимации, заданное отправителем.
 	FileName string `json:"file_name,omitempty"`
 	// MimeType MIME-тип файла, указанный отправителем.
@@ -60,7 +60,7 @@ type Audio struct {
 	// FileSize Размер файла в байтах.
 	FileSize int64 `json:"file_size,omitempty"`
 	// Thumbnail Миниатюра обложки альбома, к которому относится музыкальный файл.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 }
 
 // Document Этот объект представляет обычный файл.
@@ -70,7 +70,7 @@ type Document struct {
 	// FileUniqueID Уникальный идентификатор этого файла, который должен оставаться одинаковым со временем и для разных ботов.
 	FileUniqueID string `json:"file_unique_id"`
 	// Thumbnail Миниатюра документа, заданная отправителем.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 	// FileName Исходное имя файла, заданное отправителем.
 	FileName string `json:"file_name,omitempty"`
 	// MimeType MIME-тип файла, указанный отправителем.
@@ -136,7 +136,7 @@ type Video struct {
 	// Duration Длительность видео в секундах, заданная отправителем.
 	Duration int32 `json:"duration"`
 	// Thumbnail Миниатюра видео.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 	// Cover Доступные размеры обложки видео в сообщении.
 	Cover []PhotoSize `json:"cover,omitempty"`
 	// StartTimestamp Метка времени в секундах, с которой видео будет воспроизводиться в сообщении.
@@ -162,7 +162,7 @@ type VideoNote struct {
 	// Duration Длительность видео в секундах, заданная отправителем.
 	Duration int32 `json:"duration"`
 	// Thumbnail Миниатюра видео.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 	// FileSize Размер файла в байтах.
 	FileSize int64 `json:"file_size,omitempty"`
 }
@@ -277,25 +277,25 @@ type Dice struct {
 // PollMedia В любом заданном объекте может присутствовать не более одного необязательного поля.
 type PollMedia struct {
 	// Animation Медиа — анимация, информация об анимации.
-	Animation Animation `json:"animation,omitempty"`
+	Animation *Animation `json:"animation,omitempty"`
 	// Audio Медиа — аудиофайл, информация о файле.
-	Audio Audio `json:"audio,omitempty"`
+	Audio *Audio `json:"audio,omitempty"`
 	// Document Медиа — обычный файл, информация о файле.
-	Document Document `json:"document,omitempty"`
+	Document *Document `json:"document,omitempty"`
 	// Link HTTP-ссылка, прикреплённая к варианту опроса.
-	Link Link `json:"link,omitempty"`
+	Link *Link `json:"link,omitempty"`
 	// LivePhoto Медиа — живое фото, информация о живом фото.
-	LivePhoto LivePhoto `json:"live_photo,omitempty"`
+	LivePhoto *LivePhoto `json:"live_photo,omitempty"`
 	// Location Медиа — общее местоположение, информация о местоположении.
-	Location Location `json:"location,omitempty"`
+	Location *Location `json:"location,omitempty"`
 	// Photo Медиа — фото, доступные размеры фото.
 	Photo []PhotoSize `json:"photo,omitempty"`
 	// Sticker Медиа — стикер, информация о стикере.
-	Sticker Sticker `json:"sticker,omitempty"`
+	Sticker *Sticker `json:"sticker,omitempty"`
 	// Venue Медиа — место проведения, информация о месте проведения.
-	Venue Venue `json:"venue,omitempty"`
+	Venue *Venue `json:"venue,omitempty"`
 	// Video Медиа — видео, информация о видео.
-	Video Video `json:"video,omitempty"`
+	Video *Video `json:"video,omitempty"`
 }
 
 // PollOption Этот объект содержит информацию об одном варианте ответа в опросе.
@@ -307,13 +307,13 @@ type PollOption struct {
 	// TextEntities Специальные сущности, которые встречаются в тексте варианта.
 	TextEntities []MessageEntity `json:"text_entities,omitempty"`
 	// Media Медиа, добавленное в вариант опроса.
-	Media PollMedia `json:"media,omitempty"`
+	Media *PollMedia `json:"media,omitempty"`
 	// VoterCount Количество пользователей, проголосовавших за этот вариант; может быть 0, если неизвестно.
 	VoterCount int64 `json:"voter_count"`
 	// AddedByUser Пользователь, добавивший вариант.
-	AddedByUser User `json:"added_by_user,omitempty"`
+	AddedByUser *User `json:"added_by_user,omitempty"`
 	// AddedByChat Чат, добавивший вариант.
-	AddedByChat Chat `json:"added_by_chat,omitempty"`
+	AddedByChat *Chat `json:"added_by_chat,omitempty"`
 	// AdditionDate Момент времени (Unix timestamp), когда вариант был добавлен.
 	AdditionDate int64 `json:"addition_date,omitempty"`
 }
@@ -351,7 +351,7 @@ type Poll struct {
 	// ExplanationEntities Специальные сущности, такие как имена пользователей, URL, команды бота и т. д., которые встречаются в пояснении.
 	ExplanationEntities []MessageEntity `json:"explanation_entities,omitempty"`
 	// ExplanationMedia Медиа, добавленное в пояснение викторины.
-	ExplanationMedia PollMedia `json:"explanation_media,omitempty"`
+	ExplanationMedia *PollMedia `json:"explanation_media,omitempty"`
 	// OpenPeriod Длительность активности опроса в секундах после создания.
 	OpenPeriod int64 `json:"open_period,omitempty"`
 	// CloseDate Момент времени (Unix timestamp), когда опрос будет автоматически закрыт.
@@ -361,7 +361,7 @@ type Poll struct {
 	// DescriptionEntities Специальные сущности, такие как имена пользователей, URL, команды бота и т. д., которые встречаются в описании.
 	DescriptionEntities []MessageEntity `json:"description_entities,omitempty"`
 	// Media Медиа, добавленное в описание опроса; только для опросов внутри объекта Message.
-	Media PollMedia `json:"media,omitempty"`
+	Media *PollMedia `json:"media,omitempty"`
 }
 
 // Location Этот объект представляет точку на карте.

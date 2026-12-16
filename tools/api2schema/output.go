@@ -75,7 +75,7 @@ func writeRegistry(path string, doc *schema, rep *report) (err error) {
 	return
 }
 
-// buildRegistry Формирует текст реестра структур.
+// Формирует текст реестра структур.
 //
 //goland:noinspection DuplicatedCode
 func buildRegistry(doc *schema, rep *report) (text string) {

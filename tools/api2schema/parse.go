@@ -306,7 +306,7 @@ func isOptional(description string) (opt bool) {
 	return
 }
 
-// isUploadField Является ли поле файловым полем объекта отправки: объекты
+// Является ли поле файловым полем объекта отправки: объекты
 // InputMedia*/InputPaidMedia* (поля media и thumbnail) и InputSticker
 // (поле sticker) передают файлы как file_id, URL или multipart-часть.
 func isUploadField(context string, name string) (ret bool) {
@@ -344,7 +344,7 @@ func truncate(s string, max int) (out string) {
 	return
 }
 
-// int32FieldNames Имена полей с 32-битным целочисленным типом.
+// Имена полей с 32-битным целочисленным типом.
 var int32FieldNames = map[string]bool{
 	"offset":   true,
 	"limit":    true,
@@ -353,7 +353,7 @@ var int32FieldNames = map[string]bool{
 	"duration": true,
 }
 
-// dateFieldNames Имена полей-дат с типом time.Time.
+// Имена полей-дат с типом time.Time.
 var dateFieldNames = map[string]bool{
 	"date":        true,
 	"expire_date": true,

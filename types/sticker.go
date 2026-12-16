@@ -17,7 +17,7 @@ type Sticker struct {
 	// IsVideo Истина, если стикер является видео-стикером.
 	IsVideo bool `json:"is_video"`
 	// Thumbnail Миниатюра стикера в формате .WEBP или .JPG.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 	// Emoji Эмодзи, связанный со стикером.
 	Emoji string `json:"emoji,omitempty"`
 	// SetName Имя стикерсета, к которому принадлежит стикер.
@@ -25,7 +25,7 @@ type Sticker struct {
 	// PremiumAnimation Для премиальных обычных стикеров — премиальная анимация стикера.
 	PremiumAnimation File `json:"premium_animation,omitempty"`
 	// MaskPosition Для масок-стикеров — позиция, где следует разместить маску.
-	MaskPosition MaskPosition `json:"mask_position,omitempty"`
+	MaskPosition *MaskPosition `json:"mask_position,omitempty"`
 	// CustomEmojiID Для кастомных эмодзи-стикеров — уникальный идентификатор кастомного эмодзи.
 	CustomEmojiID string `json:"custom_emoji_id,omitempty"`
 	// NeedsRepainting Истина, если стикер должен перекрашиваться в цвет текста в сообщениях, цвет значка Telegram Premium в статусе эмодзи, белый цвет на фото.
@@ -45,7 +45,7 @@ type StickerSet struct {
 	// Stickers Список всех установленных стикеров.
 	Stickers []Sticker `json:"stickers"`
 	// Thumbnail Миниатюра набора стикеров в формате .WEBP, .TGS или .WEBM.
-	Thumbnail PhotoSize `json:"thumbnail,omitempty"`
+	Thumbnail *PhotoSize `json:"thumbnail,omitempty"`
 }
 
 // MaskPosition Этот объект описывает положение на лице, где по умолчанию следует размещать маску.
@@ -69,7 +69,7 @@ type InputSticker struct {
 	// EmojiList Список из 1–20 эмодзи, связанных со стикером.
 	EmojiList []string `json:"emoji_list"`
 	// MaskPosition Позиция, где маску следует разместить на лицах. Только для стикеров “mask”.
-	MaskPosition MaskPosition `json:"mask_position,omitempty"`
+	MaskPosition *MaskPosition `json:"mask_position,omitempty"`
 	// Keywords Список из 0–20 поисковых ключевых слов для стикера общей длиной до 64 символов. Только для стикеров “regular” и “custom_emoji”.
 	Keywords []string `json:"keywords,omitempty"`
 }

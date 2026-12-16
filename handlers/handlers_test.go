@@ -12,7 +12,7 @@ import (
 	"github.com/webnice/tba/v11/types"
 )
 
-// newTestHandlers Создание диспетчера с тестовым клиентом.
+// Создание диспетчера с тестовым клиентом.
 func newTestHandlers(t *testing.T, opt ...Option) (ret *Handlers) {
 	var (
 		api *bot.API
@@ -27,21 +27,21 @@ func newTestHandlers(t *testing.T, opt ...Option) (ret *Handlers) {
 	return
 }
 
-// testTime Тестовое время события.
+// Тестовое время события.
 func testTime() (ret types.Time) {
 	ret = types.Time{Time: time.Unix(1700000000, 0).UTC()}
 
 	return
 }
 
-// messageUpdate Обновление с текстовым сообщением.
+// Обновление с текстовым сообщением.
 func messageUpdate(text string) (ret *types.Update) {
-	ret = &types.Update{UpdateID: 1, Message: types.Message{
+	ret = &types.Update{UpdateID: 1, Message: &types.Message{
 		MessageID: 1,
 		Date:      testTime(),
 		Text:      text,
 		Chat:      types.Chat{ID: 100, Type: "private"},
-		From:      types.User{ID: 7, FirstName: "tester"},
+		From:      &types.User{ID: 7, FirstName: "tester"},
 	}}
 
 	return
@@ -58,7 +58,7 @@ func TestDispatchMessage(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.Message(func(ctx Context, message *types.Message) error {
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		calls++
 		text = message.Text
 
@@ -79,12 +79,12 @@ func TestDispatchSubtypePriority(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.Message(func(ctx Context, message *types.Message) error {
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		messageCnt++
 
 		return nil
 	})
-	hnd.MessageText(func(ctx Context, message *types.Message) error {
+	hnd.MessageText(func(ctx BotContext, message *types.Message) error {
 		textCnt++
 
 		return nil
@@ -92,7 +92,7 @@ func TestDispatchSubtypePriority(t *testing.T) {
 	// Текстовое сообщение: срабатывает только подтип.
 	hnd.Process(messageUpdate("hello"))
 	// Сообщение с фото без текста: срабатывает только базовое событие.
-	hnd.Process(&types.Update{UpdateID: 2, Message: types.Message{
+	hnd.Process(&types.Update{UpdateID: 2, Message: &types.Message{
 		MessageID: 2, Date: testTime(),
 		Photo: []types.PhotoSize{{FileID: "f", Width: 1, Height: 1}},
 		Chat:  types.Chat{ID: 100, Type: "private"},
@@ -115,7 +115,7 @@ func TestMiddlewareChain(t *testing.T) {
 
 		return next()
 	})
-	hnd.Message(func(ctx Context, message *types.Message) error {
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		order = append(order, "handler")
 
 		return nil
@@ -141,14 +141,14 @@ func TestErrorHandler(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t, WithErrorHandler(func(ctx Context, err error) {
-		got, payload = err, ctx.Update().UpdateID
+		got, payload = err, ctx.ChatID()
 	}))
-	hnd.Message(func(ctx Context, message *types.Message) error {
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		return errors.New(expected)
 	})
 	hnd.Process(messageUpdate("x"))
-	if got == nil || got.Error() != expected || payload != 1 {
-		t.Fatalf("ErrorHandler: err=%v, update_id=%d.", got, payload)
+	if got == nil || got.Error() != expected || payload != 100 {
+		t.Fatalf("ErrorHandler: err=%v, chat_id=%d.", got, payload)
 	}
 }
 
@@ -162,7 +162,7 @@ func TestPanicRecovery(t *testing.T) {
 	hnd = newTestHandlers(t, WithErrorHandler(func(ctx Context, err error) {
 		got = err
 	}))
-	hnd.Message(func(ctx Context, message *types.Message) error {
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		panic("бум")
 	})
 	hnd.Process(messageUpdate("x"))
@@ -179,12 +179,12 @@ func TestDefaultHandler(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.Default(func(ctx Context, update *types.Update) error {
+	hnd.Default(func(ctx BotContext, update *types.Update) error {
 		got = update
 
 		return nil
 	})
-	hnd.Process(&types.Update{UpdateID: 9, Poll: types.Poll{ID: "p", Question: "вопрос"}})
+	hnd.Process(&types.Update{UpdateID: 9, Poll: &types.Poll{ID: "p", Question: "вопрос"}})
 	if got == nil || got.UpdateID != 9 {
 		t.Fatalf("Default: %+v.", got)
 	}
@@ -198,7 +198,7 @@ func TestTelegramUser(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.TelegramUser(func(ctx Context, user *types.User) error {
+	hnd.TelegramUser(func(ctx BotContext, user *types.User) error {
 		userID = user.ID
 
 		return nil
@@ -222,7 +222,7 @@ func TestWebhookHandlerHTTP(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.MessageText(func(ctx Context, message *types.Message) error {
+	hnd.MessageText(func(ctx BotContext, message *types.Message) error {
 		calls++
 
 		return nil
@@ -250,7 +250,7 @@ func TestContextShortcuts(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.Message(func(ctx Context, message *types.Message) error {
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		text, chat, sender = ctx.Text(), ctx.Chat().ID, ctx.Sender().ID
 
 		return nil

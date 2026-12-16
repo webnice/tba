@@ -32,19 +32,19 @@ func TestSendPhotoMultipart(t *testing.T) {
 		t.Fatalf("SendPhoto() вернул ошибку: %v.", err)
 	}
 	// Проверка multipart-запроса.
-	if len(m.contentType) == 0 || !strings.HasPrefix(m.contentType[0], "multipart/form-data") {
-		t.Fatalf(tplWrongCT, m.contentType)
+	if len(m.getContentTypes()) == 0 || !strings.HasPrefix(m.getContentTypes()[0], "multipart/form-data") {
+		t.Fatalf(tplWrongCT, m.getContentTypes())
 	}
-	if got := m.parts[0]["chat_id"]; got != "100" {
+	if got := m.getParts()[0]["chat_id"]; got != "100" {
 		t.Errorf(tplWrong, "chat_id", "100", got)
 	}
-	if got := m.parts[0]["caption"]; got != caption {
+	if got := m.getParts()[0]["caption"]; got != caption {
 		t.Errorf(tplWrong, "caption", caption, got)
 	}
-	if got := m.parts[0]["photo"]; got != "attach://photo" {
+	if got := m.getParts()[0]["photo"]; got != "attach://photo" {
 		t.Errorf(tplWrong, "photo", "attach://photo", got)
 	}
-	if got := string(m.files[0]["photo"]); got != fileBody {
+	if got := string(m.getFiles()[0]["photo"]); got != fileBody {
 		t.Errorf(tplWrong, "photo(содержимое)", fileBody, got)
 	}
 }
@@ -67,10 +67,10 @@ func TestSendPhotoFileID(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SendPhoto() вернул ошибку: %v.", err)
 	}
-	if len(m.contentType) != 0 {
-		t.Fatalf("multipart не ожидался, Content-Type: %q.", m.contentType[0])
+	if len(m.getContentTypes()) != 0 {
+		t.Fatalf("multipart не ожидался, Content-Type: %q.", m.getContentTypes()[0])
 	}
-	if got := m.requests[0].Get("photo"); got != "AgADAgADqacxG6sM" {
+	if got := m.getRequests()[0].Get("photo"); got != "AgADAgADqacxG6sM" {
 		t.Errorf("параметр photo: получено %q.", got)
 	}
 }
@@ -103,14 +103,14 @@ func TestSendMediaGroupAttach(t *testing.T) {
 		t.Fatalf("SendMediaGroup() вернул ошибку: %v.", err)
 	}
 	// Параметр media содержит JSON со ссылкой attach:// и file_id.
-	media := m.parts[0]["media"]
+	media := m.getParts()[0]["media"]
 	if !strings.Contains(media, `"attach://file0"`) {
 		t.Errorf(tplWrong, "media", "attach://file0", media)
 	}
 	if !strings.Contains(media, `"AgADAgADqacxG6sM"`) {
 		t.Errorf(tplWrong, "media", "file_id", media)
 	}
-	if got := string(m.files[0]["file0"]); got != "jpg-data" {
+	if got := string(m.getFiles()[0]["file0"]); got != "jpg-data" {
 		t.Errorf(tplWrong, "file0(содержимое)", "jpg-data", got)
 	}
 }

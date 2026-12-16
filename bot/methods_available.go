@@ -3,6 +3,7 @@
 package bot
 
 import (
+	"encoding/json"
 	"fmt"
 
 	"github.com/webnice/tba/v11/types"
@@ -209,6 +210,38 @@ func (api *API) BanChatSenderChat(req BanChatSenderChatRequest) (err error) {
 	const methodName = "banChatSenderChat"
 
 	err = api.doRequest(api.ctx, methodName, req, nil)
+
+	return
+}
+
+// CheckBusinessAccountUsernameRequest Параметры вызова CheckBusinessAccountUsername.
+type CheckBusinessAccountUsernameRequest struct {
+	// Поле business_connection_id.
+	BusinessConnectionID string `json:"business_connection_id"`
+	// Поле username.
+	Username string `json:"username"`
+}
+
+// Validate Проверка обязательных полей запроса CheckBusinessAccountUsernameRequest.
+func (r CheckBusinessAccountUsernameRequest) Validate() (err error) {
+	const errRequiredField = "параметр %s не может быть пустым"
+
+	if r.BusinessConnectionID == "" {
+		err = fmt.Errorf(errRequiredField, "business_connection_id")
+		return
+	}
+	if r.Username == "" {
+		err = fmt.Errorf(errRequiredField, "username")
+		return
+	}
+	return
+}
+
+// CheckBusinessAccountUsername Вызов метода Bot API checkBusinessAccountUsername.
+func (api *API) CheckBusinessAccountUsername(req CheckBusinessAccountUsernameRequest) (ret bool, err error) {
+	const methodName = "checkBusinessAccountUsername"
+
+	err = api.doRequest(api.ctx, methodName, req, &ret)
 
 	return
 }
@@ -480,7 +513,7 @@ func (api *API) DeleteForumTopic(req DeleteForumTopicRequest) (err error) {
 // DeleteMyCommandsRequest Параметры вызова DeleteMyCommands.
 type DeleteMyCommandsRequest struct {
 	// Поле scope.
-	Scope types.BotCommandScope `json:"scope"`
+	Scope types.BotCommandScope `json:"scope,omitempty"`
 	// Поле language_code.
 	LanguageCode *string `json:"language_code,omitempty"`
 }
@@ -650,9 +683,9 @@ type EditStoryRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле caption_entities.
-	CaptionEntities []types.MessageEntity `json:"caption_entities"`
+	CaptionEntities []types.MessageEntity `json:"caption_entities,omitempty"`
 	// Поле areas.
-	Areas []types.StoryArea `json:"areas"`
+	Areas []types.StoryArea `json:"areas,omitempty"`
 }
 
 // Validate Проверка обязательных полей запроса EditStoryRequest.
@@ -813,7 +846,21 @@ type GetChatAdministratorsRequest struct {
 func (api *API) GetChatAdministrators(req GetChatAdministratorsRequest) (ret []types.ChatMember, err error) {
 	const methodName = "getChatAdministrators"
 
-	err = api.doRequest(api.ctx, methodName, req, &ret)
+	var raw []json.RawMessage
+
+	// Получение сырого ответа: результат — список union-объектов.
+	if err = api.doRequest(api.ctx, methodName, req, &raw); err != nil {
+		return
+	}
+	ret = make([]types.ChatMember, 0, len(raw))
+	for _, item := range raw {
+		var elem types.ChatMember
+		if elem, err = types.UnmarshalChatMember(item); err != nil {
+			err = catalog.Decode.Bind(methodName, err.Error())
+			return
+		}
+		ret = append(ret, elem)
+	}
 
 	return
 }
@@ -878,7 +925,16 @@ type GetChatMenuButtonRequest struct {
 func (api *API) GetChatMenuButton(req GetChatMenuButtonRequest) (ret types.MenuButton, err error) {
 	const methodName = "getChatMenuButton"
 
-	err = api.doRequest(api.ctx, methodName, req, &ret)
+	var raw json.RawMessage
+
+	// Получение сырого ответа: результат — union-объект.
+	if err = api.doRequest(api.ctx, methodName, req, &raw); err != nil {
+		return
+	}
+	// Разбор union-объекта по дискриминатору.
+	if ret, err = types.UnmarshalMenuButton(raw); err != nil {
+		err = catalog.Decode.Bind(methodName, err.Error())
+	}
 
 	return
 }
@@ -942,7 +998,7 @@ func (api *API) GetManagedBotToken(req GetManagedBotTokenRequest) (ret string, e
 // GetMyCommandsRequest Параметры вызова GetMyCommands.
 type GetMyCommandsRequest struct {
 	// Поле scope.
-	Scope types.BotCommandScope `json:"scope"`
+	Scope types.BotCommandScope `json:"scope,omitempty"`
 	// Поле language_code.
 	LanguageCode *string `json:"language_code,omitempty"`
 }
@@ -1139,7 +1195,7 @@ type GiftPremiumSubscriptionRequest struct {
 	// Поле text_parse_mode.
 	TextParseMode *string `json:"text_parse_mode,omitempty"`
 	// Поле text_entities.
-	TextEntities []types.MessageEntity `json:"text_entities"`
+	TextEntities []types.MessageEntity `json:"text_entities,omitempty"`
 }
 
 // GiftPremiumSubscription Вызов метода Bot API giftPremiumSubscription.
@@ -1200,9 +1256,9 @@ type PostStoryRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле caption_entities.
-	CaptionEntities []types.MessageEntity `json:"caption_entities"`
+	CaptionEntities []types.MessageEntity `json:"caption_entities,omitempty"`
 	// Поле areas.
-	Areas []types.StoryArea `json:"areas"`
+	Areas []types.StoryArea `json:"areas,omitempty"`
 	// Поле post_to_chat_page.
 	PostToChatPage *bool `json:"post_to_chat_page,omitempty"`
 	// Поле protect_content.
@@ -1646,7 +1702,7 @@ type SendGiftRequest struct {
 	// Поле text_parse_mode.
 	TextParseMode *string `json:"text_parse_mode,omitempty"`
 	// Поле text_entities.
-	TextEntities []types.MessageEntity `json:"text_entities"`
+	TextEntities []types.MessageEntity `json:"text_entities,omitempty"`
 }
 
 // Validate Проверка обязательных полей запроса SendGiftRequest.
@@ -1682,7 +1738,7 @@ type SendMessageDraftRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле entities.
-	Entities []types.MessageEntity `json:"entities"`
+	Entities []types.MessageEntity `json:"entities,omitempty"`
 	// Поле can_stop.
 	CanStop *bool `json:"can_stop,omitempty"`
 	// Поле keep_on_stop.
@@ -1713,7 +1769,7 @@ type SendSharedWidgetRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле caption_entities.
-	CaptionEntities []types.MessageEntity `json:"caption_entities"`
+	CaptionEntities []types.MessageEntity `json:"caption_entities,omitempty"`
 	// Поле show_caption_above_media.
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
 	// Поле disable_notification.
@@ -1727,7 +1783,7 @@ type SendSharedWidgetRequest struct {
 	// Поле reply_parameters.
 	ReplyParameters *types.ReplyParameters `json:"reply_parameters,omitempty"`
 	// Поле reply_markup.
-	ReplyMarkup types.ReplyMarkup `json:"reply_markup"`
+	ReplyMarkup types.ReplyMarkup `json:"reply_markup,omitempty"`
 }
 
 // Validate Проверка обязательных полей запроса SendSharedWidgetRequest.
@@ -1771,7 +1827,7 @@ type SendWidgetRequest struct {
 	// Поле parse_mode.
 	ParseMode *string `json:"parse_mode,omitempty"`
 	// Поле caption_entities.
-	CaptionEntities []types.MessageEntity `json:"caption_entities"`
+	CaptionEntities []types.MessageEntity `json:"caption_entities,omitempty"`
 	// Поле show_caption_above_media.
 	ShowCaptionAboveMedia *bool `json:"show_caption_above_media,omitempty"`
 	// Поле allow_queries.
@@ -1789,7 +1845,7 @@ type SendWidgetRequest struct {
 	// Поле reply_parameters.
 	ReplyParameters *types.ReplyParameters `json:"reply_parameters,omitempty"`
 	// Поле reply_markup.
-	ReplyMarkup types.ReplyMarkup `json:"reply_markup"`
+	ReplyMarkup types.ReplyMarkup `json:"reply_markup,omitempty"`
 }
 
 // Validate Проверка обязательных полей запроса SendWidgetRequest.
@@ -2003,7 +2059,7 @@ type SetChatMenuButtonRequest struct {
 	// Поле chat_id.
 	ChatID *int64 `json:"chat_id,omitempty"`
 	// Поле menu_button.
-	MenuButton types.MenuButton `json:"menu_button"`
+	MenuButton types.MenuButton `json:"menu_button,omitempty"`
 }
 
 // SetChatMenuButton Вызов метода Bot API setChatMenuButton.
@@ -2097,7 +2153,7 @@ type SetManagedBotAccessSettingsRequest struct {
 	// Поле is_access_restricted.
 	IsAccessRestricted bool `json:"is_access_restricted"`
 	// Поле added_user_ids.
-	AddedUserIDs []int64 `json:"added_user_ids"`
+	AddedUserIDs []int64 `json:"added_user_ids,omitempty"`
 }
 
 // SetManagedBotAccessSettings Вызов метода Bot API setManagedBotAccessSettings.
@@ -2114,7 +2170,7 @@ type SetMyCommandsRequest struct {
 	// Поле commands.
 	Commands []types.BotCommand `json:"commands"`
 	// Поле scope.
-	Scope types.BotCommandScope `json:"scope"`
+	Scope types.BotCommandScope `json:"scope,omitempty"`
 	// Поле language_code.
 	LanguageCode *string `json:"language_code,omitempty"`
 }
@@ -2484,7 +2540,7 @@ type VerifyChatRequest struct {
 	// Поле custom_description_parse_mode.
 	CustomDescriptionParseMode *string `json:"custom_description_parse_mode,omitempty"`
 	// Поле custom_description_entities.
-	CustomDescriptionEntities []types.MessageEntity `json:"custom_description_entities"`
+	CustomDescriptionEntities []types.MessageEntity `json:"custom_description_entities,omitempty"`
 }
 
 // VerifyChat Вызов метода Bot API verifyChat.
@@ -2505,7 +2561,7 @@ type VerifyUserRequest struct {
 	// Поле custom_description_parse_mode.
 	CustomDescriptionParseMode *string `json:"custom_description_parse_mode,omitempty"`
 	// Поле custom_description_entities.
-	CustomDescriptionEntities []types.MessageEntity `json:"custom_description_entities"`
+	CustomDescriptionEntities []types.MessageEntity `json:"custom_description_entities,omitempty"`
 }
 
 // VerifyUser Вызов метода Bot API verifyUser.

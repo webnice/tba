@@ -1,7 +1,7 @@
 /*
 Package chi — chi-контроллер приёма webhook для регистрации URI-контроллеров
-веб-сервера: Controller: ctrl.Webhook. Проверяет маркер пути {token} как
-sha256(токен бота), диспетчеризует обновления через общий диспетчер пакета
+веб-сервера: Controller: ctrl. Webhook. Проверяет маркер пути {token} как
+sha256(токен бота), контролирует обновления через общий диспетчер пакета
 handlers. Ядро пакета handlers зависимости от chi не имеет.
 */
 package chi
@@ -25,7 +25,7 @@ const (
 
 // Controller Контроллер приёма webhook с проверкой маркера пути. Регистрация
 // как в проектах wd: Path "/telegram/webhook/{token}", метод POST,
-// Controller: ctrl.Webhook.
+// Controller: ctrl. Webhook.
 type Controller struct {
 	// hnd Диспетчер событий.
 	hnd *handlers.Handlers

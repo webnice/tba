@@ -15,12 +15,12 @@ import (
 	"strings"
 )
 
-// schema Документ машиночитаемой схемы Bot API.
+// Документ машиночитаемой схемы Bot API.
 type schema struct {
 	Methods []method `json:"methods"`
 }
 
-// method Описание одного метода Bot API.
+// Описание одного метода Bot API.
 type method struct {
 	Name    string  `json:"name"`
 	Section string  `json:"section"`
@@ -28,7 +28,7 @@ type method struct {
 	Params  []field `json:"params"`
 }
 
-// field Описание одного параметра метода.
+// Описание одного параметра метода.
 type field struct {
 	Name     string `json:"name"`
 	GoType   string `json:"goType"`
@@ -60,10 +60,16 @@ var skipMethods = map[string]bool{
 	"setBusinessAccountProfilePhoto":    true, // файл
 }
 
+// Методы с осмысленным булевым результатом: значение результата передаётся
+// вызывающему (доступность имени и подобное), а не только успех вызова.
+var boolResultMethods = map[string]bool{
+	"checkBusinessAccountUsername": true,
+}
+
 // Заголовок сгенерированных файлов.
 const generatedHeader = "// Код сгенерирован tools/methodsgen из schema/bot-api.json. НЕ РЕДАКТИРОВАТЬ ВРУЧНУЮ.\n\npackage bot\n\n"
 
-// main Точка входа генератора.
+// Точка входа генератора.
 func main() {
 	var (
 		buf     []byte
@@ -119,29 +125,41 @@ func main() {
 	fmt.Printf("сгенерировано: %s\n", strings.Join(report, "; "))
 }
 
-// importsBlock Блок импортов сгенерированного файла.
+// Блок импортов сгенерированного файла.
 func importsBlock(methods []method) (ret string) {
 	var (
-		useFmt bool
-		m      method
-		f      field
+		useFmt  bool
+		useJSON bool
+		m       method
+		f       field
 	)
 
 	for _, m = range methods {
+		if _, ok := unionResultHelpers[m.Returns]; ok {
+			useJSON = true
+		}
+		if _, ok := unionSliceResultHelper(m.Returns); ok {
+			useJSON = true
+		}
 		for _, f = range m.Params {
 			if f.Required && f.GoType == "string" {
 				useFmt = true
 			}
 		}
 	}
-	if useFmt {
+	switch {
+	case useFmt && useJSON:
+		return "import (\n\t\"encoding/json\"\n\t\"fmt\"\n\n\t\"github.com/webnice/tba/v11/types\"\n)\n\n"
+	case useFmt:
 		return "import (\n\t\"fmt\"\n\n\t\"github.com/webnice/tba/v11/types\"\n)\n\n"
+	case useJSON:
+		return "import (\n\t\"encoding/json\"\n\n\t\"github.com/webnice/tba/v11/types\"\n)\n\n"
 	}
 
 	return "import \"github.com/webnice/tba/v11/types\"\n\n"
 }
 
-// existingMethods Имена уже реализованных методов пакета bot.
+// Имена уже реализованных методов пакета bot.
 func existingMethods() (map[string]bool, error) {
 	var (
 		out []byte
@@ -160,7 +178,7 @@ func existingMethods() (map[string]bool, error) {
 	return ret, nil
 }
 
-// generateMethod Генерация request-структуры и метода API.
+// Генерация request-структуры и метода API.
 func generateMethod(m method) (ret string) {
 	var (
 		b      strings.Builder
@@ -177,12 +195,36 @@ func generateMethod(m method) (ret string) {
 		b.WriteString(v)
 	}
 	// Сигнатура метода по возвращаемому типу.
-	retSig = resultSignature(m.Returns)
+	retSig = resultSignature(m)
 	b.WriteString(fmt.Sprintf("// %s %s\n", exportedName(m.Name), docFirstLine(m)))
 	b.WriteString(fmt.Sprintf("func (api *API) %s(req %s) %s {\n", exportedName(m.Name), requestName(m.Name), retSig))
 	b.WriteString(fmt.Sprintf("\tconst methodName = %q\n\n", m.Name))
 	if m.Returns == "bool" || m.Returns == "" {
-		b.WriteString("\terr = api.doRequest(api.ctx, methodName, req, nil)\n\n\treturn\n}\n")
+		if boolResultMethods[m.Name] {
+			// Осмысленный булев результат: значение передаётся вызывающему.
+			b.WriteString("\terr = api.doRequest(api.ctx, methodName, req, &ret)\n\n\treturn\n}\n")
+		} else {
+			b.WriteString("\terr = api.doRequest(api.ctx, methodName, req, nil)\n\n\treturn\n}\n")
+		}
+	} else if helper, ok := unionResultHelpers[m.Returns]; ok {
+		// Результат-union: двухфазный разбор сырого ответа.
+		b.WriteString("\tvar raw json.RawMessage\n\n")
+		b.WriteString("\t// Получение сырого ответа: результат — union-объект.\n")
+		b.WriteString("\tif err = api.doRequest(api.ctx, methodName, req, &raw); err != nil {\n\t\treturn\n\t}\n")
+		b.WriteString("\t// Разбор union-объекта по дискриминатору.\n")
+		b.WriteString(fmt.Sprintf("\tif ret, err = types.%s(raw); err != nil {\n", helper))
+		b.WriteString("\t\terr = catalog.Decode.Bind(methodName, err.Error())\n\t}\n\n\treturn\n}\n")
+	} else if helper, ok := unionSliceResultHelper(m.Returns); ok {
+		// Результат — список union-объектов: двухфазный разбор элементов.
+		b.WriteString("\tvar raw []json.RawMessage\n\n")
+		b.WriteString("\t// Получение сырого ответа: результат — список union-объектов.\n")
+		b.WriteString("\tif err = api.doRequest(api.ctx, methodName, req, &raw); err != nil {\n\t\treturn\n\t}\n")
+		b.WriteString("\tret = make([]" + unionSliceElemType(m.Returns) + ", 0, len(raw))\n")
+		b.WriteString("\tfor _, item := range raw {\n")
+		b.WriteString("\t\tvar elem " + unionSliceElemType(m.Returns) + "\n")
+		b.WriteString(fmt.Sprintf("\t\tif elem, err = types.%s(item); err != nil {\n", helper))
+		b.WriteString("\t\t\terr = catalog.Decode.Bind(methodName, err.Error())\n\t\t\treturn\n\t\t}\n")
+		b.WriteString("\t\tret = append(ret, elem)\n\t}\n\n\treturn\n}\n")
 	} else {
 		b.WriteString("\terr = api.doRequest(api.ctx, methodName, req, &ret)\n\n\treturn\n}\n")
 	}
@@ -190,12 +232,40 @@ func generateMethod(m method) (ret string) {
 	return b.String()
 }
 
-// requestName Имя request-структуры метода.
+// Результаты-union методов Bot API: имя экспортированного разборщика
+// пакета types для двухфазной десериализации.
+var unionResultHelpers = map[string]string{
+	"ChatMember": "UnmarshalChatMember",
+	"MenuButton": "UnmarshalMenuButton",
+}
+
+// Имя разборщика элемента для результата-списка union-объектов: имя
+// разборщика и признак его наличия.
+func unionSliceResultHelper(returns string) (ret string, ok bool) {
+	var elem string
+
+	if !strings.HasPrefix(returns, "[]") {
+		return
+	}
+	elem = strings.TrimPrefix(returns, "[]")
+	ret, ok = unionResultHelpers[elem]
+
+	return
+}
+
+// Тип элемента результата-списка union-объектов с квалификацией пакета.
+func unionSliceElemType(returns string) (ret string) {
+	ret = "types." + strings.TrimPrefix(returns, "[]")
+
+	return
+}
+
+// Имя request-структуры метода.
 func requestName(methodName string) string {
 	return exportedName(methodName) + "Request"
 }
 
-// exportedName Имя метода в Go.
+// Имя метода в Go.
 func exportedName(name string) string {
 	var (
 		parts = strings.Split(name, "_")
@@ -210,7 +280,7 @@ func exportedName(name string) string {
 	return ret.String()
 }
 
-// camelWord Слово в CamelCase с нормализацией аббревиатур.
+// Слово в CamelCase с нормализацией аббревиатур.
 func camelWord(word string) (ret string) {
 	var (
 		specials = map[string]string{
@@ -230,7 +300,7 @@ func camelWord(word string) (ret string) {
 	return strings.ToUpper(word[:1]) + word[1:]
 }
 
-// fieldLine Объявление поля request-структуры.
+// Объявление поля request-структуры.
 func fieldLine(f field) (ret string) {
 	var (
 		goType = normalizeType(f.GoType, f.Name)
@@ -239,15 +309,20 @@ func fieldLine(f field) (ret string) {
 		opt    = !f.Required
 	)
 
-	if opt && !strings.HasPrefix(goType, "[]") && !interfaceTypes[goType] {
-		goType = "*" + goType
+	if opt {
+		if !strings.HasPrefix(goType, "[]") && !interfaceTypes[goType] {
+			goType = "*" + goType
+		}
+		// Необязательные поля, включая слайсы, опускаются при пустом
+		// значении: без omitempty слайс сериализуется как "null" и
+		// отклоняется сервером Bot API.
 		tag += ",omitempty"
 	}
 
 	return fmt.Sprintf("\t// Поле %s.\n\t%s %s `json:\"%s\"`\n", f.Name, name, goType, tag)
 }
 
-// interfaceTypes Интерфейсные типы пакета types: nil-значение допустимо,
+// Интерфейсные типы пакета types: nil-значение допустимо,
 // указатели не ставятся.
 var interfaceTypes = map[string]bool{
 	"types.ReplyMarkup":          true,
@@ -266,7 +341,7 @@ var interfaceTypes = map[string]bool{
 	"types.PassportElementError": true,
 }
 
-// normalizeType Тип Go параметра по типу схемы.
+// Тип Go параметра по типу схемы.
 func normalizeType(goType string, fieldName string) (ret string) {
 	var (
 		parts []string
@@ -306,7 +381,7 @@ func normalizeType(goType string, fieldName string) (ret string) {
 	return
 }
 
-// normalizeSingle Тип одного (не составного) типа схемы.
+// Тип одного (не составного) типа схемы.
 func normalizeSingle(t string) (ret string) {
 	switch t {
 	case "string", "int64", "int32", "bool", "float64", "any":
@@ -321,7 +396,7 @@ func normalizeSingle(t string) (ret string) {
 	return "types." + t
 }
 
-// fieldName Имя поля структуры из имени параметра API.
+// Имя поля структуры из имени параметра API.
 func fieldName(name string) (ret string) {
 	var (
 		parts = strings.Split(name, "_")
@@ -336,7 +411,7 @@ func fieldName(name string) (ret string) {
 	return
 }
 
-// isScalar Скалярный тип схемы.
+// Скалярный тип схемы.
 func isScalar(t string) bool {
 	switch t {
 	case "string", "int64", "int32", "bool", "float64":
@@ -346,14 +421,18 @@ func isScalar(t string) bool {
 	return false
 }
 
-// isBuiltin Встроенный тип Go.
+// Встроенный тип Go.
 func isBuiltin(t string) bool {
 	return isScalar(t) || t == "any"
 }
 
-// resultSignature Сигнатура результата метода по возвращаемому типу схемы.
-func resultSignature(returns string) (ret string) {
-	switch returns {
+// Сигнатура результата метода по методу схемы.
+func resultSignature(m method) (ret string) {
+	if boolResultMethods[m.Name] {
+		ret = "(ret bool, err error)"
+		return
+	}
+	switch m.Returns {
 	case "", "bool":
 		ret = "(err error)"
 	case "string":
@@ -363,17 +442,17 @@ func resultSignature(returns string) (ret string) {
 	case "MessageId":
 		ret = "(ret types.MessageID, err error)"
 	default:
-		if strings.HasPrefix(returns, "[]") {
-			ret = fmt.Sprintf("(ret []%s, err error)", qualifyType(strings.TrimPrefix(returns, "[]")))
+		if strings.HasPrefix(m.Returns, "[]") {
+			ret = fmt.Sprintf("(ret []%s, err error)", qualifyType(strings.TrimPrefix(m.Returns, "[]")))
 			return
 		}
-		ret = fmt.Sprintf("(ret %s, err error)", qualifyType(returns))
+		ret = fmt.Sprintf("(ret %s, err error)", qualifyType(m.Returns))
 	}
 
 	return
 }
 
-// qualifyType Импортированное имя типа результата.
+// Импортированное имя типа результата.
 func qualifyType(name string) (ret string) {
 	if isScalar(name) || isBuiltin(name) {
 		return name
@@ -382,7 +461,7 @@ func qualifyType(name string) (ret string) {
 	return "types." + name
 }
 
-// validateBlock Генерация валидации обязательных строковых параметров.
+// Генерация валидации обязательных строковых параметров.
 func validateBlock(m method) (ret string) {
 	var (
 		checks []string
@@ -409,19 +488,19 @@ func validateBlock(m method) (ret string) {
 	return b.String()
 }
 
-// structComment Комментарий request-структуры.
+// Комментарий request-структуры.
 func structComment(m method) (ret string) {
 	return fmt.Sprintf("// %s Параметры вызова %s.\n", requestName(m.Name), exportedName(m.Name))
 }
 
-// docFirstLine Краткое описание метода.
+// Краткое описание метода.
 func docFirstLine(m method) (ret string) {
 	ret = "Вызов метода Bot API " + m.Name + "."
 
 	return
 }
 
-// formatSource Форматирование сгенерированного кода.
+// Форматирование сгенерированного кода.
 func formatSource(src []byte) (ret []byte) {
 	var (
 		out []byte
@@ -436,7 +515,7 @@ func formatSource(src []byte) (ret []byte) {
 	return
 }
 
-// fatal Завершение с ошибкой.
+// Завершение с ошибкой.
 func fatal(format string, args ...any) {
 	_, _ = fmt.Fprintf(os.Stderr, format+"\n", args...)
 	os.Exit(1)

@@ -133,17 +133,17 @@ type RichMessageButton struct {
 	// CallbackData Данные для отправки боту в запросе обратного вызова при нажатии кнопки, 1–64 байта.
 	CallbackData string `json:"callback_data,omitempty"`
 	// WebApp Описание Web App, которое будет запущено при нажатии пользователем кнопки.
-	WebApp WebAppInfo `json:"web_app,omitempty"`
+	WebApp *WebAppInfo `json:"web_app,omitempty"`
 	// LoginURL HTTPS URL для автоматической авторизации пользователя. Можно использовать вместо Telegram Login Widget.
-	LoginURL LoginURL `json:"login_url,omitempty"`
+	LoginURL *LoginURL `json:"login_url,omitempty"`
 	// SwitchInlineQuery Если задано, нажатие кнопки предложит выбрать чат и вставить имя пользователя бота и указанный запрос в поле ввода.
 	SwitchInlineQuery string `json:"switch_inline_query,omitempty"`
 	// SwitchInlineQueryCurrentChat Если задано, нажатие кнопки вставит имя пользователя бота и указанный встроенный запрос в поле ввода текущего чата.
 	SwitchInlineQueryCurrentChat string `json:"switch_inline_query_current_chat,omitempty"`
 	// SwitchInlineQueryChosenChat Если задано, нажатие кнопки предложит выбрать чат указанного типа и вставить имя пользователя бота и указанный запрос в поле ввода.
-	SwitchInlineQueryChosenChat SwitchInlineQueryChosenChat `json:"switch_inline_query_chosen_chat,omitempty"`
+	SwitchInlineQueryChosenChat *SwitchInlineQueryChosenChat `json:"switch_inline_query_chosen_chat,omitempty"`
 	// CopyText Кнопка, копирующая указанный текст в буфер обмена.
-	CopyText CopyTextButton `json:"copy_text,omitempty"`
+	CopyText *CopyTextButton `json:"copy_text,omitempty"`
 	// Disabled Если задано, кнопка отключена и ничего не делает.
 	Disabled DisabledButton `json:"disabled,omitempty"`
 }
@@ -194,7 +194,7 @@ type WidgetQueryTypeData struct {
 	// Type Тип запроса, всегда “data”.
 	Type string `json:"type"`
 	// WalletCard Карта кошелька TON пользователя, отправившего запрос, если она была отправлена боту вместе с запросом.
-	WalletCard TonWalletCard `json:"wallet_card,omitempty"`
+	WalletCard *TonWalletCard `json:"wallet_card,omitempty"`
 }
 
 // WidgetQueryTypeSignData Запрос содержит данные, подписанные кошельком TON пользователя, отправившего запрос.
@@ -236,7 +236,7 @@ type WidgetQuery struct {
 	// From Отправитель.
 	From User `json:"from"`
 	// Chat Чат с сообщением, содержащим виджет; опускается, если виджет находится во встроенном сообщении.
-	Chat Chat `json:"chat,omitempty"`
+	Chat *Chat `json:"chat,omitempty"`
 	// MessageID Идентификатор сообщения, содержащего виджет; не указывается, если виджет находится во встроенном сообщении.
 	MessageID int64 `json:"message_id,omitempty"`
 	// InlineMessageID Идентификатор встроенного сообщения, содержащего виджет.
@@ -352,7 +352,7 @@ type TonNFT struct {
 	// Attributes Атрибуты NFT.
 	Attributes []TonNFTAttribute `json:"attributes,omitempty"`
 	// Gift Уникальный подарок, соответствующий NFT.
-	Gift UniqueGift `json:"gift,omitempty"`
+	Gift *UniqueGift `json:"gift,omitempty"`
 }
 
 // TonNFTAttribute Этот объект представляет атрибут NFT в блокчейне TON.

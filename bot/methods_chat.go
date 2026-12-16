@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"encoding/json"
 	"errors"
 
 	"github.com/webnice/tba/v11/types"
@@ -33,8 +34,16 @@ type GetChatMemberRequest struct {
 // информацию об участнике чата.
 func (api *API) GetChatMember(req GetChatMemberRequest) (ret types.ChatMember, err error) {
 	const methodName = "getChatMember"
+	var raw json.RawMessage
 
-	err = api.doRequest(api.ctx, methodName, req, &ret)
+	// Получение сырого ответа: результат — union-объект.
+	if err = api.doRequest(api.ctx, methodName, req, &raw); err != nil {
+		return
+	}
+	// Разбор union-объекта по полю status.
+	if ret, err = types.UnmarshalChatMember(raw); err != nil {
+		err = catalog.Decode.Bind(methodName, err.Error())
+	}
 
 	return
 }

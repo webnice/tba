@@ -13,7 +13,7 @@ type Game struct {
 	// TextEntities Специальные сущности, которые встречаются в тексте, такие как имена пользователей, URL, команды бота и т. д.
 	TextEntities []MessageEntity `json:"text_entities,omitempty"`
 	// Animation Анимация, которая будет отображаться в сообщении игры в чатах. Загрузите через BotFather.
-	Animation Animation `json:"animation,omitempty"`
+	Animation *Animation `json:"animation,omitempty"`
 }
 
 // GameHighScore Этот объект представляет одну строку таблицы лучших результатов игры.

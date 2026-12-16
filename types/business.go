@@ -7,7 +7,7 @@ type BusinessIntro struct {
 	// Message Текст сообщения бизнес-приветствия.
 	Message string `json:"message,omitempty"`
 	// Sticker Стикер бизнес-вступления.
-	Sticker Sticker `json:"sticker,omitempty"`
+	Sticker *Sticker `json:"sticker,omitempty"`
 }
 
 // BusinessLocation Содержит информацию о геопозиции бизнес-аккаунта Telegram.
@@ -15,7 +15,7 @@ type BusinessLocation struct {
 	// Address Адрес бизнеса.
 	Address string `json:"address"`
 	// Location Местоположение бизнеса.
-	Location Location `json:"location,omitempty"`
+	Location *Location `json:"location,omitempty"`
 }
 
 // BusinessOpeningHoursInterval Описывает интервал времени, в течение которого бизнес открыт.
@@ -77,7 +77,7 @@ type BusinessConnection struct {
 	// Date Дата установления подключения в формате Unix-времени.
 	Date Time `json:"date"`
 	// Rights Права бизнес-бота.
-	Rights BusinessBotRights `json:"rights,omitempty"`
+	Rights *BusinessBotRights `json:"rights,omitempty"`
 	// IsEnabled Истина, если подключение активно.
 	IsEnabled bool `json:"is_enabled"`
 }

@@ -31,7 +31,7 @@ type SendRichMessageRequest struct {
 	// Поле reply_parameters.
 	ReplyParameters *types.ReplyParameters `json:"reply_parameters,omitempty"`
 	// Поле reply_markup.
-	ReplyMarkup types.ReplyMarkup `json:"reply_markup"`
+	ReplyMarkup types.ReplyMarkup `json:"reply_markup,omitempty"`
 }
 
 // SendRichMessage Вызов метода Bot API sendRichMessage.

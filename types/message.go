@@ -12,19 +12,19 @@ type Message struct {
 	// MessageThreadID Уникальный идентификатор треда сообщений или темы форума, к которой принадлежит сообщение; только для супергрупп и личных чатов.
 	MessageThreadID int64 `json:"message_thread_id,omitempty"`
 	// DirectMessagesTopic Информация о теме чата прямых сообщений, содержащей сообщение.
-	DirectMessagesTopic DirectMessagesTopic `json:"direct_messages_topic,omitempty"`
+	DirectMessagesTopic *DirectMessagesTopic `json:"direct_messages_topic,omitempty"`
 	// From Отправитель сообщения; может быть пустым для сообщений, отправленных в каналы. Для обратной совместимости, если сообщение было отправлено от имени чата.
-	From User `json:"from,omitempty"`
+	From *User `json:"from,omitempty"`
 	// SenderChat Отправитель сообщения, когда оно отправлено от имени чата. Например, сама супергруппа для сообщений, отправленных её анонимными администраторами,.
-	SenderChat Chat `json:"sender_chat,omitempty"`
+	SenderChat *Chat `json:"sender_chat,omitempty"`
 	// SenderBoostCount Если отправитель сообщения сделал буст чата, число бустов, добавленных пользователем.
 	SenderBoostCount int64 `json:"sender_boost_count,omitempty"`
 	// SenderBusinessBot Бот, который фактически отправил сообщение от имени бизнес-аккаунта. Доступно только для исходящих сообщений, отправленных от имени.
-	SenderBusinessBot User `json:"sender_business_bot,omitempty"`
+	SenderBusinessBot *User `json:"sender_business_bot,omitempty"`
 	// SenderTag Тег или пользовательский заголовок отправителя сообщения; только для супергрупп.
 	SenderTag string `json:"sender_tag,omitempty"`
 	// ReceiverUser Для эфемерных сообщений — пользователь, получивший сообщение.
-	ReceiverUser User `json:"receiver_user,omitempty"`
+	ReceiverUser *User `json:"receiver_user,omitempty"`
 	// EphemeralMessageID Для эфемерных сообщений — идентификатор эфемерного сообщения внутри этого чата. Идентификатор может быть повторно использован для другого.
 	EphemeralMessageID int64 `json:"ephemeral_message_id,omitempty"`
 	// Date Дата отправки сообщения в формате Unix-времени. Всегда положительное число, представляющее допустимую дату.
@@ -44,21 +44,21 @@ type Message struct {
 	// ReplyToMessage Для ответов в том же чате и ветке сообщений — исходное сообщение. Обратите внимание: объект Message в этом поле не будет содержать дальнейших.
 	ReplyToMessage *Message `json:"reply_to_message,omitempty"`
 	// ExternalReply Информация о сообщении, на которое даётся ответ, которое может исходить из другого чата или темы форума.
-	ExternalReply ExternalReplyInfo `json:"external_reply,omitempty"`
+	ExternalReply *ExternalReplyInfo `json:"external_reply,omitempty"`
 	// Quote Для ответов с цитированием части исходного сообщения — процитированная часть сообщения.
-	Quote TextQuote `json:"quote,omitempty"`
+	Quote *TextQuote `json:"quote,omitempty"`
 	// ReplyToStory Для ответов на историю — исходная история.
-	ReplyToStory Story `json:"reply_to_story,omitempty"`
+	ReplyToStory *Story `json:"reply_to_story,omitempty"`
 	// ReplyToChecklistTaskID Идентификатор конкретной задачи чек-листа, на которую даётся ответ.
 	ReplyToChecklistTaskID int64 `json:"reply_to_checklist_task_id,omitempty"`
 	// ReplyToPollOptionID Постоянный идентификатор конкретного варианта опроса, на который даётся ответ.
 	ReplyToPollOptionID string `json:"reply_to_poll_option_id,omitempty"`
 	// ViaBot Бот, через которого было отправлено сообщение.
-	ViaBot User `json:"via_bot,omitempty"`
+	ViaBot *User `json:"via_bot,omitempty"`
 	// GuestBotCallerUser Для сообщения, отправленного гостевым ботом, это пользователь, исходное сообщение которого вызвало ответ бота.
-	GuestBotCallerUser User `json:"guest_bot_caller_user,omitempty"`
+	GuestBotCallerUser *User `json:"guest_bot_caller_user,omitempty"`
 	// GuestBotCallerChat Для сообщения, отправленного гостевым ботом, это чат, исходное сообщение которого вызвало ответ бота.
-	GuestBotCallerChat Chat `json:"guest_bot_caller_chat,omitempty"`
+	GuestBotCallerChat *Chat `json:"guest_bot_caller_chat,omitempty"`
 	// EditDate Дата последнего редактирования сообщения в формате Unix-времени.
 	EditDate int64 `json:"edit_date,omitempty"`
 	// HasProtectedContent Истина, если сообщение нельзя переслать.
@@ -78,37 +78,37 @@ type Message struct {
 	// Entities Для текстовых сообщений — специальные сущности, такие как имена пользователей, URL, команды бота и т. д., встречающиеся в тексте.
 	Entities []MessageEntity `json:"entities,omitempty"`
 	// LinkPreviewOptions Параметры, используемые для генерации предпросмотра ссылок для сообщения, если это текстовое сообщение и параметры предпросмотра ссылок.
-	LinkPreviewOptions LinkPreviewOptions `json:"link_preview_options,omitempty"`
+	LinkPreviewOptions *LinkPreviewOptions `json:"link_preview_options,omitempty"`
 	// SuggestedPostInfo Информация о параметрах предложенной публикации, если сообщение является предложенной публикацией в чате прямых сообщений канала. Если.
-	SuggestedPostInfo SuggestedPostInfo `json:"suggested_post_info,omitempty"`
+	SuggestedPostInfo *SuggestedPostInfo `json:"suggested_post_info,omitempty"`
 	// EffectID Уникальный идентификатор эффекта сообщения, добавленного к сообщению.
 	EffectID string `json:"effect_id,omitempty"`
 	// RichMessage Сообщение — сообщение с форматированием.
-	RichMessage RichMessage `json:"rich_message,omitempty"`
+	RichMessage *RichMessage `json:"rich_message,omitempty"`
 	// Animation Сообщение — анимация, информация об анимации. Для обратной совместимости, когда это поле установлено, также будет установлено поле document.
-	Animation Animation `json:"animation,omitempty"`
+	Animation *Animation `json:"animation,omitempty"`
 	// Audio Сообщение — аудиофайл, информация о файле.
-	Audio Audio `json:"audio,omitempty"`
+	Audio *Audio `json:"audio,omitempty"`
 	// Document Сообщение — обычный файл, информация о файле.
-	Document Document `json:"document,omitempty"`
+	Document *Document `json:"document,omitempty"`
 	// LivePhoto Сообщение — живое фото, информация о живом фото. Для обратной совместимости, когда это поле установлено, также будет установлено поле photo.
-	LivePhoto LivePhoto `json:"live_photo,omitempty"`
+	LivePhoto *LivePhoto `json:"live_photo,omitempty"`
 	// PaidMedia Сообщение содержит платное медиа; информация о платном медиа.
-	PaidMedia PaidMediaInfo `json:"paid_media,omitempty"`
+	PaidMedia *PaidMediaInfo `json:"paid_media,omitempty"`
 	// Photo Сообщение — фото, доступные размеры фото.
 	Photo []PhotoSize `json:"photo,omitempty"`
 	// Sticker Сообщение — стикер, информация о стикере.
-	Sticker Sticker `json:"sticker,omitempty"`
+	Sticker *Sticker `json:"sticker,omitempty"`
 	// Story Сообщение — пересланная история.
-	Story Story `json:"story,omitempty"`
+	Story *Story `json:"story,omitempty"`
 	// Video Сообщение — видео, информация о видео.
-	Video Video `json:"video,omitempty"`
+	Video *Video `json:"video,omitempty"`
 	// VideoNote Сообщение — видеозаметка, информация о видеосообщении.
-	VideoNote VideoNote `json:"video_note,omitempty"`
+	VideoNote *VideoNote `json:"video_note,omitempty"`
 	// Voice Сообщение — голосовое сообщение, информация о файле.
-	Voice Voice `json:"voice,omitempty"`
+	Voice *Voice `json:"voice,omitempty"`
 	// Widget Сообщение — HTML-виджет, информация о виджете.
-	Widget Widget `json:"widget,omitempty"`
+	Widget *Widget `json:"widget,omitempty"`
 	// Caption Подпись для анимации, аудио, документа, живого фото, платного медиа, фотографии, видео, голосового сообщения или виджета.
 	Caption string `json:"caption,omitempty"`
 	// CaptionEntities Для сообщений с подписью — специальные сущности, такие как имена пользователей, URL, команды бота и т. д., встречающиеся в подписи.
@@ -118,27 +118,27 @@ type Message struct {
 	// HasMediaSpoiler Истина, если медиа сообщения закрыто анимацией спойлера.
 	HasMediaSpoiler bool `json:"has_media_spoiler,omitempty"`
 	// Checklist Сообщение — чек-лист.
-	Checklist Checklist `json:"checklist,omitempty"`
+	Checklist *Checklist `json:"checklist,omitempty"`
 	// Contact Сообщение — общий контакт, информация о контакте.
-	Contact Contact `json:"contact,omitempty"`
+	Contact *Contact `json:"contact,omitempty"`
 	// Dice Сообщение — игральная кость со случайным значением.
-	Dice Dice `json:"dice,omitempty"`
+	Dice *Dice `json:"dice,omitempty"`
 	// Game Сообщение — игра, информация об игре. Подробнее об играх ».
-	Game Game `json:"game,omitempty"`
+	Game *Game `json:"game,omitempty"`
 	// Poll Сообщение — нативный опрос, информация об опросе.
-	Poll Poll `json:"poll,omitempty"`
+	Poll *Poll `json:"poll,omitempty"`
 	// Venue Сообщение — место проведения, информация о месте проведения. Для обратной совместимости, когда это поле установлено, также будет установлено поле.
-	Venue Venue `json:"venue,omitempty"`
+	Venue *Venue `json:"venue,omitempty"`
 	// Location Сообщение — общее местоположение, информация о местоположении.
-	Location Location `json:"location,omitempty"`
+	Location *Location `json:"location,omitempty"`
 	// NewChatMembers Новые участники, добавленные в группу или супергруппу, и информация о них (сам бот может быть одним из этих участников).
 	NewChatMembers []User `json:"new_chat_members,omitempty"`
 	// LeftChatMember Участник был удалён из группы, информация о нём (этим участником может быть сам бот).
-	LeftChatMember User `json:"left_chat_member,omitempty"`
+	LeftChatMember *User `json:"left_chat_member,omitempty"`
 	// ChatOwnerLeft Служебное сообщение: владелец чата покинул чат.
-	ChatOwnerLeft ChatOwnerLeft `json:"chat_owner_left,omitempty"`
+	ChatOwnerLeft *ChatOwnerLeft `json:"chat_owner_left,omitempty"`
 	// ChatOwnerChanged Служебное сообщение: владелец чата изменился.
-	ChatOwnerChanged ChatOwnerChanged `json:"chat_owner_changed,omitempty"`
+	ChatOwnerChanged *ChatOwnerChanged `json:"chat_owner_changed,omitempty"`
 	// NewChatTitle Название чата было изменено на это значение.
 	NewChatTitle string `json:"new_chat_title,omitempty"`
 	// NewChatPhoto Фотография чата была изменена на это значение.
@@ -152,7 +152,7 @@ type Message struct {
 	// ChannelChatCreated Служебное сообщение: канал создан. Это поле нельзя получить в сообщении, приходящем через обновления, потому что бот не может быть.
 	ChannelChatCreated bool `json:"channel_chat_created,omitempty"`
 	// MessageAutoDeleteTimerChanged Служебное сообщение: изменены настройки таймера автоудаления в чате.
-	MessageAutoDeleteTimerChanged MessageAutoDeleteTimerChanged `json:"message_auto_delete_timer_changed,omitempty"`
+	MessageAutoDeleteTimerChanged *MessageAutoDeleteTimerChanged `json:"message_auto_delete_timer_changed,omitempty"`
 	// MigrateToChatID Группа была перенесена в супергруппу с указанным идентификатором. Это число может иметь более 32 значащих бит, и некоторые языки.
 	MigrateToChatID int64 `json:"migrate_to_chat_id,omitempty"`
 	// MigrateFromChatID Супергруппа была перенесена из группы с указанным идентификатором. Это число может иметь более 32 значащих битов, и некоторые языки.
@@ -160,49 +160,49 @@ type Message struct {
 	// PinnedMessage Указанное сообщение было закреплено. Учтите, что объект Message в этом поле не будет содержать дальнейших полей reply_to_message, даже если.
 	PinnedMessage MaybeInaccessibleMessage `json:"pinned_message,omitempty"`
 	// Invoice Сообщение — счёт на оплату, информация о счёте. Подробнее о платежах ».
-	Invoice Invoice `json:"invoice,omitempty"`
+	Invoice *Invoice `json:"invoice,omitempty"`
 	// SuccessfulPayment Сообщение — служебное сообщение об успешном платеже, информация о платеже. Подробнее о платежах ».
-	SuccessfulPayment SuccessfulPayment `json:"successful_payment,omitempty"`
+	SuccessfulPayment *SuccessfulPayment `json:"successful_payment,omitempty"`
 	// RefundedPayment Сообщение — служебное сообщение о возвращённом платеже, информация о платеже. Подробнее о платежах ».
-	RefundedPayment RefundedPayment `json:"refunded_payment,omitempty"`
+	RefundedPayment *RefundedPayment `json:"refunded_payment,omitempty"`
 	// UsersShared Служебное сообщение: пользователи переданы боту.
-	UsersShared UsersShared `json:"users_shared,omitempty"`
+	UsersShared *UsersShared `json:"users_shared,omitempty"`
 	// ChatShared Служебное сообщение: чат был передан боту.
-	ChatShared ChatShared `json:"chat_shared,omitempty"`
+	ChatShared *ChatShared `json:"chat_shared,omitempty"`
 	// Gift Служебное сообщение: отправлен или получен обычный подарок.
-	Gift GiftInfo `json:"gift,omitempty"`
+	Gift *GiftInfo `json:"gift,omitempty"`
 	// UniqueGift Служебное сообщение: отправлен или получен уникальный подарок.
-	UniqueGift UniqueGiftInfo `json:"unique_gift,omitempty"`
+	UniqueGift *UniqueGiftInfo `json:"unique_gift,omitempty"`
 	// GiftUpgradeSent Служебное сообщение: после отправки подарка куплено улучшение подарка.
-	GiftUpgradeSent GiftInfo `json:"gift_upgrade_sent,omitempty"`
+	GiftUpgradeSent *GiftInfo `json:"gift_upgrade_sent,omitempty"`
 	// ConnectedWebsite Доменное имя вебсайта, на котором пользователь вошёл в систему. Подробнее о Telegram Login ».
 	ConnectedWebsite string `json:"connected_website,omitempty"`
 	// WriteAccessAllowed Служебное сообщение: пользователь разрешил боту писать сообщения после добавления его в меню вложений или боковое меню, запуска.
-	WriteAccessAllowed WriteAccessAllowed `json:"write_access_allowed,omitempty"`
+	WriteAccessAllowed *WriteAccessAllowed `json:"write_access_allowed,omitempty"`
 	// PassportData Данные Telegram Passport.
-	PassportData PassportData `json:"passport_data,omitempty"`
+	PassportData *PassportData `json:"passport_data,omitempty"`
 	// ProximityAlertTriggered Служебное сообщение: пользователь в чате вызвал оповещение о близости другого пользователя при передаче геопозиции в реальном времени.
-	ProximityAlertTriggered ProximityAlertTriggered `json:"proximity_alert_triggered,omitempty"`
+	ProximityAlertTriggered *ProximityAlertTriggered `json:"proximity_alert_triggered,omitempty"`
 	// BoostAdded Служебное сообщение: пользователь сделал буст чата.
-	BoostAdded ChatBoostAdded `json:"boost_added,omitempty"`
+	BoostAdded *ChatBoostAdded `json:"boost_added,omitempty"`
 	// ChatBackgroundSet Служебное сообщение: установлен фон чата.
-	ChatBackgroundSet ChatBackground `json:"chat_background_set,omitempty"`
+	ChatBackgroundSet *ChatBackground `json:"chat_background_set,omitempty"`
 	// ChecklistTasksDone Служебное сообщение: некоторые задачи в чек-листе отмечены выполненными или невыполненными.
-	ChecklistTasksDone ChecklistTasksDone `json:"checklist_tasks_done,omitempty"`
+	ChecklistTasksDone *ChecklistTasksDone `json:"checklist_tasks_done,omitempty"`
 	// ChecklistTasksAdded Служебное сообщение: задачи добавлены в чек-лист.
-	ChecklistTasksAdded ChecklistTasksAdded `json:"checklist_tasks_added,omitempty"`
+	ChecklistTasksAdded *ChecklistTasksAdded `json:"checklist_tasks_added,omitempty"`
 	// CommunityChatAdded Служебное сообщение: чат или бот добавлен в сообщество.
-	CommunityChatAdded CommunityChatAdded `json:"community_chat_added,omitempty"`
+	CommunityChatAdded *CommunityChatAdded `json:"community_chat_added,omitempty"`
 	// CommunityChatJoined Служебное сообщение: пользователь из сообщества присоединился к чату.
-	CommunityChatJoined CommunityChatJoined `json:"community_chat_joined,omitempty"`
+	CommunityChatJoined *CommunityChatJoined `json:"community_chat_joined,omitempty"`
 	// CommunityChatRemoved Служебное сообщение: чат или бот удалён из сообщества.
 	CommunityChatRemoved CommunityChatRemoved `json:"community_chat_removed,omitempty"`
 	// DirectMessagePriceChanged Служебное сообщение: цена платных сообщений в соответствующем чате прямых сообщений канала изменилась.
-	DirectMessagePriceChanged DirectMessagePriceChanged `json:"direct_message_price_changed,omitempty"`
+	DirectMessagePriceChanged *DirectMessagePriceChanged `json:"direct_message_price_changed,omitempty"`
 	// ForumTopicCreated Служебное сообщение: тема форума создана.
-	ForumTopicCreated ForumTopicCreated `json:"forum_topic_created,omitempty"`
+	ForumTopicCreated *ForumTopicCreated `json:"forum_topic_created,omitempty"`
 	// ForumTopicEdited Служебное сообщение: тема форума изменена.
-	ForumTopicEdited ForumTopicEdited `json:"forum_topic_edited,omitempty"`
+	ForumTopicEdited *ForumTopicEdited `json:"forum_topic_edited,omitempty"`
 	// ForumTopicClosed Служебное сообщение: тема форума закрыта.
 	ForumTopicClosed ForumTopicClosed `json:"forum_topic_closed,omitempty"`
 	// ForumTopicReopened Служебное сообщение: тема форума снова открыта.
@@ -212,45 +212,45 @@ type Message struct {
 	// GeneralForumTopicUnhidden Служебное сообщение: тема форума 'General' показана.
 	GeneralForumTopicUnhidden GeneralForumTopicUnhidden `json:"general_forum_topic_unhidden,omitempty"`
 	// GiveawayCreated Служебное сообщение: создан запланированный розыгрыш.
-	GiveawayCreated GiveawayCreated `json:"giveaway_created,omitempty"`
+	GiveawayCreated *GiveawayCreated `json:"giveaway_created,omitempty"`
 	// Giveaway Сообщение является запланированным сообщением розыгрыша.
-	Giveaway Giveaway `json:"giveaway,omitempty"`
+	Giveaway *Giveaway `json:"giveaway,omitempty"`
 	// GiveawayWinners Розыгрыш с публичными победителями завершён.
-	GiveawayWinners GiveawayWinners `json:"giveaway_winners,omitempty"`
+	GiveawayWinners *GiveawayWinners `json:"giveaway_winners,omitempty"`
 	// GiveawayCompleted Служебное сообщение: розыгрыш без публичных победителей завершён.
-	GiveawayCompleted GiveawayCompleted `json:"giveaway_completed,omitempty"`
+	GiveawayCompleted *GiveawayCompleted `json:"giveaway_completed,omitempty"`
 	// ManagedBotCreated Служебное сообщение: пользователь создал бота, которым будет управлять текущий бот.
-	ManagedBotCreated ManagedBotCreated `json:"managed_bot_created,omitempty"`
+	ManagedBotCreated *ManagedBotCreated `json:"managed_bot_created,omitempty"`
 	// PaidMessagePriceChanged Служебное сообщение: цена платных сообщений изменилась в чате.
-	PaidMessagePriceChanged PaidMessagePriceChanged `json:"paid_message_price_changed,omitempty"`
+	PaidMessagePriceChanged *PaidMessagePriceChanged `json:"paid_message_price_changed,omitempty"`
 	// PaidMessagesWaived Служебное сообщение: отправитель сообщения использовал ссылку другого пользователя, позволяющую отправлять сообщения пользователю без.
 	PaidMessagesWaived PaidMessagesWaived `json:"paid_messages_waived,omitempty"`
 	// PollOptionAdded Служебное сообщение: вариант ответа добавлен в опрос.
-	PollOptionAdded PollOptionAdded `json:"poll_option_added,omitempty"`
+	PollOptionAdded *PollOptionAdded `json:"poll_option_added,omitempty"`
 	// PollOptionDeleted Служебное сообщение: вариант ответа удалён из опроса.
-	PollOptionDeleted PollOptionDeleted `json:"poll_option_deleted,omitempty"`
+	PollOptionDeleted *PollOptionDeleted `json:"poll_option_deleted,omitempty"`
 	// SuggestedPostApproved Служебное сообщение: предложенная публикация одобрена.
-	SuggestedPostApproved SuggestedPostApproved `json:"suggested_post_approved,omitempty"`
+	SuggestedPostApproved *SuggestedPostApproved `json:"suggested_post_approved,omitempty"`
 	// SuggestedPostApprovalFailed Служебное сообщение: одобрение предложенной публикации не удалось.
-	SuggestedPostApprovalFailed SuggestedPostApprovalFailed `json:"suggested_post_approval_failed,omitempty"`
+	SuggestedPostApprovalFailed *SuggestedPostApprovalFailed `json:"suggested_post_approval_failed,omitempty"`
 	// SuggestedPostDeclined Служебное сообщение: предложенная публикация отклонена.
-	SuggestedPostDeclined SuggestedPostDeclined `json:"suggested_post_declined,omitempty"`
+	SuggestedPostDeclined *SuggestedPostDeclined `json:"suggested_post_declined,omitempty"`
 	// SuggestedPostPaid Служебное сообщение: получена оплата за предложенную публикацию.
-	SuggestedPostPaid SuggestedPostPaid `json:"suggested_post_paid,omitempty"`
+	SuggestedPostPaid *SuggestedPostPaid `json:"suggested_post_paid,omitempty"`
 	// SuggestedPostRefunded Служебное сообщение: оплата за предложенную публикацию возвращена.
-	SuggestedPostRefunded SuggestedPostRefunded `json:"suggested_post_refunded,omitempty"`
+	SuggestedPostRefunded *SuggestedPostRefunded `json:"suggested_post_refunded,omitempty"`
 	// TonWalletTransfer Служебное сообщение: перевод с кошелька TON.
-	TonWalletTransfer TonWalletTransfer `json:"ton_wallet_transfer,omitempty"`
+	TonWalletTransfer *TonWalletTransfer `json:"ton_wallet_transfer,omitempty"`
 	// VideoChatScheduled Служебное сообщение: видеочат запланирован.
-	VideoChatScheduled VideoChatScheduled `json:"video_chat_scheduled,omitempty"`
+	VideoChatScheduled *VideoChatScheduled `json:"video_chat_scheduled,omitempty"`
 	// VideoChatStarted Служебное сообщение: видеочат начат.
-	VideoChatStarted VideoChatStarted `json:"video_chat_started,omitempty"`
+	VideoChatStarted *VideoChatStarted `json:"video_chat_started,omitempty"`
 	// VideoChatEnded Служебное сообщение: видеочат завершён.
-	VideoChatEnded VideoChatEnded `json:"video_chat_ended,omitempty"`
+	VideoChatEnded *VideoChatEnded `json:"video_chat_ended,omitempty"`
 	// VideoChatParticipantsInvited Служебное сообщение: новые участники приглашены в видеочат.
-	VideoChatParticipantsInvited VideoChatParticipantsInvited `json:"video_chat_participants_invited,omitempty"`
+	VideoChatParticipantsInvited *VideoChatParticipantsInvited `json:"video_chat_participants_invited,omitempty"`
 	// WebAppData Служебное сообщение: данные, отправленные веб-приложением.
-	WebAppData WebAppData `json:"web_app_data,omitempty"`
+	WebAppData *WebAppData `json:"web_app_data,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению. Кнопки `login_url ` представлены как обычные кнопки `url `.
 	ReplyMarkup ReplyMarkup `json:"reply_markup,omitempty"`
 }
@@ -282,7 +282,7 @@ type MessageEntity struct {
 	// URL Только для “text_link” — URL, который откроется после нажатия пользователем на текст.
 	URL string `json:"url,omitempty"`
 	// User Только для “text_mention” — упомянутый пользователь.
-	User User `json:"user,omitempty"`
+	User *User `json:"user,omitempty"`
 	// Language Только для “pre” — язык программирования текста сущности.
 	Language string `json:"language,omitempty"`
 	// CustomEmojiID Только для “custom_emoji” — уникальный идентификатор кастомного эмодзи. Используйте getCustomEmojiStickers, чтобы получить полную информацию о.
@@ -312,57 +312,57 @@ type ExternalReplyInfo struct {
 	// Origin Происхождение сообщения, на которое отвечает данное сообщение.
 	Origin MessageOrigin `json:"origin"`
 	// Chat Чат, которому принадлежит исходное сообщение. Доступно только если чат является супергруппой или каналом.
-	Chat Chat `json:"chat,omitempty"`
+	Chat *Chat `json:"chat,omitempty"`
 	// MessageID Уникальный идентификатор сообщения внутри исходного чата. Доступно только если исходный чат является супергруппой или каналом.
 	MessageID int64 `json:"message_id,omitempty"`
 	// LinkPreviewOptions Параметры, используемые для генерации предпросмотра ссылок для исходного сообщения, если это текстовое сообщение.
-	LinkPreviewOptions LinkPreviewOptions `json:"link_preview_options,omitempty"`
+	LinkPreviewOptions *LinkPreviewOptions `json:"link_preview_options,omitempty"`
 	// Animation Сообщение — анимация, информация об анимации.
-	Animation Animation `json:"animation,omitempty"`
+	Animation *Animation `json:"animation,omitempty"`
 	// Audio Сообщение — аудиофайл, информация о файле.
-	Audio Audio `json:"audio,omitempty"`
+	Audio *Audio `json:"audio,omitempty"`
 	// Document Сообщение — обычный файл, информация о файле.
-	Document Document `json:"document,omitempty"`
+	Document *Document `json:"document,omitempty"`
 	// LivePhoto Сообщение — живое фото, информация о живом фото.
-	LivePhoto LivePhoto `json:"live_photo,omitempty"`
+	LivePhoto *LivePhoto `json:"live_photo,omitempty"`
 	// PaidMedia Сообщение содержит платное медиа; информация о платном медиа.
-	PaidMedia PaidMediaInfo `json:"paid_media,omitempty"`
+	PaidMedia *PaidMediaInfo `json:"paid_media,omitempty"`
 	// Photo Сообщение — фото, доступные размеры фото.
 	Photo []PhotoSize `json:"photo,omitempty"`
 	// Sticker Сообщение — стикер, информация о стикере.
-	Sticker Sticker `json:"sticker,omitempty"`
+	Sticker *Sticker `json:"sticker,omitempty"`
 	// Story Сообщение — пересланная история.
-	Story Story `json:"story,omitempty"`
+	Story *Story `json:"story,omitempty"`
 	// Video Сообщение — видео, информация о видео.
-	Video Video `json:"video,omitempty"`
+	Video *Video `json:"video,omitempty"`
 	// VideoNote Сообщение — видеозаметка, информация о видеосообщении.
-	VideoNote VideoNote `json:"video_note,omitempty"`
+	VideoNote *VideoNote `json:"video_note,omitempty"`
 	// Voice Сообщение — голосовое сообщение, информация о файле.
-	Voice Voice `json:"voice,omitempty"`
+	Voice *Voice `json:"voice,omitempty"`
 	// Widget Сообщение — HTML-виджет, информация о виджете.
-	Widget Widget `json:"widget,omitempty"`
+	Widget *Widget `json:"widget,omitempty"`
 	// HasMediaSpoiler Истина, если медиа сообщения закрыто анимацией спойлера.
 	HasMediaSpoiler bool `json:"has_media_spoiler,omitempty"`
 	// Checklist Сообщение — чек-лист.
-	Checklist Checklist `json:"checklist,omitempty"`
+	Checklist *Checklist `json:"checklist,omitempty"`
 	// Contact Сообщение — общий контакт, информация о контакте.
-	Contact Contact `json:"contact,omitempty"`
+	Contact *Contact `json:"contact,omitempty"`
 	// Dice Сообщение — игральная кость со случайным значением.
-	Dice Dice `json:"dice,omitempty"`
+	Dice *Dice `json:"dice,omitempty"`
 	// Game Сообщение — игра, информация об игре. Подробнее об играх ».
-	Game Game `json:"game,omitempty"`
+	Game *Game `json:"game,omitempty"`
 	// Giveaway Сообщение — запланированный розыгрыш, информация о розыгрыше.
-	Giveaway Giveaway `json:"giveaway,omitempty"`
+	Giveaway *Giveaway `json:"giveaway,omitempty"`
 	// GiveawayWinners Розыгрыш с публичными победителями завершён.
-	GiveawayWinners GiveawayWinners `json:"giveaway_winners,omitempty"`
+	GiveawayWinners *GiveawayWinners `json:"giveaway_winners,omitempty"`
 	// Invoice Сообщение — счёт на оплату, информация о счёте. Подробнее о платежах ».
-	Invoice Invoice `json:"invoice,omitempty"`
+	Invoice *Invoice `json:"invoice,omitempty"`
 	// Location Сообщение — общее местоположение, информация о местоположении.
-	Location Location `json:"location,omitempty"`
+	Location *Location `json:"location,omitempty"`
 	// Poll Сообщение — нативный опрос, информация об опросе.
-	Poll Poll `json:"poll,omitempty"`
+	Poll *Poll `json:"poll,omitempty"`
 	// Venue Сообщение — место проведения, информация о месте проведения.
-	Venue Venue `json:"venue,omitempty"`
+	Venue *Venue `json:"venue,omitempty"`
 }
 
 // ReplyParameters Описывает параметры ответа для отправляемого сообщения.
@@ -526,7 +526,7 @@ type WriteAccessAllowed struct {
 	// FromAttachmentMenu True , если доступ был предоставлен, когда бот был добавлен в меню вложений или боковое меню.
 	FromAttachmentMenu bool `json:"from_attachment_menu,omitempty"`
 	// Inviter Владелец бота, если доступ был предоставлен, когда владелец пригласил пользователя в личный чат с ботом. Владельцы ботов могут приглашать до 10.
-	Inviter User `json:"inviter,omitempty"`
+	Inviter *User `json:"inviter,omitempty"`
 }
 
 // VideoChatScheduled Этот объект представляет служебное сообщение о запланированном видеочате в чате.
@@ -624,7 +624,7 @@ type DirectMessagesTopic struct {
 	// TopicID Уникальный идентификатор темы. Это число может иметь более 32 значащих бит, и некоторым языкам программирования может быть трудно/без явных ошибок.
 	TopicID int64 `json:"topic_id"`
 	// User Информация о пользователе, создавшем тему. В настоящее время всегда присутствует.
-	User User `json:"user,omitempty"`
+	User *User `json:"user,omitempty"`
 }
 
 // CallbackQuery Этот объект представляет входящий запрос обратного вызова от кнопки обратного вызова во встроенной клавиатуре или в сообщении с расширенным.
@@ -652,9 +652,9 @@ type MessageReactionUpdated struct {
 	// MessageID Уникальный идентификатор сообщения внутри чата.
 	MessageID int64 `json:"message_id"`
 	// User Пользователь, изменивший реакцию, если пользователь не анонимен.
-	User User `json:"user,omitempty"`
+	User *User `json:"user,omitempty"`
 	// ActorChat Чат, от имени которого была изменена реакция, если пользователь анонимен.
-	ActorChat Chat `json:"actor_chat,omitempty"`
+	ActorChat *Chat `json:"actor_chat,omitempty"`
 	// Date Дата изменения в формате Unix-времени.
 	Date Time `json:"date"`
 	// OldReaction Предыдущий список типов реакций, установленных пользователем.
@@ -698,7 +698,7 @@ type ChatBoostSourceGiveaway struct {
 	// GiveawayMessageID Идентификатор сообщения в чате с розыгрышем; сообщение могло быть уже удалено. Может быть 0, если сообщение ещё не отправлено.
 	GiveawayMessageID int64 `json:"giveaway_message_id"`
 	// User Пользователь, выигравший приз в розыгрыше, если таковой имеется; только для розыгрышей Telegram Premium.
-	User User `json:"user,omitempty"`
+	User *User `json:"user,omitempty"`
 	// PrizeStarCount Число Telegram Stars, которое нужно разделить между победителями розыгрыша; только для розыгрышей Telegram Stars.
 	PrizeStarCount int64 `json:"prize_star_count,omitempty"`
 	// IsUnclaimed Истина, если розыгрыш был завершён, но не было пользователя, выигравшего приз.
@@ -1009,9 +1009,9 @@ type ChecklistTask struct {
 	// TextEntities Специальные сущности, которые встречаются в тексте задачи.
 	TextEntities []MessageEntity `json:"text_entities,omitempty"`
 	// CompletedByUser Пользователь, выполнивший задачу; не указывается, если задача не была выполнена пользователем.
-	CompletedByUser User `json:"completed_by_user,omitempty"`
+	CompletedByUser *User `json:"completed_by_user,omitempty"`
 	// CompletedByChat Чат, выполнивший задачу; опускается, если задача не была выполнена чатом.
-	CompletedByChat Chat `json:"completed_by_chat,omitempty"`
+	CompletedByChat *Chat `json:"completed_by_chat,omitempty"`
 	// CompletionDate Момент времени (Unix timestamp), когда задача была выполнена; 0, если задача не была выполнена.
 	CompletionDate int64 `json:"completion_date,omitempty"`
 }
@@ -1089,7 +1089,7 @@ type SuggestedPostApproved struct {
 	// SuggestedPostMessage Сообщение с предложенной публикацией. Обратите внимание: объект Message в этом поле не.
 	SuggestedPostMessage *Message `json:"suggested_post_message,omitempty"`
 	// Price Сумма, уплаченная за публикацию.
-	Price SuggestedPostPrice `json:"price,omitempty"`
+	Price *SuggestedPostPrice `json:"price,omitempty"`
 	// SendDate Дата, когда публикация будет опубликована.
 	SendDate int64 `json:"send_date"`
 }
@@ -1107,7 +1107,7 @@ type SuggestedPostInfo struct {
 	// State Состояние предложенной публикации. В настоящее время может быть одним из “pending”, “approved”, “declined”.
 	State string `json:"state"`
 	// Price Предложенная цена публикации. Если поле опущено, публикация бесплатна.
-	Price SuggestedPostPrice `json:"price,omitempty"`
+	Price *SuggestedPostPrice `json:"price,omitempty"`
 	// SendDate Предложенная дата отправки публикации. Если поле опущено, публикация может быть.
 	SendDate int64 `json:"send_date,omitempty"`
 }
@@ -1121,13 +1121,13 @@ type SuggestedPostPaid struct {
 	// Amount Сумма валюты, полученная каналом, в нанограммах; только для платежей в TON граммах.
 	Amount int64 `json:"amount,omitempty"`
 	// StarAmount Количество Telegram Stars, полученное каналом; только для платежей в Telegram Stars.
-	StarAmount StarAmount `json:"star_amount,omitempty"`
+	StarAmount *StarAmount `json:"star_amount,omitempty"`
 }
 
 // SuggestedPostParameters Содержит параметры публикации, предлагаемой ботом.
 type SuggestedPostParameters struct {
 	// Price Предложенная цена публикации. Если поле опущено, публикация бесплатна.
-	Price SuggestedPostPrice `json:"price,omitempty"`
+	Price *SuggestedPostPrice `json:"price,omitempty"`
 	// SendDate Предложенная дата отправки публикации. Если указана, дата должна быть от 300 секунд до.
 	SendDate int64 `json:"send_date,omitempty"`
 }

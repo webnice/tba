@@ -9,10 +9,10 @@ import (
 	"testing"
 )
 
-// methodNamePattern Поиск констант имён методов API в исходниках пакета.
+// Поиск констант имён методов API в исходниках пакета.
 var methodNamePattern = regexp.MustCompile(`const methodName = "([a-zA-Z]+)"`)
 
-// schemaMethodNames Имена методов из машиночитаемой схемы Bot API.
+// Имена методов из машиночитаемой схемы Bot API.
 func schemaMethodNames(t *testing.T) (ret map[string]bool) {
 	var (
 		buf []byte
@@ -38,7 +38,7 @@ func schemaMethodNames(t *testing.T) (ret map[string]bool) {
 	return
 }
 
-// packageMethodNames Имена методов API, реализованных в пакете.
+// Имена методов API, реализованных в пакете.
 func packageMethodNames(t *testing.T) (ret map[string]bool) {
 	var (
 		entries []os.DirEntry

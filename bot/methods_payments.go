@@ -45,7 +45,7 @@ type AnswerShippingQueryRequest struct {
 	// Поле ok.
 	Ok bool `json:"ok"`
 	// Поле shipping_options.
-	ShippingOptions []types.ShippingOption `json:"shipping_options"`
+	ShippingOptions []types.ShippingOption `json:"shipping_options,omitempty"`
 	// Поле error_message.
 	ErrorMessage *string `json:"error_message,omitempty"`
 }
@@ -91,7 +91,7 @@ type CreateInvoiceLinkRequest struct {
 	// Поле max_tip_amount.
 	MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
 	// Поле suggested_tip_amounts.
-	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts"`
+	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
 	// Поле provider_data.
 	ProviderData *string `json:"provider_data,omitempty"`
 	// Поле photo_url.
@@ -261,7 +261,7 @@ type SendInvoiceRequest struct {
 	// Поле max_tip_amount.
 	MaxTipAmount *int64 `json:"max_tip_amount,omitempty"`
 	// Поле suggested_tip_amounts.
-	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts"`
+	SuggestedTipAmounts []int64 `json:"suggested_tip_amounts,omitempty"`
 	// Поле start_parameter.
 	StartParameter *string `json:"start_parameter,omitempty"`
 	// Поле provider_data.

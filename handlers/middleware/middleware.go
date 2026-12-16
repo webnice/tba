@@ -1,5 +1,3 @@
-// Package middleware — готовые middleware для пакета handlers: логирование
-// обновлений, ограничение по чатам и ограничение частоты событий пользователя.
 package middleware
 
 import (
@@ -16,23 +14,15 @@ type PrintfLogger interface {
 	Printf(format string, args ...any)
 }
 
-// Logging Логирование входящих обновлений.
+// Logging Логирование входящих событий.
 func Logging(logger PrintfLogger) (ret handlers.MiddlewareFunc) {
 	const (
-		tplUpdate = "handlers: обновление update_id=%d text=%q."
+		tplEvent = "handlers: событие chat_id=%d sender_id=%d text=%q."
 	)
 	ret = func(ctx handlers.Context, next func() error) (err error) {
-		var (
-			updateID int64
-			text     string
-		)
-		// Данные обновления для журнала.
-		if upd := ctx.Update(); upd != nil {
-			updateID = upd.UpdateID
-		}
-		text = ctx.Text()
+		// Данные события для журнала.
 		if logger != nil {
-			logger.Printf(tplUpdate, updateID, text)
+			logger.Printf(tplEvent, ctx.ChatID(), ctx.SenderID(), ctx.Text())
 		}
 		err = next()
 
@@ -42,19 +32,14 @@ func Logging(logger PrintfLogger) (ret handlers.MiddlewareFunc) {
 	return
 }
 
-// ChatAllowlist Пропуск только обновлений из разрешённых чатов.
+// ChatAllowlist Пропуск только событий из разрешённых чатов.
 func ChatAllowlist(allowed ...int64) (ret handlers.MiddlewareFunc) {
 	ret = func(ctx handlers.Context, next func() error) (err error) {
 		var (
-			chatID int64
-			has    bool
+			chatID = ctx.ChatID()
 		)
-		// Чат события; обновление без чата пропускается.
-		if chat := ctx.Chat(); chat != nil {
-			chatID = chat.ID
-			has = true
-		}
-		if !has || slices.Contains(allowed, chatID) {
+		// Событие без чата пропускается.
+		if chatID == 0 || slices.Contains(allowed, chatID) {
 			err = next()
 		}
 
@@ -64,19 +49,14 @@ func ChatAllowlist(allowed ...int64) (ret handlers.MiddlewareFunc) {
 	return
 }
 
-// ChatDenylist Блокировка обновлений из запрещённых чатов.
+// ChatDenylist Блокировка событий из запрещённых чатов.
 func ChatDenylist(denied ...int64) (ret handlers.MiddlewareFunc) {
 	ret = func(ctx handlers.Context, next func() error) (err error) {
 		var (
-			chatID int64
-			has    bool
+			chatID = ctx.ChatID()
 		)
-		// Чат события; обновление без чата пропускается.
-		if chat := ctx.Chat(); chat != nil {
-			chatID = chat.ID
-			has = true
-		}
-		if !has || !slices.Contains(denied, chatID) {
+		// Событие без чата пропускается.
+		if chatID == 0 || !slices.Contains(denied, chatID) {
 			err = next()
 		}
 
@@ -95,19 +75,17 @@ func UserLimiter(interval time.Duration) (ret handlers.MiddlewareFunc) {
 	last = make(map[int64]time.Time)
 	ret = func(ctx handlers.Context, next func() error) (err error) {
 		var (
-			userID int64
+			userID = ctx.SenderID()
 			now    time.Time
 			prev   time.Time
 			ok     bool
 		)
-		// Пользователь события; событие без пользователя пропускается.
-		sender := ctx.Sender()
-		if sender == nil {
+		// Событие без пользователя пропускается.
+		if userID == 0 {
 			err = next()
 
 			return
 		}
-		userID = sender.ID
 		now = time.Now()
 		mu.Lock()
 		prev, ok = last[userID]

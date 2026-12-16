@@ -12,29 +12,28 @@ import (
 )
 
 // Шаблон ошибки обработчика по умолчанию.
-const tplHandlerError = "handlers: событие %q: %v."
+const tplHandlerError = "handlers: событие обновления %d: %v."
 
-// Event Идентификатор события Update Bot API.
+// Event Идентификатор события.
 type Event string
 
-// subscription Подписка на событие: цепочка middleware и обработчик.
+// Подписка на событие: цепочка middleware и обработчик.
 type subscription struct {
 	middleware []MiddlewareFunc
 	handler    eventHandler
 }
 
-// eventHandler Внутренний обработчик события с payload.
+// Внутренний обработчик события с payload.
 type eventHandler func(ctx Context, payload any) error
 
 // MiddlewareFunc Общий middleware: обрабатывает контекст события и передаёт
-// управление следующему звену вызовом next.
+// управление следующему звену вызовом next. Един для событий Bot API и
+// Client API.
 type MiddlewareFunc func(ctx Context, next func() error) error
 
-// Handlers Диспетчер событий Update. Безопасен для конкурентной регистрации
-// и обработки.
-type Handlers struct {
-	// api Клиент Bot API.
-	api *bot.API
+// Общее ядро диспетчера событий: подписки, middleware, цепочки вызовов.
+// Безопасно для конкурентной регистрации и обработки.
+type core struct {
 	// cfg Конфигурация диспетчера.
 	cfg configuration
 	// mux Защита подписок.
@@ -43,6 +42,13 @@ type Handlers struct {
 	events map[Event][]subscription
 	// defaultHandler Обработчик необработанных обновлений.
 	defaultHandler *subscription
+}
+
+// Handlers Диспетчер событий Update Bot API.
+type Handlers struct {
+	core
+	// api Клиент Bot API.
+	api *bot.API
 }
 
 // Конфигурация диспетчера.
@@ -70,7 +76,8 @@ func New(api *bot.API, opt ...Option) (ret *Handlers) {
 		cur Option
 	)
 
-	ret = &Handlers{api: api, events: make(map[Event][]subscription)}
+	ret = &Handlers{api: api}
+	ret.core.init()
 	for _, cur = range opt {
 		cur(&ret.cfg)
 	}
@@ -78,45 +85,50 @@ func New(api *bot.API, opt ...Option) (ret *Handlers) {
 	return
 }
 
-// register Регистрация подписки на событие.
-func (h *Handlers) register(event Event, handler eventHandler, mw []MiddlewareFunc) {
-	h.mux.Lock()
-	h.events[event] = append(h.events[event], subscription{middleware: mw, handler: handler})
-	h.mux.Unlock()
+// Инициализация ядра диспетчера.
+func (c *core) init() {
+	c.events = make(map[Event][]subscription)
 }
 
-// registerDefault Регистрация обработчика необработанных обновлений.
-func (h *Handlers) registerDefault(handler eventHandler, mw []MiddlewareFunc) {
-	h.mux.Lock()
-	h.defaultHandler = &subscription{middleware: mw, handler: handler}
-	h.mux.Unlock()
+// Регистрация подписки на событие.
+func (c *core) register(event Event, handler eventHandler, mw []MiddlewareFunc) {
+	c.mux.Lock()
+	c.events[event] = append(c.events[event], subscription{middleware: mw, handler: handler})
+	c.mux.Unlock()
+}
+
+// Регистрация обработчика необработанных обновлений.
+func (c *core) registerDefault(handler eventHandler, mw []MiddlewareFunc) {
+	c.mux.Lock()
+	c.defaultHandler = &subscription{middleware: mw, handler: handler}
+	c.mux.Unlock()
 }
 
 // Use Регистрирует общие middleware на все события.
-func (h *Handlers) Use(mw ...MiddlewareFunc) {
+func (c *core) Use(mw ...MiddlewareFunc) {
 	var (
 		i int
 	)
 
-	h.mux.Lock()
+	c.mux.Lock()
 	for i = range mw {
-		h.events[eventMiddleware] = append(h.events[eventMiddleware], subscription{
+		c.events[eventMiddleware] = append(c.events[eventMiddleware], subscription{
 			middleware: []MiddlewareFunc{mw[i]},
 			handler:    func(Context, any) error { return nil },
 		})
 	}
-	h.mux.Unlock()
+	c.mux.Unlock()
 }
 
 // Default Регистрирует обработчик необработанных обновлений: события без
 // подписчиков и неизвестные типы. Payload — *types.Update.
-func (h *Handlers) Default(fn func(ctx Context, update *types.Update) error, mw ...MiddlewareFunc) {
+func (h *Handlers) Default(fn func(ctx BotContext, update *types.Update) error, mw ...MiddlewareFunc) {
 	h.registerDefault(func(ctx Context, payload any) error {
-		return fn(ctx, payload.(*types.Update))
+		return fn(ctx.(BotContext), payload.(*types.Update))
 	}, mw)
 }
 
-// eventMiddleware Служебное событие для хранения общих middleware.
+// Служебное событие для хранения общих middleware.
 const eventMiddleware Event = ""
 
 // Process Прогон внешне принятого обновления через middleware и обработчики.
@@ -131,7 +143,7 @@ func (h *Handlers) ProcessContext(ctx context.Context, update *types.Update) {
 	h.process(ctx, update)
 }
 
-// process Обработка обновления с заданным контекстом.
+// Обработка обновления с заданным контекстом.
 func (h *Handlers) process(ctx context.Context, update *types.Update) {
 	var (
 		ectx = &eventContext{Context: ctx, update: update, api: h.api.WithContext(ctx)}
@@ -146,19 +158,19 @@ func (h *Handlers) process(ctx context.Context, update *types.Update) {
 	h.dispatch(ectx, update)
 }
 
-// onError Передача ошибки обработчика ошибок или запись в stderr.
-func (h *Handlers) onError(ctx Context, err error) {
-	if h.cfg.errorHandler != nil {
-		h.cfg.errorHandler(ctx, err)
+// Передача ошибки обработчика ошибок или запись в stderr.
+func (c *core) onError(ctx Context, err error) {
+	if c.cfg.errorHandler != nil {
+		c.cfg.errorHandler(ctx, err)
 		return
 	}
-	log.Printf(tplHandlerError, ctx.Update().UpdateID, err)
+	log.Printf(tplHandlerError, ctx.ChatID(), err)
 }
 
-// invoke Вызов цепочки подписок события: общие middleware, middleware
+// Вызов цепочки подписок события: общие middleware, middleware
 // подписки и обработчик. Ошибка обработчика передаётся в ErrorHandler и
 // прерывает цепочку.
-func (h *Handlers) invoke(ctx Context, event Event, payload any) (handled bool) {
+func (c *core) invoke(ctx Context, event Event, payload any) (handled bool) {
 	var (
 		middleware []subscription
 		subs       []subscription
@@ -167,10 +179,10 @@ func (h *Handlers) invoke(ctx Context, event Event, payload any) (handled bool) 
 		err        error
 	)
 
-	h.mux.RLock()
-	middleware = h.events[eventMiddleware]
-	subs = h.events[event]
-	h.mux.RUnlock()
+	c.mux.RLock()
+	middleware = c.events[eventMiddleware]
+	subs = c.events[event]
+	c.mux.RUnlock()
 	// Без подписчиков события цепочка не запускается: middleware «на все
 	// события» выполняются только для событий с обработчиками.
 	if len(subs) == 0 {
@@ -182,8 +194,8 @@ func (h *Handlers) invoke(ctx Context, event Event, payload any) (handled bool) 
 	chain = append(chain, subs...)
 	for n = range chain {
 		sub = chain[n]
-		if err = h.run(ctx, sub, payload); err != nil {
-			h.onError(ctx, err)
+		if err = c.run(ctx, sub, payload); err != nil {
+			c.onError(ctx, err)
 			return
 		}
 		handled = true
@@ -192,8 +204,8 @@ func (h *Handlers) invoke(ctx Context, event Event, payload any) (handled bool) 
 	return
 }
 
-// run Выполнение подписки: middleware подписки вокруг обработчика.
-func (h *Handlers) run(ctx Context, sub subscription, payload any) (err error) {
+// Выполнение подписки: middleware подписки вокруг обработчика.
+func (c *core) run(ctx Context, sub subscription, payload any) (err error) {
 	var (
 		handler = sub.handler
 		n       int
@@ -207,7 +219,7 @@ func (h *Handlers) run(ctx Context, sub subscription, payload any) (err error) {
 	return
 }
 
-// wrapMiddleware Оборачивание обработчика одним middleware.
+// Оборачивание обработчика одним middleware.
 func wrapMiddleware(mw MiddlewareFunc, handler eventHandler, ctx Context, payload any) eventHandler {
 	return func(Context, any) error {
 		return mw(ctx, func() error {
@@ -216,8 +228,8 @@ func wrapMiddleware(mw MiddlewareFunc, handler eventHandler, ctx Context, payloa
 	}
 }
 
-// dispatch Диспетчеризация обновления по событию и подтипам контента.
-func (h *Handlers) dispatch(ctx Context, update *types.Update) {
+// Диспетчеризация обновления по событию и подтипам контента.
+func (h *Handlers) dispatch(ctx BotContext, update *types.Update) {
 	var (
 		sources = updateEventSources()
 		src     eventSource
@@ -251,7 +263,7 @@ func (h *Handlers) dispatch(ctx Context, update *types.Update) {
 	h.invokeDefault(ctx, update)
 }
 
-// invokeSubtypes Вызов подписчиков подтипов контента сообщения; возвращает
+// Вызов подписчиков подтипов контента сообщения; возвращает
 // признак обработки.
 func (h *Handlers) invokeSubtypes(ctx Context, message *types.Message) (ret bool) {
 	var (
@@ -271,25 +283,25 @@ func (h *Handlers) invokeSubtypes(ctx Context, message *types.Message) (ret bool
 	return
 }
 
-// invokeDefault Вызов обработчика необработанных обновлений.
-func (h *Handlers) invokeDefault(ctx Context, update *types.Update) {
+// Вызов обработчика необработанных обновлений.
+func (c *core) invokeDefault(ctx Context, update *types.Update) {
 	var (
 		sub *subscription
 		err error
 	)
 
-	h.mux.RLock()
-	sub = h.defaultHandler
-	h.mux.RUnlock()
+	c.mux.RLock()
+	sub = c.defaultHandler
+	c.mux.RUnlock()
 	if sub == nil {
 		return
 	}
-	if err = h.run(ctx, *sub, update); err != nil {
-		h.onError(ctx, err)
+	if err = c.run(ctx, *sub, update); err != nil {
+		c.onError(ctx, err)
 	}
 }
 
-// invokeTelegramUser Вызов сквозного события пользователя для обновлений,
+// Вызов сквозного события пользователя для обновлений,
 // несущих объект User.
 func (h *Handlers) invokeTelegramUser(ctx Context, update *types.Update) {
 	var (
@@ -302,7 +314,7 @@ func (h *Handlers) invokeTelegramUser(ctx Context, update *types.Update) {
 	h.invoke(ctx, EventTelegramUser, user)
 }
 
-// isZeroValue Проверка нулевого значения структуры.
+// Проверка нулевого значения структуры.
 func isZeroValue(v any) (ret bool) {
 	ret = reflect.ValueOf(v).IsZero()
 

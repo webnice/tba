@@ -66,7 +66,7 @@ func (h *Handlers) StartPolling(req bot.GetUpdatesRequest, opt ...PollingOption)
 	return flow
 }
 
-// runSequential Последовательная обработка обновлений потока.
+// Последовательная обработка обновлений потока.
 func (h *Handlers) runSequential(flow *bot.UpdatesFlow) {
 	var (
 		update *types.Update
@@ -77,7 +77,7 @@ func (h *Handlers) runSequential(flow *bot.UpdatesFlow) {
 	}
 }
 
-// runSharded Распределение обновлений потока по очередям воркеров.
+// Распределение обновлений потока по очередям воркеров.
 func (h *Handlers) runSharded(flow *bot.UpdatesFlow, queues []chan *types.Update) {
 	var (
 		update *types.Update
@@ -100,7 +100,7 @@ func (h *Handlers) runSharded(flow *bot.UpdatesFlow, queues []chan *types.Update
 	}
 }
 
-// runWorker Обработка очереди одного воркера.
+// Обработка очереди одного воркера.
 func (h *Handlers) runWorker(queue chan *types.Update) {
 	var (
 		update *types.Update

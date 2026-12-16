@@ -68,21 +68,21 @@ type ChatFullInfo struct {
 	// MaxReactionCount Максимальное число реакций, которые можно установить на сообщение в чате.
 	MaxReactionCount int64 `json:"max_reaction_count"`
 	// Photo Фотография чата.
-	Photo ChatPhoto `json:"photo,omitempty"`
+	Photo *ChatPhoto `json:"photo,omitempty"`
 	// ActiveUsernames Если не пуст, список всех активных имён пользователей чата ; для личных чатов, супергрупп и каналов.
 	ActiveUsernames []string `json:"active_usernames,omitempty"`
 	// Birthdate Для личных чатов — дата рождения пользователя.
-	Birthdate Birthdate `json:"birthdate,omitempty"`
+	Birthdate *Birthdate `json:"birthdate,omitempty"`
 	// BusinessIntro Для личных чатов с бизнес-аккаунтами — представление бизнеса.
-	BusinessIntro BusinessIntro `json:"business_intro,omitempty"`
+	BusinessIntro *BusinessIntro `json:"business_intro,omitempty"`
 	// BusinessLocation Для личных чатов с бизнес-аккаунтами — местоположение бизнеса.
-	BusinessLocation BusinessLocation `json:"business_location,omitempty"`
+	BusinessLocation *BusinessLocation `json:"business_location,omitempty"`
 	// BusinessOpeningHours Для личных чатов с бизнес-аккаунтами — часы работы бизнеса.
-	BusinessOpeningHours BusinessOpeningHours `json:"business_opening_hours,omitempty"`
+	BusinessOpeningHours *BusinessOpeningHours `json:"business_opening_hours,omitempty"`
 	// PersonalChat Для личных чатов — личный канал пользователя.
-	PersonalChat Chat `json:"personal_chat,omitempty"`
+	PersonalChat *Chat `json:"personal_chat,omitempty"`
 	// ParentChat Информация о соответствующем чате канала; только для чатов прямых сообщений.
-	ParentChat Chat `json:"parent_chat,omitempty"`
+	ParentChat *Chat `json:"parent_chat,omitempty"`
 	// AvailableReactions Список доступных реакций, разрешённых в чате. Если не указан, разрешены все эмодзи-реакции.
 	AvailableReactions []ReactionType `json:"available_reactions,omitempty"`
 	// BackgroundCustomEmojiID Идентификатор пользовательского эмодзи, выбранного чатом для фона заголовка ответа и предпросмотра ссылки.
@@ -112,7 +112,7 @@ type ChatFullInfo struct {
 	// PinnedMessage Самое последнее закреплённое сообщение (по дате отправки).
 	PinnedMessage *Message `json:"pinned_message,omitempty"`
 	// Permissions Стандартные права участника чата для групп и супергрупп.
-	Permissions ChatPermissions `json:"permissions,omitempty"`
+	Permissions *ChatPermissions `json:"permissions,omitempty"`
 	// AcceptedGiftTypes Информация о типах подарков, принимаемых чатом или соответствующим пользователем в личных чатах.
 	AcceptedGiftTypes AcceptedGiftTypes `json:"accepted_gift_types"`
 	// CanSendPaidMedia Если в чат канала можно отправлять или пересылать сообщения с платными медиафайлами. Поле доступно только для чатов каналов.
@@ -140,21 +140,21 @@ type ChatFullInfo struct {
 	// LinkedChatID Уникальный идентификатор связанного чата, т.е. идентификатор группы обсуждения для канала и наоборот; для супергрупп и чатов каналов.
 	LinkedChatID int64 `json:"linked_chat_id,omitempty"`
 	// Location Для супергрупп — местоположение, к которому подключена супергруппа.
-	Location ChatLocation `json:"location,omitempty"`
+	Location *ChatLocation `json:"location,omitempty"`
 	// Rating Для личных чатов — рейтинг пользователя, если есть.
-	Rating UserRating `json:"rating,omitempty"`
+	Rating *UserRating `json:"rating,omitempty"`
 	// FirstProfileAudio Для личных чатов — первое аудио, добавленное в профиль пользователя.
-	FirstProfileAudio Audio `json:"first_profile_audio,omitempty"`
+	FirstProfileAudio *Audio `json:"first_profile_audio,omitempty"`
 	// UniqueGiftColors Цветовая схема на основе уникального подарка, которая должна использоваться для имени чата, ответов на сообщения и предпросмотра ссылок.
-	UniqueGiftColors UniqueGiftColors `json:"unique_gift_colors,omitempty"`
+	UniqueGiftColors *UniqueGiftColors `json:"unique_gift_colors,omitempty"`
 	// PaidMessageStarCount Число Telegram Stars, которое обычный пользователь должен заплатить, чтобы отправить сообщение в чат.
 	PaidMessageStarCount int64 `json:"paid_message_star_count,omitempty"`
 	// GuardBot Бот, обрабатывающий запросы на вступление в чат. Поле доступно только администраторам чата.
-	GuardBot User `json:"guard_bot,omitempty"`
+	GuardBot *User `json:"guard_bot,omitempty"`
 	// Community Сообщество, к которому принадлежит чат.
-	Community Community `json:"community,omitempty"`
+	Community *Community `json:"community,omitempty"`
 	// TonWalletCard Для личных чатов — карточка кошелька TON пользователя, отображаемая на странице его профиля.
-	TonWalletCard TonWalletCard `json:"ton_wallet_card,omitempty"`
+	TonWalletCard *TonWalletCard `json:"ton_wallet_card,omitempty"`
 	// ShareTheme Для личных чатов, супергрупп и каналов — тема экрана для совместного использования ссылки на пользователя или чат;
 	ShareTheme ChatShareTheme `json:"share_theme,omitempty"`
 }
@@ -340,7 +340,7 @@ type ChatMemberUpdated struct {
 	// NewChatMember Новая информация об участнике чата.
 	NewChatMember ChatMember `json:"new_chat_member"`
 	// InviteLink Ссылка-приглашение в чат, использованная пользователем для вступления в чат; только для событий вступления по ссылке-приглашению.
-	InviteLink ChatInviteLink `json:"invite_link,omitempty"`
+	InviteLink *ChatInviteLink `json:"invite_link,omitempty"`
 	// ViaJoinRequest Истина, если пользователь вступил в чат после отправки прямого запроса на вступление без использования ссылки-приглашения и был одобрен администратором.
 	ViaJoinRequest bool `json:"via_join_request,omitempty"`
 	// ViaChatFolderInviteLink Истина, если пользователь вступил в чат по ссылке-приглашению папки чатов.
@@ -527,7 +527,7 @@ type ChatJoinRequest struct {
 	// Bio Биография пользователя.
 	Bio string `json:"bio,omitempty"`
 	// InviteLink Ссылка-приглашение в чат, использованная пользователем для отправки запроса на вступление.
-	InviteLink ChatInviteLink `json:"invite_link,omitempty"`
+	InviteLink *ChatInviteLink `json:"invite_link,omitempty"`
 	// QueryID Идентификатор запроса на вступление; только для ботов, назначенных обрабатывать запросы на вступление.
 	QueryID string `json:"query_id,omitempty"`
 }
@@ -732,7 +732,7 @@ type BotShortDescription struct {
 // ChatOwnerLeft Описывает служебное сообщение об уходе владельца чата из чата.
 type ChatOwnerLeft struct {
 	// NewOwner Пользователь, который станет новым владельцем чата, если предыдущий владелец не вернётся в чат.
-	NewOwner User `json:"new_owner,omitempty"`
+	NewOwner *User `json:"new_owner,omitempty"`
 }
 
 // ChatOwnerChanged Описывает служебное сообщение о смене владельца в чате.

@@ -5,6 +5,40 @@ import (
 	"fmt"
 )
 
+// RichTextArray Список элементов форматированного текста. Массив RichText —
+// самостоятельный вариант значения union-типа RichText по спецификации
+// Bot API, наряду со строкой обычного текста и типизированными объектами.
+type RichTextArray []RichText
+
+// richTextUnion Маркер варианта union-типа RichText.
+//
+//goland:noinspection GoMixedReceiverTypes
+func (RichTextArray) richTextUnion() {}
+
+// UnmarshalJSON Десериализация списка элементов форматированного текста.
+//
+//goland:noinspection GoMixedReceiverTypes
+func (rta *RichTextArray) UnmarshalJSON(data []byte) (err error) {
+	var (
+		raw  []json.RawMessage
+		item RichText
+		n    int
+	)
+
+	if err = json.Unmarshal(data, &raw); err != nil {
+		return
+	}
+	*rta = make(RichTextArray, 0, len(raw))
+	for n = range raw {
+		if item, err = unmarshalRichText(raw[n]); err != nil {
+			return
+		}
+		*rta = append(*rta, item)
+	}
+
+	return
+}
+
 // RichTextText Обычный текст.
 type RichTextText struct {
 	// Type Тип обогащённого текста, всегда “text”.

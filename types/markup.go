@@ -33,19 +33,19 @@ type KeyboardButton struct {
 	// Style Стиль кнопки. Должен быть одним из “danger” (красный), “success” (зелёный) или “primary” (синий).
 	Style string `json:"style,omitempty"`
 	// RequestUsers Если указано, нажатие кнопки откроет список подходящих пользователей.
-	RequestUsers KeyboardButtonRequestUsers `json:"request_users,omitempty"`
+	RequestUsers *KeyboardButtonRequestUsers `json:"request_users,omitempty"`
 	// RequestChat Если указано, нажатие кнопки откроет список подходящих чатов.
-	RequestChat KeyboardButtonRequestChat `json:"request_chat,omitempty"`
+	RequestChat *KeyboardButtonRequestChat `json:"request_chat,omitempty"`
 	// RequestManagedBot Если указано, нажатие кнопки предложит пользователю создать и передать бота, которым будет управлять текущий бот.
-	RequestManagedBot KeyboardButtonRequestManagedBot `json:"request_managed_bot,omitempty"`
+	RequestManagedBot *KeyboardButtonRequestManagedBot `json:"request_managed_bot,omitempty"`
 	// RequestContact Если True, номер телефона пользователя будет отправлен как контакт при нажатии кнопки.
 	RequestContact bool `json:"request_contact,omitempty"`
 	// RequestLocation Если True, текущая геопозиция пользователя будет отправлена при нажатии кнопки.
 	RequestLocation bool `json:"request_location,omitempty"`
 	// RequestPoll Если указано, пользователю будет предложено создать опрос и отправить его боту при нажатии кнопки.
-	RequestPoll KeyboardButtonPollType `json:"request_poll,omitempty"`
+	RequestPoll *KeyboardButtonPollType `json:"request_poll,omitempty"`
 	// WebApp Если указано, описанное Web App будет запущено при нажатии кнопки.
-	WebApp WebAppInfo `json:"web_app,omitempty"`
+	WebApp *WebAppInfo `json:"web_app,omitempty"`
 }
 
 // KeyboardButtonRequestUsers Этот объект определяет критерии для запроса подходящих пользователей.
@@ -79,9 +79,9 @@ type KeyboardButtonRequestChat struct {
 	// ChatIsCreated Передайте Истина, чтобы запросить чат, принадлежащий пользователю.
 	ChatIsCreated bool `json:"chat_is_created,omitempty"`
 	// UserAdministratorRights Сериализованный в JSON объект с перечнем требуемых прав администратора пользователя в чате.
-	UserAdministratorRights ChatAdministratorRights `json:"user_administrator_rights,omitempty"`
+	UserAdministratorRights *ChatAdministratorRights `json:"user_administrator_rights,omitempty"`
 	// BotAdministratorRights Сериализованный в JSON объект с перечнем требуемых прав администратора бота в чате.
-	BotAdministratorRights ChatAdministratorRights `json:"bot_administrator_rights,omitempty"`
+	BotAdministratorRights *ChatAdministratorRights `json:"bot_administrator_rights,omitempty"`
 	// BotIsMember Передайте Истина, чтобы запросить чат с ботом в качестве участника.
 	BotIsMember bool `json:"bot_is_member,omitempty"`
 	// RequestTitle Передайте Истина, чтобы запросить название чата.
@@ -137,23 +137,23 @@ type InlineKeyboardButton struct {
 	// CallbackData Данные для отправки боту в запросе обратного вызова при нажатии кнопки, 1–64 байта.
 	CallbackData string `json:"callback_data,omitempty"`
 	// WebApp Описание Web App, которое будет запущено при нажатии пользователем кнопки.
-	WebApp WebAppInfo `json:"web_app,omitempty"`
+	WebApp *WebAppInfo `json:"web_app,omitempty"`
 	// LoginURL HTTPS URL для автоматической авторизации пользователя. Можно использовать вместо Telegram Login Widget.
-	LoginURL LoginURL `json:"login_url,omitempty"`
+	LoginURL *LoginURL `json:"login_url,omitempty"`
 	// SwitchInlineQuery Если задано, нажатие кнопки предложит пользователю выбрать один из его чатов и вставить указанный встроенный запрос в поле ввода.
 	SwitchInlineQuery string `json:"switch_inline_query,omitempty"`
 	// SwitchInlineQueryCurrentChat Если задано, нажатие кнопки вставит имя пользователя бота и указанный встроенный запрос в поле ввода текущего чата.
 	SwitchInlineQueryCurrentChat string `json:"switch_inline_query_current_chat,omitempty"`
 	// SwitchInlineQueryChosenChat Если задано, нажатие кнопки предложит пользователю выбрать один из его чатов указанного типа.
-	SwitchInlineQueryChosenChat SwitchInlineQueryChosenChat `json:"switch_inline_query_chosen_chat,omitempty"`
+	SwitchInlineQueryChosenChat *SwitchInlineQueryChosenChat `json:"switch_inline_query_chosen_chat,omitempty"`
 	// CopyText Описание кнопки, копирующей указанный текст в буфер обмена.
-	CopyText CopyTextButton `json:"copy_text,omitempty"`
+	CopyText *CopyTextButton `json:"copy_text,omitempty"`
 	// CallbackGame Описание игры, которая будет запущена при нажатии пользователем кнопки.
-	CallbackGame CallbackGame `json:"callback_game,omitempty"`
+	CallbackGame *CallbackGame `json:"callback_game,omitempty"`
 	// Pay Укажите True, чтобы отправить кнопку Pay.
 	Pay bool `json:"pay,omitempty"`
 	// Disabled Если задано, кнопка отключена и ничего не делает.
-	Disabled DisabledButton `json:"disabled,omitempty"`
+	Disabled *DisabledButton `json:"disabled,omitempty"`
 }
 
 // LoginURL Этот объект представляет параметр кнопки встроенной клавиатуры, используемой для автоматической авторизации пользователя.

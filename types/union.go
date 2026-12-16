@@ -1,14 +1,15 @@
 package types
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 )
 
-// errTemplateUnionValue Шаблон ошибки неизвестного значения дискриминатора union-типа.
+// Шаблон ошибки неизвестного значения дискриминатора union-типа.
 const errTemplateUnionValue = "union-тип %s: неизвестное значение дискриминатора %q."
 
-// errTemplateUnionKey Шаблон ошибки отсутствия известных ключей union-объекта.
+// Шаблон ошибки отсутствия известных ключей union-объекта.
 const errTemplateUnionKey = "union-тип %s: не найдено ни одного известного ключа объекта."
 
 // Разбор union-значения со строковым дискриминатором.
@@ -43,7 +44,7 @@ func unmarshalUnion[T any](family, field string, data []byte, variants map[strin
 	return
 }
 
-// unionKeyRule Правило разбора union-значения по наличию ключа JSON-объекта.
+// Правило разбора union-значения по наличию ключа JSON-объекта.
 type unionKeyRule[T any] struct {
 	// key Ключ JSON-объекта, определяющий вариант.
 	key string
@@ -88,7 +89,7 @@ func (ChatMemberRestricted) chatMemberUnion()    {}
 func (ChatMemberLeft) chatMemberUnion()          {}
 func (ChatMemberBanned) chatMemberUnion()        {}
 
-// chatMemberVariants Таблица вариантов участника чата по значению поля status.
+// Таблица вариантов участника чата по значению поля status.
 var chatMemberVariants = map[string]func() ChatMember{
 	"creator":       func() ChatMember { return &ChatMemberOwner{} },
 	"administrator": func() ChatMember { return &ChatMemberAdministrator{} },
@@ -103,6 +104,13 @@ func unmarshalChatMember(data []byte) (ret ChatMember, err error) {
 	return unmarshalUnion("ChatMember", "status", data, chatMemberVariants)
 }
 
+// UnmarshalChatMember Десериализация участника чата по полю status из
+// JSON-объекта; применяется для разбора ответов методов Bot API вне пакета
+// types.
+func UnmarshalChatMember(data []byte) (ret ChatMember, err error) {
+	return unmarshalChatMember(data)
+}
+
 // ReactionType Тип реакции — union-тип с дискриминацией по полю type.
 type ReactionType interface{ reactionTypeUnion() }
 
@@ -111,7 +119,7 @@ func (ReactionTypeEmoji) reactionTypeUnion()       {}
 func (ReactionTypeCustomEmoji) reactionTypeUnion() {}
 func (ReactionTypePaid) reactionTypeUnion()        {}
 
-// reactionTypeVariants Таблица вариантов типа реакции по значению поля type.
+// Таблица вариантов типа реакции по значению поля type.
 var reactionTypeVariants = map[string]func() ReactionType{
 	"emoji":        func() ReactionType { return &ReactionTypeEmoji{} },
 	"custom_emoji": func() ReactionType { return &ReactionTypeCustomEmoji{} },
@@ -132,7 +140,7 @@ func (MessageOriginHiddenUser) messageOriginUnion() {}
 func (MessageOriginChat) messageOriginUnion()       {}
 func (MessageOriginChannel) messageOriginUnion()    {}
 
-// messageOriginVariants Таблица вариантов происхождения сообщения по значению поля type.
+// Таблица вариантов происхождения сообщения по значению поля type.
 var messageOriginVariants = map[string]func() MessageOrigin{
 	"user":        func() MessageOrigin { return &MessageOriginUser{} },
 	"hidden_user": func() MessageOrigin { return &MessageOriginHiddenUser{} },
@@ -154,7 +162,7 @@ func (PaidMediaPhoto) paidMediaUnion()     {}
 func (PaidMediaVideo) paidMediaUnion()     {}
 func (PaidMediaLivePhoto) paidMediaUnion() {}
 
-// paidMediaVariants Таблица вариантов купленного медиаконтента по значению поля type.
+// Таблица вариантов купленного медиаконтента по значению поля type.
 var paidMediaVariants = map[string]func() PaidMedia{
 	"preview":    func() PaidMedia { return &PaidMediaPreview{} },
 	"photo":      func() PaidMedia { return &PaidMediaPhoto{} },
@@ -175,7 +183,7 @@ func (BackgroundFillSolid) backgroundFillUnion()            {}
 func (BackgroundFillGradient) backgroundFillUnion()         {}
 func (BackgroundFillFreeformGradient) backgroundFillUnion() {}
 
-// backgroundFillVariants Таблица вариантов заливки фона по значению поля type.
+// Таблица вариантов заливки фона по значению поля type.
 var backgroundFillVariants = map[string]func() BackgroundFill{
 	"solid":             func() BackgroundFill { return &BackgroundFillSolid{} },
 	"gradient":          func() BackgroundFill { return &BackgroundFillGradient{} },
@@ -200,7 +208,7 @@ func (BackgroundTypeWallpaper) backgroundTypeUnion() {}
 func (BackgroundTypePattern) backgroundTypeUnion()   {}
 func (BackgroundTypeChatTheme) backgroundTypeUnion() {}
 
-// backgroundTypeVariants Таблица вариантов типа фона чата по значению поля type.
+// Таблица вариантов типа фона чата по значению поля type.
 var backgroundTypeVariants = map[string]func() BackgroundType{
 	"fill":       func() BackgroundType { return &BackgroundTypeFill{} },
 	"wallpaper":  func() BackgroundType { return &BackgroundTypeWallpaper{} },
@@ -225,7 +233,7 @@ func (BotCommandScopeChat) botCommandScopeUnion()                  {}
 func (BotCommandScopeChatAdministrators) botCommandScopeUnion()    {}
 func (BotCommandScopeChatMember) botCommandScopeUnion()            {}
 
-// botCommandScopeVariants Таблица вариантов области действия команд по значению поля type.
+// Таблица вариантов области действия команд по значению поля type.
 var botCommandScopeVariants = map[string]func() BotCommandScope{
 	"default":                 func() BotCommandScope { return &BotCommandScopeDefault{} },
 	"all_private_chats":       func() BotCommandScope { return &BotCommandScopeAllPrivateChats{} },
@@ -304,7 +312,7 @@ func (InlineQueryResultCachedVoice) inlineQueryResultUnion() {}
 //goland:noinspection GoMixedReceiverTypes
 func (InlineQueryResultCachedAudio) inlineQueryResultUnion() {}
 
-// inlineQueryResultVariants Таблица вариантов результата встроенного запроса по полю type.
+// Таблица вариантов результата встроенного запроса по полю type.
 var inlineQueryResultVariants = map[string]func() InlineQueryResult{
 	"article":   func() InlineQueryResult { return &InlineQueryResultArticle{} },
 	"photo":     func() InlineQueryResult { return &InlineQueryResultPhoto{} },
@@ -346,7 +354,7 @@ func (InputMediaVenue) inputMediaUnion()     {}
 func (InputMediaLink) inputMediaUnion()      {}
 func (InputMediaSticker) inputMediaUnion()   {}
 
-// inputMediaVariants Таблица вариантов медиаконтента по значению поля type.
+// Таблица вариантов медиаконтента по значению поля type.
 var inputMediaVariants = map[string]func() InputMedia{
 	"photo":      func() InputMedia { return &InputMediaPhoto{} },
 	"video":      func() InputMedia { return &InputMediaVideo{} },
@@ -373,7 +381,7 @@ type OwnedGift interface{ ownedGiftUnion() }
 func (OwnedGiftRegular) ownedGiftUnion() {}
 func (OwnedGiftUnique) ownedGiftUnion()  {}
 
-// ownedGiftVariants Таблица вариантов подарка владельца по значению поля type.
+// Таблица вариантов подарка владельца по значению поля type.
 var ownedGiftVariants = map[string]func() OwnedGift{
 	"regular": func() OwnedGift { return &OwnedGiftRegular{} },
 	"unique":  func() OwnedGift { return &OwnedGiftUnique{} },
@@ -400,7 +408,7 @@ func (TransactionPartnerTelegramAds) transactionPartnerUnion() {}
 func (TransactionPartnerTelegramApi) transactionPartnerUnion() {}
 func (TransactionPartnerOther) transactionPartnerUnion()       {}
 
-// transactionPartnerVariants Таблица вариантов партнёра транзакции по полю type.
+// Таблица вариантов партнёра транзакции по полю type.
 var transactionPartnerVariants = map[string]func() TransactionPartner{
 	"user":              func() TransactionPartner { return &TransactionPartnerUser{} },
 	"chat":              func() TransactionPartner { return &TransactionPartnerChat{} },
@@ -424,7 +432,7 @@ func (MenuButtonCommands) menuButtonUnion() {}
 func (MenuButtonWebApp) menuButtonUnion()   {}
 func (MenuButtonDefault) menuButtonUnion()  {}
 
-// menuButtonVariants Таблица вариантов кнопки меню по значению поля type.
+// Таблица вариантов кнопки меню по значению поля type.
 var menuButtonVariants = map[string]func() MenuButton{
 	"commands": func() MenuButton { return &MenuButtonCommands{} },
 	"web_app":  func() MenuButton { return &MenuButtonWebApp{} },
@@ -436,6 +444,13 @@ func unmarshalMenuButton(data []byte) (ret MenuButton, err error) {
 	return unmarshalUnion("MenuButton", "type", data, menuButtonVariants)
 }
 
+// UnmarshalMenuButton Десериализация кнопки меню по полю type из
+// JSON-объекта; применяется для разбора ответов методов Bot API вне пакета
+// types.
+func UnmarshalMenuButton(data []byte) (ret MenuButton, err error) {
+	return unmarshalMenuButton(data)
+}
+
 // ChatBoostSource Источник буста чата — union-тип с дискриминацией по полю source.
 type ChatBoostSource interface{ chatBoostSourceUnion() }
 
@@ -444,7 +459,7 @@ func (ChatBoostSourcePremium) chatBoostSourceUnion()  {}
 func (ChatBoostSourceGiftCode) chatBoostSourceUnion() {}
 func (ChatBoostSourceGiveaway) chatBoostSourceUnion() {}
 
-// chatBoostSourceVariants Таблица вариантов источника буста по значению поля source.
+// Таблица вариантов источника буста по значению поля source.
 var chatBoostSourceVariants = map[string]func() ChatBoostSource{
 	"premium":   func() ChatBoostSource { return &ChatBoostSourcePremium{} },
 	"gift_code": func() ChatBoostSource { return &ChatBoostSourceGiftCode{} },
@@ -463,7 +478,7 @@ type InputStoryContent interface{ inputStoryContentUnion() }
 func (InputStoryContentPhoto) inputStoryContentUnion() {}
 func (InputStoryContentVideo) inputStoryContentUnion() {}
 
-// inputStoryContentVariants Таблица вариантов контента истории по значению поля type.
+// Таблица вариантов контента истории по значению поля type.
 var inputStoryContentVariants = map[string]func() InputStoryContent{
 	"photo": func() InputStoryContent { return &InputStoryContentPhoto{} },
 	"video": func() InputStoryContent { return &InputStoryContentVideo{} },
@@ -481,7 +496,7 @@ type InputProfilePhoto interface{ inputProfilePhotoUnion() }
 func (InputProfilePhotoStatic) inputProfilePhotoUnion()   {}
 func (InputProfilePhotoAnimated) inputProfilePhotoUnion() {}
 
-// inputProfilePhotoVariants Таблица вариантов фото профиля по значению поля type.
+// Таблица вариантов фото профиля по значению поля type.
 var inputProfilePhotoVariants = map[string]func() InputProfilePhoto{
 	"static":   func() InputProfilePhoto { return &InputProfilePhotoStatic{} },
 	"animated": func() InputProfilePhoto { return &InputProfilePhotoAnimated{} },
@@ -500,7 +515,7 @@ func (InputPaidMediaPhoto) inputPaidMediaUnion()     {}
 func (InputPaidMediaVideo) inputPaidMediaUnion()     {}
 func (InputPaidMediaLivePhoto) inputPaidMediaUnion() {}
 
-// inputPaidMediaVariants Таблица вариантов платного медиаконтента по значению поля type.
+// Таблица вариантов платного медиаконтента по значению поля type.
 var inputPaidMediaVariants = map[string]func() InputPaidMedia{
 	"photo":      func() InputPaidMedia { return &InputPaidMediaPhoto{} },
 	"video":      func() InputPaidMedia { return &InputPaidMediaVideo{} },
@@ -520,7 +535,7 @@ func (RevenueWithdrawalStatePending) revenueWithdrawalStateUnion()   {}
 func (RevenueWithdrawalStateSucceeded) revenueWithdrawalStateUnion() {}
 func (RevenueWithdrawalStateFailed) revenueWithdrawalStateUnion()    {}
 
-// revenueWithdrawalStateVariants Таблица вариантов состояния вывода дохода по полю type.
+// Таблица вариантов состояния вывода дохода по полю type.
 var revenueWithdrawalStateVariants = map[string]func() RevenueWithdrawalState{
 	"pending":   func() RevenueWithdrawalState { return &RevenueWithdrawalStatePending{} },
 	"succeeded": func() RevenueWithdrawalState { return &RevenueWithdrawalStateSucceeded{} },
@@ -544,7 +559,7 @@ func (StoryAreaTypeLink) storyAreaTypeUnion()              {}
 func (StoryAreaTypeWeather) storyAreaTypeUnion()           {}
 func (StoryAreaTypeUniqueGift) storyAreaTypeUnion()        {}
 
-// storyAreaTypeVariants Таблица вариантов области истории по значению поля type.
+// Таблица вариантов области истории по значению поля type.
 var storyAreaTypeVariants = map[string]func() StoryAreaType{
 	"location":           func() StoryAreaType { return &StoryAreaTypeLocation{} },
 	"suggested_reaction": func() StoryAreaType { return &StoryAreaTypeSuggestedReaction{} },
@@ -558,10 +573,12 @@ func unmarshalStoryAreaType(data []byte) (ret StoryAreaType, err error) {
 	return unmarshalUnion("StoryAreaType", "type", data, storyAreaTypeVariants)
 }
 
-// RichText Форматированный текст паспорта — union-тип с дискриминацией по полю type.
+// RichText Форматированный текст — union-тип: значением может быть строка
+// обычного текста, массив элементов RichTextArray или типизированный
+// объект с дискриминацией по полю type.
 type RichText interface{ richTextUnion() }
 
-// Маркер-методы вариантов форматированного текста паспорта.
+// Маркер-методы вариантов форматированного текста.
 func (RichTextText) richTextUnion() {}
 
 //goland:noinspection GoMixedReceiverTypes
@@ -637,7 +654,7 @@ func (RichTextReference) richTextUnion() {}
 //goland:noinspection GoMixedReceiverTypes
 func (RichTextReferenceLink) richTextUnion() {}
 
-// richTextVariants Таблица вариантов форматированного текста паспорта по полю type.
+// Таблица вариантов форматированного текста паспорта по полю type.
 var richTextVariants = map[string]func() RichText{
 	"text":                    func() RichText { return &RichTextText{} },
 	"bold":                    func() RichText { return &RichTextBold{} },
@@ -669,12 +686,44 @@ var richTextVariants = map[string]func() RichText{
 	"reference_link":          func() RichText { return &RichTextReferenceLink{} },
 }
 
-// Десериализация форматированного текста паспорта по полю type.
+// Десериализация форматированного текста: по спецификации Bot API значение
+// RichText — строка обычного текста, массив элементов RichText или
+// типизированный объект с дискриминатором type.
+//
+//goland:noinspection GoErrorStringFormat
 func unmarshalRichText(data []byte) (ret RichText, err error) {
-	return unmarshalUnion("RichText", "type", data, richTextVariants)
+	var (
+		trimmed = bytes.TrimSpace(data)
+	)
+
+	switch {
+	case len(trimmed) == 0:
+		err = fmt.Errorf(errTemplateUnionValue, "RichText", "")
+	case trimmed[0] == '"':
+		// Строка — обычный текст без типизированной обёртки.
+		var text RichTextText
+
+		if err = json.Unmarshal(trimmed, &text.Text); err != nil {
+			return
+		}
+		text.Type = "text"
+		ret = &text
+	case trimmed[0] == '[':
+		// Массив элементов форматированного текста.
+		var list RichTextArray
+
+		if err = json.Unmarshal(trimmed, &list); err != nil {
+			return
+		}
+		ret = list
+	default:
+		ret, err = unmarshalUnion("RichText", "type", trimmed, richTextVariants)
+	}
+
+	return
 }
 
-// richBlockVariantNames Список типов вариантов блока форматированного текста.
+// Список типов вариантов блока форматированного текста.
 // Маркер-методы вариантов блока форматированного текста.
 //
 //goland:noinspection GoMixedReceiverTypes
@@ -725,7 +774,7 @@ func (RichBlockVoiceNote) richBlockUnion() {}
 //goland:noinspection DuplicatedCode
 func (RichBlockThinking) richBlockUnion() {}
 
-// richBlockVariants Таблица вариантов блока форматированного текста по полю type.
+// Таблица вариантов блока форматированного текста по полю type.
 //
 //goland:noinspection DuplicatedCode
 var richBlockVariants = map[string]func() RichBlock{
@@ -816,7 +865,7 @@ func (InputRichBlockVoiceNote) inputRichBlockUnion() {}
 //goland:noinspection DuplicatedCode,GoMixedReceiverTypes
 func (InputRichBlockThinking) inputRichBlockUnion() {}
 
-// inputRichBlockVariants Таблица вариантов блока для отправки по значению поля type.
+// Таблица вариантов блока для отправки по значению поля type.
 //
 //goland:noinspection DuplicatedCode
 var inputRichBlockVariants = map[string]func() InputRichBlock{
@@ -859,7 +908,7 @@ func (WidgetQueryTypeData) widgetQueryTypeUnion()            {}
 func (WidgetQueryTypeSignData) widgetQueryTypeUnion()        {}
 func (WidgetQueryTypeSentTransaction) widgetQueryTypeUnion() {}
 
-// widgetQueryTypeVariants Таблица вариантов типа виджет-запроса по значению поля type.
+// Таблица вариантов типа виджет-запроса по значению поля type.
 var widgetQueryTypeVariants = map[string]func() WidgetQueryType{
 	"data":             func() WidgetQueryType { return &WidgetQueryTypeData{} },
 	"sign_data":        func() WidgetQueryType { return &WidgetQueryTypeSignData{} },
@@ -880,7 +929,7 @@ type ChatShareTheme interface{ chatShareThemeUnion() }
 func (ChatShareThemeEmoji) chatShareThemeUnion()      {}
 func (ChatShareThemeUniqueGift) chatShareThemeUnion() {}
 
-// chatShareThemeVariants Таблица вариантов темы оформления чата по полю type.
+// Таблица вариантов темы оформления чата по полю type.
 var chatShareThemeVariants = map[string]func() ChatShareTheme{
 	"emoji":       func() ChatShareTheme { return &ChatShareThemeEmoji{} },
 	"unique_gift": func() ChatShareTheme { return &ChatShareThemeUniqueGift{} },
@@ -898,7 +947,7 @@ type EmojiType interface{ emojiTypeUnion() }
 func (EmojiTypeEmoji) emojiTypeUnion()       {}
 func (EmojiTypeCustomEmoji) emojiTypeUnion() {}
 
-// emojiTypeVariants Таблица вариантов типа эмодзи по значению поля type.
+// Таблица вариантов типа эмодзи по значению поля type.
 var emojiTypeVariants = map[string]func() EmojiType{
 	"emoji":        func() EmojiType { return &EmojiTypeEmoji{} },
 	"custom_emoji": func() EmojiType { return &EmojiTypeCustomEmoji{} },
@@ -920,7 +969,7 @@ func (InputVenueMessageContent) inputMessageContentUnion()    {}
 func (InputContactMessageContent) inputMessageContentUnion()  {}
 func (InputInvoiceMessageContent) inputMessageContentUnion()  {}
 
-// inputMessageContentRules Правила разбора содержимого сообщения по наличию ключей.
+// Правила разбора содержимого сообщения по наличию ключей.
 var inputMessageContentRules = []unionKeyRule[InputMessageContent]{
 	{key: "message_text", create: func() InputMessageContent { return &InputTextMessageContent{} }},
 	{key: "prices", create: func() InputMessageContent { return &InputInvoiceMessageContent{} }},
@@ -949,7 +998,7 @@ func (PassportElementErrorTranslationFile) passportElementErrorUnion()  {}
 func (PassportElementErrorTranslationFiles) passportElementErrorUnion() {}
 func (PassportElementErrorUnspecified) passportElementErrorUnion()      {}
 
-// passportElementErrorRules Правила разбора ошибки элемента паспорта по ключам.
+// Правила разбора ошибки элемента паспорта по ключам.
 // Внимание: варианты File и TranslationFile в JSON неотличимы — оба разбираются
 // как File (TranslationFile используется только при отправке в пакете bot).
 var passportElementErrorRules = []unionKeyRule[PassportElementError]{
@@ -978,7 +1027,7 @@ func (ReplyKeyboardMarkup) replyMarkupUnion()  {}
 func (ReplyKeyboardRemove) replyMarkupUnion()  {}
 func (ForceReply) replyMarkupUnion()           {}
 
-// replyMarkupRules Правила разбора опций интерфейса сообщения по наличию ключей.
+// Правила разбора опций интерфейса сообщения по наличию ключей.
 var replyMarkupRules = []unionKeyRule[ReplyMarkup]{
 	{key: "inline_keyboard", create: func() ReplyMarkup { return &InlineKeyboardMarkup{} }},
 	{key: "keyboard", create: func() ReplyMarkup { return &ReplyKeyboardMarkup{} }},

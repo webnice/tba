@@ -14,8 +14,8 @@ import (
 
 // Шаблоны ошибок загрузки файлов.
 const (
-	errFileSourceUnknown = "не указан источник файла: требуется file_id, URL или file_path."
-	errFileHTTPStatus    = "загрузка файла %q завершилась с кодом %d."
+	errFileSourceUnknown = "Не указан источник файла: требуется file_id, URL или file_path."
+	errFileHTTPStatus    = "Загрузка файла %q завершилась с кодом %d."
 )
 
 // FileMode Режим загрузки файлов с сервера Telegram.
@@ -127,7 +127,7 @@ func (api *API) GetFileDirectURL(file types.File) (ret string, err error) {
 	return
 }
 
-// isLocalPath Выбор чтения файла с диска по режиму загрузки и виду пути.
+// Выбор чтения файла с диска по режиму загрузки и виду пути.
 func (api *API) isLocalPath(path string) (ret bool) {
 	switch api.fileMode {
 	case FileModeLocal:
@@ -141,14 +141,14 @@ func (api *API) isLocalPath(path string) (ret bool) {
 	return
 }
 
-// isURLValue Является ли файл ссылкой URL.
+// Является ли файл ссылкой URL.
 func isURLValue(file types.File) (ret bool) {
 	ret = strings.HasPrefix(file.Value(), "https://") || strings.HasPrefix(file.Value(), "http://")
 
 	return
 }
 
-// downloadHTTP Загрузка содержимого файла по HTTP через настроенный клиент.
+// Загрузка содержимого файла по HTTP через настроенный клиент.
 func (api *API) downloadHTTP(path string) (ret io.ReadCloser, err error) {
 	var (
 		request *http.Request

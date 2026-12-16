@@ -314,7 +314,7 @@ type InputRichBlockCollage struct {
 	// Blocks Элементы коллажа.
 	Blocks []InputRichBlock `json:"blocks"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockCollage с union-полями.
@@ -354,7 +354,7 @@ type InputRichBlockSlideshow struct {
 	// Blocks Элементы слайд-шоу.
 	Blocks []InputRichBlock `json:"blocks"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // UnmarshalJSON Десериализация объекта InputRichBlockSlideshow с union-полями.
@@ -490,7 +490,7 @@ type InputRichBlockMap struct {
 	// Height Высота карты; 0–10000.
 	Height int32 `json:"height,omitempty"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockButtons Блок со списком кнопок, отображаемых в одном ряду, соответствует пользовательскому HTML-тегу `<tg-button-row>`.
@@ -510,7 +510,7 @@ type InputRichBlockAnimation struct {
 	// Animation Анимация. Подпись игнорируется.
 	Animation InputMediaAnimation `json:"animation"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockAudio Блок с музыкальным файлом, соответствующий HTML-тегу `<audio>`.
@@ -520,7 +520,7 @@ type InputRichBlockAudio struct {
 	// Audio Аудио. Подпись игнорируется.
 	Audio InputMediaAudio `json:"audio"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockDocument Блок с обычным файлом, соответствующий пользовательскому HTML-тегу `<tg-document>`.
@@ -530,7 +530,7 @@ type InputRichBlockDocument struct {
 	// Document Документ. Подпись игнорируется.
 	Document InputMediaDocument `json:"document"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockPhoto Блок с фотографией, соответствующий HTML-тегу `<img>`.
@@ -540,7 +540,7 @@ type InputRichBlockPhoto struct {
 	// Photo Фото. Подпись игнорируется.
 	Photo InputMediaPhoto `json:"photo"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockVideo Блок с видео, соответствующий HTML-тегу `<video>`.
@@ -550,7 +550,7 @@ type InputRichBlockVideo struct {
 	// Video Видео. Подпись игнорируется.
 	Video InputMediaVideo `json:"video"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockVoiceNote Блок с голосовым сообщением, соответствующий HTML-тегу `<audio>`.
@@ -560,7 +560,7 @@ type InputRichBlockVoiceNote struct {
 	// VoiceNote Голосовое сообщение. Подпись игнорируется.
 	VoiceNote InputMediaVoiceNote `json:"voice_note"`
 	// Caption Подпись блока.
-	Caption RichBlockCaption `json:"caption,omitempty"`
+	Caption *RichBlockCaption `json:"caption,omitempty"`
 }
 
 // InputRichBlockThinking Блок с заполнителем «Thinking…», соответствующий пользовательскому HTML-тегу `<tg-thinking>`.

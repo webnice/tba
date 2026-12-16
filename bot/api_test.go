@@ -9,16 +9,18 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/webnice/tba/v11/types"
 )
 
-// mockServer Мок HTTP-сервер Bot API: фиксирует параметры запросов и отдаёт
+// Мок HTTP-сервера Bot API: фиксирует параметры запросов и отдаёт
 // ответы по очереди из очереди.
 type mockServer struct {
 	srv         *httptest.Server
+	mux         sync.RWMutex
 	requests    []url.Values
 	methods     []string
 	contentType []string
@@ -27,7 +29,7 @@ type mockServer struct {
 	answers     []string
 }
 
-// newMockServer Создание мок-сервера с заданной очередью ответов.
+// Создание мок-сервера с заданной очередью ответов.
 func newMockServer(answers ...string) (ret *mockServer) {
 	ret = &mockServer{answers: answers}
 	ret.srv = httptest.NewServer(http.HandlerFunc(ret.handler))
@@ -35,13 +37,15 @@ func newMockServer(answers ...string) (ret *mockServer) {
 	return
 }
 
-// handler Обработчик мок-сервера: сохраняет параметры и выдаёт очередной ответ.
+// Обработчик мок-сервера: сохраняет параметры и выдаёт очередной ответ.
 func (m *mockServer) handler(w http.ResponseWriter, r *http.Request) {
 	var (
 		err    error
 		method string
 	)
 
+	m.mux.Lock()
+	defer m.mux.Unlock()
 	method, _ = strings.CutPrefix(r.URL.Path, "/botTOKEN/")
 	m.methods = append(m.methods, method)
 	// Разбор тела: multipart-части либо параметры формы.
@@ -67,7 +71,7 @@ func (m *mockServer) handler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// readMultipart Сохранение частей multipart-запроса: текстовые части и файлы.
+// Сохранение частей multipart-запроса: текстовые части и файлы.
 func (m *mockServer) readMultipart(r *http.Request) (err error) {
 	var (
 		reader *multipart.Reader
@@ -105,13 +109,58 @@ func (m *mockServer) readMultipart(r *http.Request) (err error) {
 	return
 }
 
-// close Остановка мок-сервера.
+// getRequests Копия журнала параметров запросов.
+func (m *mockServer) getRequests() (ret []url.Values) {
+	m.mux.RLock()
+	ret = append(ret, m.requests...)
+	m.mux.RUnlock()
+
+	return
+}
+
+// getMethods Копия журнала имён методов запросов.
+func (m *mockServer) getMethods() (ret []string) {
+	m.mux.RLock()
+	ret = append(ret, m.methods...)
+	m.mux.RUnlock()
+
+	return
+}
+
+// getContentTypes Копия журнала заголовков Content-Type.
+func (m *mockServer) getContentTypes() (ret []string) {
+	m.mux.RLock()
+	ret = append(ret, m.contentType...)
+	m.mux.RUnlock()
+
+	return
+}
+
+// getParts Копия журнала текстовых частей multipart.
+func (m *mockServer) getParts() (ret []map[string]string) {
+	m.mux.RLock()
+	ret = append(ret, m.parts...)
+	m.mux.RUnlock()
+
+	return
+}
+
+// getFiles Копия журнала файловых частей multipart.
+func (m *mockServer) getFiles() (ret []map[string][]byte) {
+	m.mux.RLock()
+	ret = append(ret, m.files...)
+	m.mux.RUnlock()
+
+	return
+}
+
+// Остановка мок-сервера.
 func (m *mockServer) close() { m.srv.Close() }
 
-// endpoint Шаблон адреса методов мок-сервера.
+// Шаблон адреса методов мок-сервера.
 func (m *mockServer) endpoint() (ret string) { return m.srv.URL + "/bot%s/%s" }
 
-// newMockClient Создание клиента Bot API поверх мок-сервера.
+// Создание клиента Bot API поверх мок-сервера.
 func newMockClient(t *testing.T, m *mockServer, opt ...Option) (ret *API) {
 	const tplFatalNew = "New() вернул неожиданную ошибку: %v."
 
@@ -185,13 +234,13 @@ func TestAPISendMessageSuccess(t *testing.T) {
 	if msg.MessageID != 42 {
 		t.Errorf("неожиданный message_id: %d.", msg.MessageID)
 	}
-	if got := m.requests[0].Get("chat_id"); got != "100" {
+	if got := m.getRequests()[0].Get("chat_id"); got != "100" {
 		t.Errorf("параметр chat_id: ожидалось 100, получено %q.", got)
 	}
-	if got := m.requests[0].Get("text"); got != "привет" {
+	if got := m.getRequests()[0].Get("text"); got != "привет" {
 		t.Errorf("параметр text: получено %q.", got)
 	}
-	if got := m.methods[0]; got != "sendMessage" {
+	if got := m.getMethods()[0]; got != "sendMessage" {
 		t.Errorf("вызван метод: получено %q.", got)
 	}
 }
@@ -212,7 +261,7 @@ func TestAPISendMessageValidation(t *testing.T) {
 	if _, err = api.SendMessage(SendMessageRequest{}); err == nil {
 		t.Fatalf(tplExpectedError)
 	}
-	if len(m.requests) != 0 {
+	if len(m.getRequests()) != 0 {
 		t.Fatalf("HTTP-вызов выполнен при отклонённой валидации.")
 	}
 }
@@ -269,8 +318,8 @@ func TestAPIFloodRetry(t *testing.T) {
 	if _, err = api.SendMessage(SendMessageRequest{ChatID: &cid, Text: "x"}); err != nil {
 		t.Fatalf("SendMessage() после повтора вернул ошибку: %v.", err)
 	}
-	if len(m.methods) != 2 {
-		t.Fatalf("ожидалось два вызова API, получено %d.", len(m.methods))
+	if len(m.getMethods()) != 2 {
+		t.Fatalf("ожидалось два вызова API, получено %d.", len(m.getMethods()))
 	}
 }
 
@@ -294,7 +343,7 @@ func TestAPIFloodRetryDisabled(t *testing.T) {
 	if !errors.Is(err, Errors().FloodWait.Anchor()) {
 		t.Errorf("ошибка 429 не сравнивается с якорем FloodWait.")
 	}
-	if len(m.methods) != 1 {
+	if len(m.getMethods()) != 1 {
 		t.Fatalf("повтор выполнен при отключённом flood retry.")
 	}
 }
@@ -318,6 +367,39 @@ func TestAPINetworkRetry(t *testing.T) {
 	}
 	if client.calls != 2 {
 		t.Fatalf("ожидалось два вызова HTTP, получено %d.", client.calls)
+	}
+}
+
+// TestAPIBoolResult Разбор осмысленного булева результата метода
+// checkBusinessAccountUsername: значение результата доступно вызывающему
+// для обоих состояний.
+func TestAPIBoolResult(t *testing.T) {
+	const (
+		answerTrue  = `{"ok":true,"result":true}`
+		answerFalse = `{"ok":true,"result":false}`
+	)
+
+	var (
+		m   *mockServer
+		api *API
+		err error
+		ret bool
+	)
+
+	m = newMockServer(answerTrue, answerFalse)
+	defer m.close()
+	api = newMockClient(t, m)
+	if ret, err = api.CheckBusinessAccountUsername(CheckBusinessAccountUsernameRequest{
+		BusinessConnectionID: "conn",
+		Username:             "free_name",
+	}); err != nil || !ret {
+		t.Fatalf("ожидался результат true без ошибки, получено: %v, %v.", ret, err)
+	}
+	if ret, err = api.CheckBusinessAccountUsername(CheckBusinessAccountUsernameRequest{
+		BusinessConnectionID: "conn",
+		Username:             "taken_name",
+	}); err != nil || ret {
+		t.Fatalf("ожидался результат false без ошибки, получено: %v, %v.", ret, err)
 	}
 }
 
@@ -382,10 +464,10 @@ func TestGeneratedMethods(t *testing.T) {
 	if err = api.AnswerCallbackQuery(AnswerCallbackQueryRequest{CallbackQueryID: "q-1"}); err != nil {
 		t.Fatalf("AnswerCallbackQuery() вернул ошибку: %v.", err)
 	}
-	if got := m.requests[0].Get("callback_query_id"); got != "q-1" {
+	if got := m.getRequests()[0].Get("callback_query_id"); got != "q-1" {
 		t.Errorf(tplWrong, "callback_query_id", "q-1", got)
 	}
-	if got := m.methods[0]; got != "answerCallbackQuery" {
+	if got := m.getMethods()[0]; got != "answerCallbackQuery" {
 		t.Errorf(tplWrong, "метод", "answerCallbackQuery", got)
 	}
 	// getChatMemberCount: результат int64.
@@ -395,7 +477,7 @@ func TestGeneratedMethods(t *testing.T) {
 	if cnt != 42 {
 		t.Errorf("результат: ожидалось 42, получено %d.", cnt)
 	}
-	if got := m.requests[1].Get("chat_id"); got != "100" {
+	if got := m.getRequests()[1].Get("chat_id"); got != "100" {
 		t.Errorf(tplWrong, "chat_id", "100", got)
 	}
 }

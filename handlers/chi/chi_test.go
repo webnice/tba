@@ -14,7 +14,7 @@ import (
 	"github.com/webnice/tba/v11/types"
 )
 
-// newTestRouter Роутер chi с контроллером webhook, как в проектах wd.
+// Роутер chi с контроллером webhook, как в проектах wd.
 func newTestRouter(hnd *handlers.Handlers, token string) (ret *chi.Mux) {
 	var (
 		ctrl *Controller
@@ -29,7 +29,7 @@ func newTestRouter(hnd *handlers.Handlers, token string) (ret *chi.Mux) {
 	return
 }
 
-// hash Маркер пути: sha256(токен) в hex.
+// Маркер пути: sha256(токен) в hex.
 func hash(token string) (ret string) {
 	var (
 		sum [sha256.Size]byte
@@ -62,7 +62,7 @@ func TestWebhookController(t *testing.T) {
 		t.Fatalf("bot.New() вернул ошибку: %v.", err)
 	}
 	hnd = handlers.New(api)
-	hnd.MessageText(func(ctx handlers.Context, message *types.Message) error {
+	hnd.MessageText(func(ctx handlers.BotContext, message *types.Message) error {
 		calls++
 
 		return nil

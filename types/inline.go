@@ -18,7 +18,7 @@ type InlineQuery struct {
 	// ChatType Тип чата, из которого был отправлен встроенный запрос. Может быть “sender” для личного чата с отправителем встроенного запроса, “private”, “group”.
 	ChatType string `json:"chat_type,omitempty"`
 	// Location Геопозиция отправителя, только для ботов, включивших запрос геопозиции пользователя через @BotFather или с помощью параметра needs_inline_query_location метода.
-	Location Location `json:"location,omitempty"`
+	Location *Location `json:"location,omitempty"`
 }
 
 // InlineQueryResultsButton Этот объект представляет кнопку, отображаемую над результатами встроенного запроса. Должно использоваться ровно одно необязательное поле.
@@ -26,7 +26,7 @@ type InlineQueryResultsButton struct {
 	// Text Текст метки на кнопке.
 	Text string `json:"text"`
 	// WebApp Описание Web App, которое будет запущено при нажатии пользователем кнопки. Web App сможет вернуться во встроенный режим методом switchInlineQuery внутри Web.
-	WebApp WebAppInfo `json:"web_app,omitempty"`
+	WebApp *WebAppInfo `json:"web_app,omitempty"`
 	// StartParameter Параметр диплинкинга для сообщения /start, отправляемого боту при нажатии пользователем кнопки. 1–64 символа, разрешены только `A-Z `, `a-z `, `0-9 `, `_ ` и.
 	StartParameter string `json:"start_parameter,omitempty"`
 }
@@ -42,7 +42,7 @@ type InlineQueryResultArticle struct {
 	// InputMessageContent Содержание сообщения для отправки.
 	InputMessageContent InputMessageContent `json:"input_message_content"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// URL URL результата.
 	URL string `json:"url,omitempty"`
 	// Description Краткое описание результата.
@@ -106,7 +106,7 @@ type InlineQueryResultPhoto struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо фотографии.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -164,7 +164,7 @@ type InlineQueryResultGif struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо GIF-анимации.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -222,7 +222,7 @@ type InlineQueryResultMpeg4Gif struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо видеоанимации.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -282,7 +282,7 @@ type InlineQueryResultVideo struct {
 	// Description Краткое описание результата.
 	Description string `json:"description,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо видео. Это поле обязательно, если InlineQueryResultVideo используется для отправки HTML-страницы в качестве результата.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -332,7 +332,7 @@ type InlineQueryResultAudio struct {
 	// AudioDuration Длительность аудио в секундах.
 	AudioDuration int32 `json:"audio_duration,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо аудио.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -380,7 +380,7 @@ type InlineQueryResultVoice struct {
 	// VoiceDuration Длительность записи в секундах.
 	VoiceDuration int32 `json:"voice_duration,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо голосовой записи.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -430,7 +430,7 @@ type InlineQueryResultDocument struct {
 	// Description Краткое описание результата.
 	Description string `json:"description,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо файла.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 	// ThumbnailURL URL миниатюры (только JPEG) для файла.
@@ -486,7 +486,7 @@ type InlineQueryResultLocation struct {
 	// ProximityAlertRadius Для живых геопозиций — максимальное расстояние для оповещений о приближении другого участника чата, в метрах. Должно быть от 1 до 100000, если указано.
 	ProximityAlertRadius int64 `json:"proximity_alert_radius,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо геопозиции.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 	// ThumbnailURL URL миниатюры для результата.
@@ -544,7 +544,7 @@ type InlineQueryResultVenue struct {
 	// GooglePlaceType Тип места проведения в Google Places. (См. поддерживаемые типы.).
 	GooglePlaceType string `json:"google_place_type,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо места проведения.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 	// ThumbnailURL URL миниатюры для результата.
@@ -594,7 +594,7 @@ type InlineQueryResultContact struct {
 	// Vcard Дополнительные данные о контакте в форме vCard , 0–2048 байт.
 	Vcard string `json:"vcard,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо контакта.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 	// ThumbnailURL URL миниатюры для результата.
@@ -638,7 +638,7 @@ type InlineQueryResultGame struct {
 	// GameShortName Краткое название игры.
 	GameShortName string `json:"game_short_name"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 }
 
 // InlineQueryResultCachedPhoto Представляет ссылку на фото, хранящееся на серверах Telegram. По умолчанию это фото будет отправлено пользователем с необязательной подписью. В качестве.
@@ -662,7 +662,7 @@ type InlineQueryResultCachedPhoto struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо фотографии.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -710,7 +710,7 @@ type InlineQueryResultCachedGif struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо GIF-анимации.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -758,7 +758,7 @@ type InlineQueryResultCachedMpeg4Gif struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо видеоанимации.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -796,7 +796,7 @@ type InlineQueryResultCachedSticker struct {
 	// StickerFileID Корректный идентификатор стикера.
 	StickerFileID string `json:"sticker_file_id"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо стикера.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -844,7 +844,7 @@ type InlineQueryResultCachedDocument struct {
 	// CaptionEntities Список специальных сущностей в подписи, которые можно указать вместо parse_mode.
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо файла.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -894,7 +894,7 @@ type InlineQueryResultCachedVideo struct {
 	// ShowCaptionAboveMedia Передайте Истина, если подпись должна показываться над медиа сообщения.
 	ShowCaptionAboveMedia bool `json:"show_caption_above_media,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо видео.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -940,7 +940,7 @@ type InlineQueryResultCachedVoice struct {
 	// CaptionEntities Список специальных сущностей в подписи, которые можно указать вместо parse_mode.
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо голосового сообщения.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -984,7 +984,7 @@ type InlineQueryResultCachedAudio struct {
 	// CaptionEntities Список специальных сущностей в подписи, которые можно указать вместо parse_mode.
 	CaptionEntities []MessageEntity `json:"caption_entities,omitempty"`
 	// ReplyMarkup Встроенная клавиатура, прикреплённая к сообщению.
-	ReplyMarkup InlineKeyboardMarkup `json:"reply_markup,omitempty"`
+	ReplyMarkup *InlineKeyboardMarkup `json:"reply_markup,omitempty"`
 	// InputMessageContent Содержание сообщения для отправки вместо аудио.
 	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
 }
@@ -1022,7 +1022,7 @@ type InputTextMessageContent struct {
 	// Entities Список специальных сущностей в тексте сообщения, которые можно указать вместо parse_mode.
 	Entities []MessageEntity `json:"entities,omitempty"`
 	// LinkPreviewOptions Параметры генерации предпросмотра ссылок для сообщения.
-	LinkPreviewOptions LinkPreviewOptions `json:"link_preview_options,omitempty"`
+	LinkPreviewOptions *LinkPreviewOptions `json:"link_preview_options,omitempty"`
 }
 
 // InputRichMessageContent Представляет содержимое расширенного сообщения для отправки в результате встроенного запроса.
@@ -1172,7 +1172,7 @@ type ChosenInlineResult struct {
 	// From Пользователь, выбравший результат.
 	From User `json:"from"`
 	// Location Геопозиция отправителя, только для ботов, включивших запрос геопозиции пользователя через @BotFather или с помощью параметра needs_inline_query_location метода.
-	Location Location `json:"location,omitempty"`
+	Location *Location `json:"location,omitempty"`
 	// InlineMessageID Идентификатор отправленного встроенного сообщения. Доступно только если к сообщению прикреплена встроенная клавиатура. Также будет получено в запросах.
 	InlineMessageID string `json:"inline_message_id,omitempty"`
 	// Query Запрос, использованный для получения результата.

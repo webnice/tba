@@ -11,7 +11,7 @@ import (
 	"github.com/webnice/tba/v11/types"
 )
 
-// unionSpec Задаёт конкретный вариант union-интерфейса: тип варианта,
+// Задаёт конкретный вариант union-интерфейса: тип варианта,
 // имя поля дискриминатора в JSON и его значение, а также листовой
 // глубокий вариант для исчерпанной глубины интерфейсов.
 type unionSpec struct {
@@ -23,7 +23,7 @@ type unionSpec struct {
 	deepDiscValue string
 }
 
-// unionSamples Конкретные листовые варианты union-интерфейсов для филлера.
+// Конкретные листовые варианты union-интерфейсов для филлера.
 var unionSamples = map[reflect.Type]unionSpec{
 	reflect.TypeFor[types.ChatMember]():               {concrete: reflect.TypeFor[*types.ChatMemberOwner](), discField: "status", discValue: "creator"},
 	reflect.TypeFor[types.ReactionType]():             {concrete: reflect.TypeFor[*types.ReactionTypeEmoji](), discField: "type", discValue: "emoji"},
@@ -96,7 +96,7 @@ func TestRoundTripAll(t *testing.T) {
 	}
 }
 
-// fillValue Заполняет значение v тестовыми данными рекурсивно до глубины maxDepth.
+// Заполняет значение v тестовыми данными рекурсивно до глубины maxDepth.
 func fillValue(v reflect.Value, depth int, maxDepth int, ifaceDepth int) {
 	const (
 		roundTripText = "тест"

@@ -33,11 +33,11 @@ type EncryptedPassportElement struct {
 	// Files Массив зашифрованных файлов с документами, предоставленными пользователем.
 	Files []PassportFile `json:"files,omitempty"`
 	// FrontSide Зашифрованный файл с лицевой стороной документа, предоставленный пользователем.
-	FrontSide PassportFile `json:"front_side,omitempty"`
+	FrontSide *PassportFile `json:"front_side,omitempty"`
 	// ReverseSide Зашифрованный файл с обратной стороной документа, предоставленный пользователем.
-	ReverseSide PassportFile `json:"reverse_side,omitempty"`
+	ReverseSide *PassportFile `json:"reverse_side,omitempty"`
 	// Selfie Зашифрованный файл с селфи пользователя, держащего документ, предоставленный пользователем.
-	Selfie PassportFile `json:"selfie,omitempty"`
+	Selfie *PassportFile `json:"selfie,omitempty"`
 	// Translation Массив зашифрованных файлов с переведёнными версиями документов.
 	Translation []PassportFile `json:"translation,omitempty"`
 	// Hash Хеш элемента в кодировке Base64 для использования в PassportElementErrorUnspecified.

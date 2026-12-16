@@ -14,7 +14,7 @@ const (
 	updatesBufferSize = 100
 	// Пауза повтора опроса после ошибки вызова getUpdates.
 	updatesRetryTimeout = time.Second * 3
-	// Таймаут long polling по умолчанию, если в запросе не указан.
+	// Тайм-аут long polling по умолчанию, если в запросе не указан.
 	defaultUpdatesTimeout = int64(30)
 )
 
@@ -66,7 +66,7 @@ func (f *UpdatesFlow) Stop() {
 	f.once.Do(f.stop)
 }
 
-// run Цикл long polling: вызов getUpdates с нарастающим смещением и передача
+// Цикл long polling: вызов getUpdates с нарастающим смещением и передача
 // обновлений в канал.
 func (f *UpdatesFlow) run(api *API, req GetUpdatesRequest, ch chan *types.Update) {
 	var (

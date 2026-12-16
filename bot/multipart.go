@@ -17,17 +17,17 @@ import (
 // Шаблоны имён multipart-частей и ошибок сборки.
 const (
 	tplAttachPart = "file%d"
-	errPartFile   = "не удалось прочитать файл параметра %q: %v."
-	errPartWrite  = "не удалось записать часть параметра %q: %v."
+	errPartFile   = "Не удалось прочитать файл параметра %q: %v."
+	errPartWrite  = "Не удалось записать часть параметра %q: %v."
 )
 
-// uploadCollector Собранные файлы для передачи: имя части и файл.
+// Собранные файлы для передачи: имя части и файл.
 type uploadCollector struct {
 	counter int
 	files   map[string]types.File
 }
 
-// hasUpload Рекурсивный поиск в значении файла, требующего передачи
+// Рекурсивный поиск в значении файла, требующего передачи
 // содержимого (путь, байты или поток).
 func hasUpload(rv reflect.Value) (ret bool) {
 	var (
@@ -66,7 +66,7 @@ func hasUpload(rv reflect.Value) (ret bool) {
 	return
 }
 
-// encodeMultipart Кодирование запроса в тело multipart/form-data: скалярные
+// Кодирование запроса в тело multipart/form-data: скалярные
 // параметры — текстовые части, файлы с содержимым — файловые части, вложенные
 // объекты и списки — JSON-части, файлы внутри них — ссылки attach://.
 //
@@ -122,7 +122,7 @@ func (api *API) encodeMultipart(req any) (body *bytes.Buffer, contentType string
 	return
 }
 
-// writeFieldPart Запись одного параметра: текстовая часть или заготовка
+// Запись одного параметра: текстовая часть или заготовка
 // файловой части со ссылкой attach:// для вложенных объектов.
 //
 //goland:noinspection GoErrorStringFormat
@@ -163,7 +163,7 @@ func (api *API) writeFieldPart(w *multipart.Writer, c *uploadCollector, name str
 	return
 }
 
-// buildUploadTree Преобразование значения в дерево для сериализации: файлы с
+// Преобразование значения в дерево для сериализации: файлы с
 // содержимым заменяются ссылками attach://имя, файлы-ссылки — строками.
 func buildUploadTree(rv reflect.Value, c *uploadCollector) (ret any) {
 	var (
@@ -222,7 +222,7 @@ func buildUploadTree(rv reflect.Value, c *uploadCollector) (ret any) {
 	return
 }
 
-// fileAttachValue Значение файла для JSON-дерева: ссылка attach:// для
+// Значение файла для JSON-дерева: ссылка attach:// для
 // содержимого, строка для идентификатора и URL.
 func fileAttachValue(f types.File, c *uploadCollector) (ret any) {
 	var (
@@ -241,7 +241,7 @@ func fileAttachValue(f types.File, c *uploadCollector) (ret any) {
 	return
 }
 
-// writeFileValue Запись прямого файлового параметра: содержимое — файловая
+// Запись прямого файлового параметра: содержимое — файловая
 // часть с именем параметра, идентификатор и URL — обычное текстовое поле.
 func writeFileValue(w *multipart.Writer, c *uploadCollector, name string, f types.File) (err error) {
 	if !f.IsUpload() {
@@ -254,7 +254,7 @@ func writeFileValue(w *multipart.Writer, c *uploadCollector, name string, f type
 	return
 }
 
-// writeFileParts Запись собранных файловых частей содержимым.
+// Запись собранных файловых частей содержимым.
 //
 //goland:noinspection GoErrorStringFormat
 func writeFileParts(w *multipart.Writer, c *uploadCollector) (err error) {
@@ -277,7 +277,7 @@ func writeFileParts(w *multipart.Writer, c *uploadCollector) (err error) {
 	return
 }
 
-// filePartName Имя файла в multipart-части.
+// Имя файла в multipart-части.
 func filePartName(part string, f types.File) (ret string) {
 	switch {
 	case f.IsPath():
@@ -289,7 +289,7 @@ func filePartName(part string, f types.File) (ret string) {
 	return
 }
 
-// copyFileContent Копирование содержимого файла в часть формы.
+// Копирование содержимого файла в часть формы.
 func copyFileContent(dst io.Writer, f types.File) (err error) {
 	var (
 		fh *os.File

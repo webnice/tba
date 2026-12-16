@@ -13,7 +13,7 @@ const (
 	defaultEndpointFile = "https://api.telegram.org/file/bot%s/%s"
 	// Шаблон повтора опроса обновлений после ошибки.
 	tplLogRetryUpdates = "ошибка опроса обновлений, повтор через %s: %v."
-	// Таймаут HTTP-запроса по умолчанию; превышает типовое время long polling.
+	// Тайм-аут HTTP-запроса по умолчанию; превышает типовое время long polling.
 	defaultHTTPTimeout = time.Second * 90
 	// Максимальная задержка одной попытки при повторах сетевых ошибок.
 	maximumRetryDelay = time.Second * 30

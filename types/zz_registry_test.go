@@ -4,7 +4,7 @@ package types_test
 
 import "github.com/webnice/tba/v11/types"
 
-// allTypes Все экспортируемые структуры пакета types для round-trip тестов.
+// Все экспортируемые структуры пакета types для round-trip тестов.
 var allTypes = []any{
 	types.AcceptedGiftTypes{},
 	types.AffiliateInfo{},

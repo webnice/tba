@@ -220,10 +220,10 @@ func TestLimiter(t *testing.T) {
 	// Другой чат не ждёт повторного глобального интервала ограничения чата.
 }
 
-// ptrOf Локальный хелпер заполнения указателей для тестов.
+// Локальный хелпер заполнения указателей для тестов.
 func ptrOf[T any](v T) *T { return &v }
 
-// encodeMap Кодирование в map для удобства сравнения в тестах.
+// Кодирование в map для удобства сравнения в тестах.
 func (api *API) encodeMap(req any) (map[string]string, error) {
 	var (
 		values url.Values

@@ -10,7 +10,7 @@ type GetUpdatesRequest struct {
 	Offset *int32 `json:"offset,omitempty"`
 	// Limit Число запрашиваемых обновлений, не более 100.
 	Limit *int32 `json:"limit,omitempty"`
-	// Timeout Таймаут long polling в секундах, 0 — обычный короткий опрос.
+	// Timeout Тайм-аут long polling в секундах, 0 — обычный короткий опрос.
 	Timeout *int64 `json:"timeout,omitempty"`
 	// AllowedUpdates Типы обновлений для получения; пустой слайс — все типы.
 	AllowedUpdates []string `json:"allowed_updates,omitempty"`

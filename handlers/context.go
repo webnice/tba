@@ -7,23 +7,35 @@ import (
 	"github.com/webnice/tba/v11/types"
 )
 
-// Context Контекст события: контекст обновления, доступ к обновлению,
-// связанному handle клиента Bot API и шорткаты доступа к содержимому.
+// Context Общий контекст события: контекст обновления и базовые шорткаты
+// доступа к содержимому. Един для событий Bot API и Client API; middleware
+// работают с общим контекстом.
 type Context interface {
 	context.Context
+	// Text Текст сообщения события.
+	Text() string
+	// ChatID Идентификатор чата события; 0 — событие не привязано к чату.
+	ChatID() int64
+	// SenderID Идентификатор пользователя — инициатора события; 0 — объект
+	// пользователя отсутствует.
+	SenderID() int64
+}
+
+// BotContext Контекст события Bot API: общий контекст, обновление Telegram,
+// связанный handle клиента Bot API и шорткаты доступа к содержимому.
+type BotContext interface {
+	Context
 	// Update Обновление Telegram.
 	Update() *types.Update
 	// API Handle клиента Bot API с контекстом обновления.
 	API() *bot.API
-	// Text Текст сообщения события.
-	Text() string
 	// Chat Чат события; nil, если событие не привязано к чату.
 	Chat() *types.Chat
 	// Sender Пользователь — инициатор события.
 	Sender() *types.User
 }
 
-// eventContext Реализация контекста события.
+// Реализация контекста события Bot API.
 type eventContext struct {
 	// Контекст обновления: фон опроса или HTTP-запрос webhook.
 	context.Context
@@ -53,6 +65,32 @@ func (c *eventContext) Text() (ret string) {
 	return
 }
 
+// ChatID Идентификатор чата события; 0, если событие не привязано к чату.
+func (c *eventContext) ChatID() (ret int64) {
+	var (
+		msg *types.Message
+	)
+
+	if msg = c.message(); msg != nil {
+		ret = msg.Chat.ID
+	}
+
+	return
+}
+
+// SenderID Идентификатор пользователя — инициатора события.
+func (c *eventContext) SenderID() (ret int64) {
+	var (
+		user *types.User
+	)
+
+	if user = c.Sender(); user != nil {
+		ret = user.ID
+	}
+
+	return
+}
+
 // Chat Чат события; nil, если событие не привязано к чату.
 func (c *eventContext) Chat() (ret *types.Chat) {
 	var (
@@ -73,89 +111,89 @@ func (c *eventContext) Sender() (ret *types.User) {
 	return
 }
 
-// message Сообщение события: первое заполненное из message-подобных полей.
+// Сообщение события: первое заполненное из message-подобных полей.
 func (c *eventContext) message() (ret *types.Message) {
 	var (
 		upd = c.update
 	)
 
 	switch {
-	case !isZeroValue(upd.Message):
-		ret = &upd.Message
-	case !isZeroValue(upd.EditedMessage):
-		ret = &upd.EditedMessage
-	case !isZeroValue(upd.ChannelPost):
-		ret = &upd.ChannelPost
-	case !isZeroValue(upd.EditedChannelPost):
-		ret = &upd.EditedChannelPost
-	case !isZeroValue(upd.BusinessMessage):
-		ret = &upd.BusinessMessage
-	case !isZeroValue(upd.EditedBusinessMessage):
-		ret = &upd.EditedBusinessMessage
-	case !isZeroValue(upd.GuestMessage):
-		ret = &upd.GuestMessage
+	case upd.Message != nil:
+		ret = upd.Message
+	case upd.EditedMessage != nil:
+		ret = upd.EditedMessage
+	case upd.ChannelPost != nil:
+		ret = upd.ChannelPost
+	case upd.EditedChannelPost != nil:
+		ret = upd.EditedChannelPost
+	case upd.BusinessMessage != nil:
+		ret = upd.BusinessMessage
+	case upd.EditedBusinessMessage != nil:
+		ret = upd.EditedBusinessMessage
+	case upd.GuestMessage != nil:
+		ret = upd.GuestMessage
 	}
 
 	return
 }
 
-// userOf Пользователь — инициатор обновления: первый найденный объект User.
+// Пользователь — инициатор обновления: первый найденный объект User.
 func userOf(update *types.Update) (ret *types.User) {
 	var (
 		msg *types.Message
 	)
 
 	switch {
-	case !isZeroValue(update.Message.From):
-		ret = &update.Message.From
-	case !isZeroValue(update.EditedMessage.From):
-		ret = &update.EditedMessage.From
-	case !isZeroValue(update.ChannelPost.From):
-		ret = &update.ChannelPost.From
-	case !isZeroValue(update.EditedChannelPost.From):
-		ret = &update.EditedChannelPost.From
-	case !isZeroValue(update.BusinessMessage.From):
-		ret = &update.BusinessMessage.From
-	case !isZeroValue(update.EditedBusinessMessage.From):
-		ret = &update.EditedBusinessMessage.From
-	case !isZeroValue(update.GuestMessage.From):
-		ret = &update.GuestMessage.From
-	case !isZeroValue(update.InlineQuery.From):
+	case update.Message != nil && update.Message.From != nil:
+		ret = update.Message.From
+	case update.EditedMessage != nil && update.EditedMessage.From != nil:
+		ret = update.EditedMessage.From
+	case update.ChannelPost != nil && update.ChannelPost.From != nil:
+		ret = update.ChannelPost.From
+	case update.EditedChannelPost != nil && update.EditedChannelPost.From != nil:
+		ret = update.EditedChannelPost.From
+	case update.BusinessMessage != nil && update.BusinessMessage.From != nil:
+		ret = update.BusinessMessage.From
+	case update.EditedBusinessMessage != nil && update.EditedBusinessMessage.From != nil:
+		ret = update.EditedBusinessMessage.From
+	case update.GuestMessage != nil && update.GuestMessage.From != nil:
+		ret = update.GuestMessage.From
+	case update.InlineQuery != nil:
 		ret = &update.InlineQuery.From
-	case !isZeroValue(update.ChosenInlineResult.From):
+	case update.ChosenInlineResult != nil:
 		ret = &update.ChosenInlineResult.From
-	case !isZeroValue(update.CallbackQuery.From):
+	case update.CallbackQuery != nil:
 		ret = &update.CallbackQuery.From
-	case !isZeroValue(update.WidgetQuery.From):
+	case update.WidgetQuery != nil:
 		ret = &update.WidgetQuery.From
-	case !isZeroValue(update.SharedWidgetQuery.From):
+	case update.SharedWidgetQuery != nil:
 		ret = &update.SharedWidgetQuery.From
-	case !isZeroValue(update.ShippingQuery.From):
+	case update.ShippingQuery != nil:
 		ret = &update.ShippingQuery.From
-	case !isZeroValue(update.PreCheckoutQuery.From):
+	case update.PreCheckoutQuery != nil:
 		ret = &update.PreCheckoutQuery.From
-	case !isZeroValue(update.PurchasedPaidMedia.From):
+	case update.PurchasedPaidMedia != nil:
 		ret = &update.PurchasedPaidMedia.From
-	case !isZeroValue(update.PollAnswer.User):
-		ret = &update.PollAnswer.User
-	case !isZeroValue(update.ChatJoinRequest.From):
+	case update.PollAnswer != nil && update.PollAnswer.User != nil:
+		ret = update.PollAnswer.User
+	case update.ChatJoinRequest != nil:
 		ret = &update.ChatJoinRequest.From
-	case !isZeroValue(update.MyChatMember.From):
+	case update.MyChatMember != nil:
 		ret = &update.MyChatMember.From
-	case !isZeroValue(update.ChatMember.From):
+	case update.ChatMember != nil:
 		ret = &update.ChatMember.From
 	}
 	// Пользователь внутри сообщения обратного вызова.
 	if ret == nil {
-		if msg = (&eventContext{update: update}).message(); msg != nil && !isZeroValue(msg.From) {
-			ret = &msg.From
+		if msg = (&eventContext{update: update}).message(); msg != nil && msg.From != nil {
+			ret = msg.From
 		}
 	}
 
 	return
 }
 
-// chatIDOf Идентификатор чата обновления для упорядочивания обработки;
+// Идентификатор чата обновления для упорядочивания обработки;
 // 0 — обновление без чата.
 func chatIDOf(update *types.Update) (ret int64) {
 	var (
@@ -166,24 +204,24 @@ func chatIDOf(update *types.Update) (ret int64) {
 		return msg.Chat.ID
 	}
 	switch {
-	case !isZeroValue(update.CallbackQuery):
+	case update.CallbackQuery != nil:
 		switch m := update.CallbackQuery.Message.(type) {
 		case types.Message:
 			return m.Chat.ID
 		case types.InaccessibleMessage:
 			return m.Chat.ID
 		}
-	case !isZeroValue(update.MessageReaction):
+	case update.MessageReaction != nil:
 		return update.MessageReaction.Chat.ID
-	case !isZeroValue(update.MessageReactionCount):
+	case update.MessageReactionCount != nil:
 		return update.MessageReactionCount.Chat.ID
-	case !isZeroValue(update.ChatBoost):
+	case update.ChatBoost != nil:
 		return update.ChatBoost.Chat.ID
-	case !isZeroValue(update.RemovedChatBoost):
+	case update.RemovedChatBoost != nil:
 		return update.RemovedChatBoost.Chat.ID
-	case !isZeroValue(update.MyChatMember):
+	case update.MyChatMember != nil:
 		return update.MyChatMember.Chat.ID
-	case !isZeroValue(update.ChatMember):
+	case update.ChatMember != nil:
 		return update.ChatMember.Chat.ID
 	}
 

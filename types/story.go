@@ -42,7 +42,7 @@ type StoryAreaTypeLocation struct {
 	// Longitude Долгота местоположения в градусах.
 	Longitude float64 `json:"longitude"`
 	// Address Адрес геопозиции.
-	Address LocationAddress `json:"address,omitempty"`
+	Address *LocationAddress `json:"address,omitempty"`
 }
 
 // StoryAreaTypeSuggestedReaction Описывает область истории, указывающую на предложенную реакцию. В настоящее время история может иметь до 5 областей предложенных реакций.
@@ -147,16 +147,16 @@ func (sa *StoryArea) UnmarshalJSON(data []byte) (err error) {
 type InputProfilePhotoStatic struct {
 	// Type Тип фото профиля, должно быть static.
 	Type string `json:"type"`
-	// Photo Статичное фото профиля. Можно передать “attach://<file_attach_name>”, если фото загружено через multipart/form-data под именем <file_attach_name>.
-	Photo string `json:"photo"`
+	// Photo Статичное фото профиля: файл для загрузки, идентификатор ранее загруженного файла или URL.
+	Photo File `json:"photo"`
 }
 
 // InputProfilePhotoAnimated Анимированная фотография профиля в формате MPEG4.
 type InputProfilePhotoAnimated struct {
 	// Type Тип фото профиля, должно быть animated.
 	Type string `json:"type"`
-	// Animation Анимированное фото профиля. Можно передать “attach://<file_attach_name>”, если фото загружено через multipart/form-data с именем <file_attach_name>.
-	Animation string `json:"animation"`
+	// Animation Анимированное фото профиля: файл для загрузки, идентификатор ранее загруженного файла или URL.
+	Animation File `json:"animation"`
 	// MainFrameTimestamp Метка времени в секундах кадра, который будет использоваться как статичное фото профиля. По умолчанию 0.0.
 	MainFrameTimestamp float64 `json:"main_frame_timestamp,omitempty"`
 }
@@ -165,16 +165,16 @@ type InputProfilePhotoAnimated struct {
 type InputStoryContentPhoto struct {
 	// Type Тип содержимого, должно быть photo.
 	Type string `json:"type"`
-	// Photo Фото для публикации как история. Размер 1080x1920, не более 10 MB. Можно передать “attach://<file_attach_name>” при загрузке через multipart/form-data.
-	Photo string `json:"photo"`
+	// Photo Фото для публикации как история, 1080x1920, не более 10 MB: файл для загрузки, идентификатор ранее загруженного файла или URL.
+	Photo File `json:"photo"`
 }
 
 // InputStoryContentVideo Описывает видео для публикации в качестве истории.
 type InputStoryContentVideo struct {
 	// Type Тип содержимого, должно быть video.
 	Type string `json:"type"`
-	// Video Видео для публикации как история. Размер 720x1280, кодек H.265, MPEG4, до 30 MB. Допустим “attach://<file_attach_name>” при multipart/form-data.
-	Video string `json:"video"`
+	// Video Видео для публикации как история, 720x1280, кодек H.265, MPEG4, до 30 MB: файл для загрузки, идентификатор ранее загруженного файла или URL.
+	Video File `json:"video"`
 	// Duration Точная длительность видео в секундах; 0-60.
 	Duration float64 `json:"duration,omitempty"`
 	// CoverFrameTimestamp Метка времени в секундах кадра, который будет использоваться как статичная обложка истории. По умолчанию 0.0.
