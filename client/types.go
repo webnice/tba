@@ -61,8 +61,10 @@ type API struct {
 
 // Состояние текущего процесса Run.
 type runState struct {
-	// mux Защита current при конкурентном использовании.
+	// mux Защита current и updateHandler при конкурентном использовании.
 	mux sync.RWMutex
 	// current Текущий gotd-клиент процесса Run; nil вне Run.
 	current *telegram.Client
+	// updateHandler Обработчик входящих обновлений MTProto; nil — не зарегистрирован.
+	updateHandler telegram.UpdateHandler
 }

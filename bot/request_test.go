@@ -1,8 +1,13 @@
 package bot
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
+	"io"
+	"net/http"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
@@ -240,4 +245,260 @@ func (api *API) encodeMap(req any) (map[string]string, error) {
 	}
 
 	return ret, nil
+}
+
+// TestDoRequestBranches Проверяет пустой запрос, ошибку кодирования и отмену лимитером.
+func TestDoRequestBranches(t *testing.T) {
+	const (
+		errNet             = "сбой сети"
+		tplFatalDo         = "doRequest(nil) вернул ошибку: %v."
+		tplWantEncErr      = "doRequest() с неподдерживаемым полем не вернул ошибку."
+		tplFatalNew        = "New() вернул ошибку: %v."
+		tplFatalFirst      = "Первый GetMe() вернул ошибку: %v."
+		tplWantLimit       = "GetMe() после отмены контекста не вернул ошибку лимитера."
+		tplWantRetryCancel = "GetMe() не вернул ошибку отмены во время повтора."
+	)
+
+	var (
+		m      *mockServer
+		api    *API
+		ctx    context.Context
+		cancel context.CancelFunc
+		err    error
+	)
+
+	m = newMockServer()
+	defer m.close()
+	api = newMockClient(t, m)
+	// Запрос без параметров и без результата.
+	if err = api.doRequest(t.Context(), "testMethod", nil, nil); err != nil {
+		t.Fatalf(tplFatalDo, err)
+	}
+	// Ошибка кодирования неподдерживаемого типа поля.
+	if err = api.doRequest(t.Context(), "testMethod", struct {
+		Ch chan int `json:"ch"`
+	}{Ch: make(chan int)}, nil); err == nil {
+		t.Error(tplWantEncErr)
+	}
+	// Ошибка multipart-кодирования при наличии файла и неподдерживаемого поля.
+	if _, err = api.encodePayload(struct {
+		Doc types.File `json:"doc"`
+		Ch  chan int   `json:"ch"`
+	}{Doc: types.FileFromBytes([]byte("x")), Ch: make(chan int)}); err == nil {
+		t.Error(tplWantEncErr)
+	}
+	// Отмена контекста при ожидании лимитера.
+	if api, err = New("TOKEN",
+		WithEndpoint(m.endpoint(), m.endpoint()),
+		WithHTTPClient(failHTTPClient{err: errors.New(errNet)}),
+		WithRetry(3, time.Hour),
+	); err != nil {
+		t.Fatalf(tplFatalNew, err)
+	}
+	ctx, cancel = context.WithCancel(t.Context())
+	go func() {
+		time.Sleep(time.Millisecond * 20)
+		cancel()
+	}()
+	if _, err = api.WithContext(ctx).GetMe(); err == nil {
+		t.Error(tplWantRetryCancel)
+	}
+	// Ошибка лимитера при отменённом контексте.
+	m.close()
+	m = newMockServer(`{"ok":true,"result":{"id":1,"is_bot":true,"first_name":"b"}}`)
+	defer m.close()
+	if api, err = New("TOKEN", WithEndpoint(m.endpoint(), m.endpoint()), WithSendLimiter(NewSendLimiter(time.Hour, 0))); err != nil {
+		t.Fatalf(tplFatalNew, err)
+	}
+	if _, err = api.GetMe(); err != nil {
+		t.Fatalf(tplFatalFirst, err)
+	}
+	ctx, cancel = context.WithCancel(t.Context())
+	cancel()
+	if _, err = api.WithContext(ctx).GetMe(); !errors.Is(err, context.Canceled) {
+		t.Error(tplWantLimit)
+	}
+}
+
+// TestAttemptErrors Проверяет ошибки создания запроса и ожидания лимита частоты.
+func TestAttemptErrors(t *testing.T) {
+	const (
+		answer429   = `{"ok":false,"error_code":429,"description":"Too Many Requests"}`
+		tplFatalNew = "New() вернул ошибку: %v."
+		tplWantErr  = "Ожидалась ошибка вызова."
+		tplCancel   = "Ожидалась context.Canceled, получено %v."
+	)
+
+	var (
+		m      *mockServer
+		api    *API
+		ctx    context.Context
+		cancel context.CancelFunc
+		err    error
+	)
+
+	// Некорректный URL эндпоинта.
+	if api, err = New("TOKEN", WithEndpoint("://bad", "://bad")); err != nil {
+		t.Fatalf(tplFatalNew, err)
+	}
+	if err = api.doRequest(t.Context(), "getMe", nil, nil); err == nil {
+		t.Error(tplWantErr)
+	}
+	// 429 без retry_after: ожидание по умолчанию прерывается отменой контекста.
+	m = newMockServer(answer429)
+	defer m.close()
+	api = newMockClient(t, m)
+	ctx, cancel = context.WithCancel(t.Context())
+	go func() {
+		time.Sleep(time.Millisecond * 20)
+		cancel()
+	}()
+	if err = api.WithContext(ctx).doRequest(ctx, "getMe", nil, nil); !errors.Is(err, context.Canceled) {
+		t.Errorf(tplCancel, err)
+	}
+}
+
+// TestDecodeEnvelopeErrors Проверяет ветки разбора конверта ответа.
+func TestDecodeEnvelopeErrors(t *testing.T) {
+	const (
+		tplWantErr  = "decodeEnvelope(%s) не вернул ошибку."
+		tplFatalDec = "decodeEnvelope(%s) вернул ошибку: %v."
+	)
+
+	var (
+		api  *API
+		resp *http.Response
+		num  int64
+		msg  types.Message
+		err  error
+	)
+
+	api = &API{}
+	// Некорректный JSON конверта.
+	resp = &http.Response{Body: io.NopCloser(strings.NewReader("{bad"))}
+	if err = api.decodeEnvelope(resp, nil); err == nil {
+		t.Errorf(tplWantErr, "bad json")
+	}
+	// Ошибка API без parameters.
+	resp = &http.Response{Body: io.NopCloser(strings.NewReader(`{"ok":false,"error_code":400,"description":"bad"}`))}
+	if err = api.decodeEnvelope(resp, nil); err == nil {
+		t.Errorf(tplWantErr, "no parameters")
+	}
+	// Пустой result при непустом ret.
+	resp = &http.Response{Body: io.NopCloser(strings.NewReader(`{"ok":true}`))}
+	if err = api.decodeEnvelope(resp, &num); err != nil {
+		t.Errorf(tplFatalDec, "empty result", err)
+	}
+	// Результат true для метода Message or True в не-bool цель.
+	resp = &http.Response{Body: io.NopCloser(strings.NewReader(`{"ok":true,"result":true}`))}
+	if err = api.decodeEnvelope(resp, &msg); err != nil {
+		t.Errorf(tplFatalDec, "true into Message", err)
+	}
+	// Несовместимый тип результата.
+	resp = &http.Response{Body: io.NopCloser(strings.NewReader(`{"ok":true,"result":"abc"}`))}
+	if err = api.decodeEnvelope(resp, &num); err == nil {
+		t.Errorf(tplWantErr, "type mismatch")
+	}
+}
+
+// TestFloodRetryAfter Проверяет приоритет заголовка Retry-After над параметром тела.
+func TestFloodRetryAfter(t *testing.T) {
+	const (
+		tplWrong = "floodRetryAfter(%q): ожидалось %s, получено %s."
+	)
+
+	var (
+		cases []struct {
+			header string
+			param  int64
+			want   time.Duration
+		}
+		resp *http.Response
+		got  time.Duration
+	)
+
+	cases = []struct {
+		header string
+		param  int64
+		want   time.Duration
+	}{
+		{header: "3", param: 9, want: time.Second * 3},
+		{header: "bad", param: 2, want: time.Second * 2},
+		{header: "", param: 0, want: 0},
+	}
+	for _, tc := range cases {
+		resp = &http.Response{Header: http.Header{"Retry-After": []string{tc.header}}}
+		got = floodRetryAfter(resp, &Error{Parameters: types.ResponseParameters{RetryAfter: tc.param}})
+		if got != tc.want {
+			t.Errorf(tplWrong, tc.header, tc.want, got)
+		}
+	}
+}
+
+// TestEncodeAllKinds Проверяет все поддерживаемые типы параметров и служебные теги.
+func TestEncodeAllKinds(t *testing.T) {
+	const (
+		tplFatalEnc = "encode() вернул ошибку: %v."
+		tplWrongVal = "Параметр %q: ожидалось %q, получено %q."
+		tplWantErr  = "encode() с каналом не вернул ошибку."
+		tplOmit     = "Параметр %q должен быть пропущен."
+	)
+
+	var (
+		api    *API
+		values map[string]string
+		err    error
+	)
+
+	api = &API{}
+	type sample struct {
+		I     int        `json:"i"`
+		I8    int8       `json:"i8"`
+		I16   int16      `json:"i16"`
+		I32   int32      `json:"i32"`
+		I64   int64      `json:"i64"`
+		F32   float32    `json:"f32"`
+		Uint  uint       `json:"uint"`
+		Time  time.Time  `json:"time"`
+		Skip  string     `json:"-"`
+		Empty string     `json:""`
+		File  types.File `json:"file"`
+		Omit  types.File `json:"omit,omitempty"`
+		NilP  *string    `json:"nil_p,omitempty"`
+		ReqP  *string    `json:"req_p"`
+	}
+	if values, err = api.encodeMap(&sample{
+		I:     5,
+		I8:    -8,
+		I16:   -16,
+		I32:   -32,
+		I64:   -64,
+		F32:   1.5,
+		Uint:  7,
+		Time:  time.Unix(1700000000, 0).UTC(),
+		Skip:  "skip",
+		Empty: "empty",
+		File:  types.FileID("fid"),
+		Omit:  types.FileFromBytes(nil),
+	}); err != nil {
+		t.Fatalf(tplFatalEnc, err)
+	}
+	for key, want := range map[string]string{
+		"i": "5", "i8": "-8", "i16": "-16", "i32": "-32", "i64": "-64", "f32": "1.5", "uint": "7", "time": "1700000000", "file": "fid", "req_p": "",
+	} {
+		if values[key] != want {
+			t.Errorf(tplWrongVal, key, want, values[key])
+		}
+	}
+	for _, key := range []string{"Skip", "Empty", "omit", "nil_p"} {
+		if _, ok := values[key]; ok {
+			t.Errorf(tplOmit, key)
+		}
+	}
+	// Канал не кодируется.
+	if _, err = api.encode(struct {
+		Ch chan int `json:"ch"`
+	}{Ch: make(chan int)}); err == nil {
+		t.Error(tplWantErr)
+	}
 }

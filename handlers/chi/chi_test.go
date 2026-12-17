@@ -108,3 +108,36 @@ func TestWebhookControllerToken(t *testing.T) {
 		t.Fatalf("код ответа: ожидался 405, получен %d.", rec.Code)
 	}
 }
+
+// TestWebhookControllerBadJSON Некорректное тело запроса при верном маркере: код 400.
+func TestWebhookControllerBadJSON(t *testing.T) {
+	const (
+		token       = "bot-token-123"
+		tplFatalNew = "bot.New() вернул ошибку: %v."
+		tplFatalReq = "NewRequestWithContext() вернул ошибку: %v."
+		tplWrong    = "Код ответа: ожидался 400, получен %d."
+	)
+
+	var (
+		api    *bot.API
+		hnd    *handlers.Handlers
+		router *chi.Mux
+		rec    *httptest.ResponseRecorder
+		req    *http.Request
+		err    error
+	)
+
+	if api, err = bot.New("TOKEN"); err != nil {
+		t.Fatalf(tplFatalNew, err)
+	}
+	hnd = handlers.New(api)
+	router = newTestRouter(hnd, token)
+	rec = httptest.NewRecorder()
+	if req, err = http.NewRequestWithContext(t.Context(), http.MethodPost, "/telegram/webhook/"+hash(token), strings.NewReader("{bad")); err != nil {
+		t.Fatalf(tplFatalReq, err)
+	}
+	router.ServeHTTP(rec, req)
+	if rec.Code != http.StatusBadRequest {
+		t.Errorf(tplWrong, rec.Code)
+	}
+}

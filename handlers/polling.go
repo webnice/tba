@@ -52,6 +52,7 @@ func (h *Handlers) StartPolling(req bot.GetUpdatesRequest, opt ...PollingOption)
 	if cfg.workers == 1 {
 		// Последовательная обработка: один исполнитель по каналу потока.
 		go h.runSequential(flow)
+		ret = flow
 		return
 	}
 	// Параллельная обработка: шардирование по чату сохраняет порядок

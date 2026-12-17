@@ -157,6 +157,8 @@ func WithMiddlewares(mw ...telegram.Middleware) (ret Option) {
 
 // WithRawOptions Дополнительная настройка параметров gotd непосредственно
 // перед созданием клиента; escape hatch ко всему набору telegram.Options.
+// Обработчик обновлений, зарегистрированный методом SetUpdateHandler,
+// применяется после этой функции.
 func WithRawOptions(fn func(*telegram.Options)) (ret Option) {
 	ret = func(a *API) (err error) {
 		a.raw = fn

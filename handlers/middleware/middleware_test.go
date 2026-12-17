@@ -140,3 +140,124 @@ func TestUserLimiter(t *testing.T) {
 		t.Fatalf(tplCalls, 1, calls)
 	}
 }
+
+// Тестовый логгер middleware.
+type testPrintfLogger struct {
+	calls int
+}
+
+// Printf Реализация интерфейса PrintfLogger.
+func (l *testPrintfLogger) Printf(format string, args ...any) {
+	l.calls++
+}
+
+// TestLogging Проверяет логирование события и работу с nil-логгером.
+func TestLogging(t *testing.T) {
+	const (
+		tplFatal  = "Logging() вернул ошибку: %v."
+		tplNoLog  = "Ожидался вызов logger.Printf."
+		tplNoNext = "Обработчик next не вызван."
+	)
+
+	var (
+		logger *testPrintfLogger
+		ctx    *fakeContext
+		calls  int
+		err    error
+		next   func() error
+	)
+
+	next = func() (err error) {
+		calls++
+
+		return
+	}
+	ctx = &fakeContext{Context: t.Context(), chat: &types.Chat{ID: 100}, sender: &types.User{ID: 42}, text: "привет"}
+	logger = &testPrintfLogger{}
+	if err = Logging(logger)(ctx, next); err != nil {
+		t.Fatalf(tplFatal, err)
+	}
+	if logger.calls != 1 {
+		t.Error(tplNoLog)
+	}
+	if calls != 1 {
+		t.Error(tplNoNext)
+	}
+	// Nil-логгер не вызывает панику и пропускает событие.
+	if err = Logging(nil)(ctx, next); err != nil {
+		t.Fatalf(tplFatal, err)
+	}
+	if calls != 2 {
+		t.Error(tplNoNext)
+	}
+}
+
+// TestChatDenylist Проверяет блокировку запрещённых чатов и пропуск остальных.
+func TestChatDenylist(t *testing.T) {
+	const (
+		tplFatal = "ChatDenylist() вернул ошибку: %v."
+		tplCalls = "Ожидалось вызовов next: %d, получено: %d."
+	)
+
+	var (
+		mw    handlers.MiddlewareFunc
+		ctx   *fakeContext
+		calls int
+		err   error
+		next  func() error
+	)
+
+	mw = ChatDenylist(200, 300)
+	next = func() (err error) {
+		calls++
+
+		return
+	}
+	// Разрешённый чат.
+	ctx = &fakeContext{Context: t.Context(), chat: &types.Chat{ID: 100}}
+	if err = mw(ctx, next); err != nil {
+		t.Fatalf(tplFatal, err)
+	}
+	if calls != 1 {
+		t.Errorf(tplCalls, 1, calls)
+	}
+	// Запрещённый чат.
+	ctx.chat = &types.Chat{ID: 200}
+	if err = mw(ctx, next); err != nil {
+		t.Fatalf(tplFatal, err)
+	}
+	if calls != 1 {
+		t.Errorf(tplCalls, 1, calls)
+	}
+	// Событие без чата пропускается.
+	ctx.chat = nil
+	if err = mw(ctx, next); err != nil {
+		t.Fatalf(tplFatal, err)
+	}
+	if calls != 2 {
+		t.Errorf(tplCalls, 2, calls)
+	}
+}
+
+// TestUserLimiterNoSender Проверяет пропуск события без пользователя.
+func TestUserLimiterNoSender(t *testing.T) {
+	const (
+		tplFatal = "UserLimiter() вернул ошибку: %v."
+		tplCalls = "Ожидалось вызовов next: 1, получено: %d."
+	)
+
+	var (
+		mw    handlers.MiddlewareFunc
+		calls int
+		err   error
+	)
+
+	mw = UserLimiter(time.Minute)
+	ctx := &fakeContext{Context: t.Context()}
+	if err = mw(ctx, func() error { calls++; return nil }); err != nil {
+		t.Fatalf(tplFatal, err)
+	}
+	if calls != 1 {
+		t.Errorf(tplCalls, calls)
+	}
+}

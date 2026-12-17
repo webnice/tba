@@ -9124,6 +9124,9 @@
             "$ref": "#/components/schemas/RichTextAnchorLink"
           },
           {
+            "$ref": "#/components/schemas/RichTextArray"
+          },
+          {
             "$ref": "#/components/schemas/RichTextBankCardNumber"
           },
           {
@@ -10538,10 +10541,10 @@
             "$ref": "#/components/schemas/TransactionPartnerOther"
           },
           {
-            "$ref": "#/components/schemas/TransactionPartnerTelegramAds"
+            "$ref": "#/components/schemas/TransactionPartnerTelegramAPI"
           },
           {
-            "$ref": "#/components/schemas/TransactionPartnerTelegramApi"
+            "$ref": "#/components/schemas/TransactionPartnerTelegramAds"
           },
           {
             "$ref": "#/components/schemas/TransactionPartnerUser"
@@ -12241,6 +12244,38 @@
           }
         },
         "summary": "banChatSenderChat",
+        "x-returns": "bool"
+      }
+    },
+    "/bot{token}/checkBusinessAccountUsername": {
+      "post": {
+        "description": "Проверяет доступность указанного имени пользователя для бизнес-аккаунта. Возвращает True, если имя пользователя доступно.",
+        "parameters": [
+          {
+            "description": "Уникальный идентификатор бизнес-подключения",
+            "in": "query",
+            "name": "business_connection_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Имя пользователя, доступность которого проверяется; 5-32 символа",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "checkBusinessAccountUsername",
         "x-returns": "bool"
       }
     },
@@ -14431,7 +14466,7 @@
           }
         },
         "summary": "editMessageCaption",
-        "x-returns": "bool"
+        "x-returns": "Message"
       }
     },
     "/bot{token}/editMessageChecklist": {
@@ -14625,7 +14660,7 @@
           }
         },
         "summary": "editMessageLiveLocation",
-        "x-returns": "bool"
+        "x-returns": "Message"
       }
     },
     "/bot{token}/editMessageMedia": {
@@ -14701,7 +14736,7 @@
           }
         },
         "summary": "editMessageMedia",
-        "x-returns": "bool"
+        "x-returns": "Message"
       }
     },
     "/bot{token}/editMessageReplyMarkup": {
@@ -14768,7 +14803,7 @@
           }
         },
         "summary": "editMessageReplyMarkup",
-        "x-returns": "bool"
+        "x-returns": "Message"
       }
     },
     "/bot{token}/editMessageText": {
@@ -14883,7 +14918,7 @@
           }
         },
         "summary": "editMessageText",
-        "x-returns": "bool"
+        "x-returns": "Message"
       }
     },
     "/bot{token}/editMessageWidgetData": {
@@ -23149,7 +23184,7 @@
           }
         },
         "summary": "stopMessageLiveLocation",
-        "x-returns": "bool"
+        "x-returns": "Message"
       }
     },
     "/bot{token}/stopPoll": {

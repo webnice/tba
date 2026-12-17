@@ -1,3 +1,4 @@
+github.com/webnice/tba/v11
 github.com/webnice/tba/v11/bot
 github.com/webnice/tba/v11/client
 github.com/webnice/tba/v11/handlers
@@ -5,5 +6,7 @@ github.com/webnice/tba/v11/handlers/chi
 github.com/webnice/tba/v11/handlers/middleware
 github.com/webnice/tba/v11/testutil
 github.com/webnice/tba/v11/tools/api2schema
+github.com/webnice/tba/v11/tools/methodsgen
+github.com/webnice/tba/v11/tools/openapigen
 github.com/webnice/tba/v11/tools/typescheck
 github.com/webnice/tba/v11/types

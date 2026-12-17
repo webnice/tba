@@ -52,7 +52,8 @@ type Client struct {
 	mgr *updates.Manager
 }
 
-// NewClient Создаёт диспетчер событий поверх клиента Client API. Приём
+// NewClient Создаёт диспетчер событий поверх клиента Client API и регистрирует
+// его менеджер обновлений обработчиком входящих обновлений клиента. Приём
 // обновлений запускается методом Run внутри процесса Run клиента.
 func NewClient(cli *client.API, opt ...Option) (ret *Client) {
 	var (
@@ -64,6 +65,7 @@ func NewClient(cli *client.API, opt ...Option) (ret *Client) {
 	ret.mgr = updates.New(updates.Config{Handler: telegram.UpdateHandlerFunc(func(ctx context.Context, u tg.UpdatesClass) error {
 		return ret.Handle(ctx, u)
 	})})
+	cli.SetUpdateHandler(ret.mgr)
 	for _, cur = range opt {
 		cur(&ret.cfg)
 	}

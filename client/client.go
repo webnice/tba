@@ -108,6 +108,15 @@ func (api *API) Auth() (ret *Auth) {
 	return
 }
 
+// SetUpdateHandler Регистрирует обработчик входящих обновлений MTProto.
+// Применяется ко всем handle клиента при создании gotd-клиента в методе Run;
+// имеет приоритет над UpdateHandler, заданным через WithRawOptions.
+func (api *API) SetUpdateHandler(h telegram.UpdateHandler) {
+	api.run.mux.Lock()
+	defer api.run.mux.Unlock()
+	api.run.updateHandler = h
+}
+
 // Контекст процесса Run; nil заменяется фоновым контекстом
 // во внутренней точке вызова (требование транспорта gotd), публичная
 // семантика — «контекста нет».
@@ -175,6 +184,7 @@ func splitHostPort(addr string) (host string, port int) {
 func (api *API) makeClient() (ret *telegram.Client) {
 	var (
 		opt telegram.Options
+		h   telegram.UpdateHandler
 	)
 
 	opt = telegram.Options{
@@ -192,6 +202,10 @@ func (api *API) makeClient() (ret *telegram.Client) {
 	}
 	if api.raw != nil {
 		api.raw(&opt)
+	}
+	// Обработчик обновлений диспетчера событий применяется после WithRawOptions.
+	if h = api.run.getUpdateHandler(); h != nil {
+		opt.UpdateHandler = h
 	}
 	ret = telegram.NewClient(api.appID, api.appHash, opt)
 
@@ -216,6 +230,15 @@ func (api *API) gotd() (ret *telegram.Client) {
 func (s *runState) currentClient() (ret *telegram.Client) {
 	s.mux.RLock()
 	ret = s.current
+	s.mux.RUnlock()
+
+	return
+}
+
+// Зарегистрированный обработчик входящих обновлений; nil, если не задан.
+func (s *runState) getUpdateHandler() (ret telegram.UpdateHandler) {
+	s.mux.RLock()
+	ret = s.updateHandler
 	s.mux.RUnlock()
 
 	return

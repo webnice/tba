@@ -98,6 +98,10 @@ github.com/gotd/td/telegram/uploader/source
 github.com/gotd/td/testutil
 github.com/gotd/td/tg
 github.com/gotd/td/tgerr
+github.com/gotd/td/tgtest
+github.com/gotd/td/tgtest/cluster
+github.com/gotd/td/tgtest/services
+github.com/gotd/td/tgtest/services/config
 github.com/gotd/td/tmap
 github.com/gotd/td/transport
 github.com/gotd/td/wsutil
@@ -171,6 +175,12 @@ github.com/segmentio/asm/internal/unsafebytes
 # github.com/shopspring/decimal v1.4.0
 ## explicit; go 1.10
 github.com/shopspring/decimal
+# github.com/stretchr/testify v1.12.1
+## explicit; go 1.17
+github.com/stretchr/testify/assert
+github.com/stretchr/testify/assert/yaml
+github.com/stretchr/testify/internal/difflib
+github.com/stretchr/testify/internal/spew
 # github.com/webnice/dic v1.4.0
 ## explicit; go 1.22
 github.com/webnice/dic
@@ -216,6 +226,9 @@ go.uber.org/zap/internal/exit
 go.uber.org/zap/internal/pool
 go.uber.org/zap/internal/stacktrace
 go.uber.org/zap/zapcore
+# go.yaml.in/yaml/v3 v3.0.5
+## explicit; go 1.16
+go.yaml.in/yaml/v3
 # golang.org/x/crypto v0.54.0
 ## explicit; go 1.25.0
 golang.org/x/crypto/chacha20
@@ -288,6 +301,14 @@ golang.org/x/tools/internal/versions
 # gopkg.in/yaml.v2 v2.4.0
 ## explicit; go 1.15
 gopkg.in/yaml.v2
+# nhooyr.io/websocket v1.8.17
+## explicit; go 1.19
+nhooyr.io/websocket
+nhooyr.io/websocket/internal/bpool
+nhooyr.io/websocket/internal/errd
+nhooyr.io/websocket/internal/util
+nhooyr.io/websocket/internal/wsjs
+nhooyr.io/websocket/internal/xsync
 # rsc.io/qr v0.2.0
 ## explicit
 rsc.io/qr

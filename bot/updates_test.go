@@ -2,6 +2,8 @@ package bot
 
 import (
 	"context"
+	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -110,5 +112,137 @@ func TestUpdatesFlowStop(t *testing.T) {
 		}
 	case <-time.After(time.Second * 5):
 		t.Fatalf("канал не закрыт после Stop: тайм-аут.")
+	}
+}
+
+// TestUpdatesOutOfOrder Проверяет сохранение максимального смещения при неупорядоченных update_id.
+func TestUpdatesOutOfOrder(t *testing.T) {
+	const (
+		answerBatch = `{"ok":true,"result":[{"update_id":10},{"update_id":4}]}`
+		answerEmpty = `{"ok":true,"result":[]}`
+		tplFatalRd  = "Чтение обновления: %v."
+		tplWrongOff = "Смещение: ожидалось 11, получено %q."
+	)
+
+	var (
+		m    *mockServer
+		api  *API
+		flow *UpdatesFlow
+		ok   bool
+	)
+
+	m = newMockServer(answerBatch, answerEmpty)
+	defer m.close()
+	api = newMockClient(t, m)
+	flow = api.Updates(GetUpdatesRequest{})
+	for range 2 {
+		if _, ok = <-flow.C; !ok {
+			t.Fatalf(tplFatalRd, "канал закрыт")
+		}
+	}
+	waitRequests(t, m, 2)
+	if got := m.getRequests()[1].Get("offset"); got != "11" {
+		t.Errorf(tplWrongOff, got)
+	}
+	flow.Stop()
+	select {
+	case _, ok = <-flow.C:
+		if ok {
+			for range flow.C {
+			}
+		}
+	case <-time.After(time.Second * 5):
+		t.Fatal("Канал не закрыт после Stop.")
+	}
+}
+
+// TestUpdatesErrorRetry Проверяет паузу после ошибки опроса и остановку во время неё.
+func TestUpdatesErrorRetry(t *testing.T) {
+	const (
+		answerErr = `{"ok":false,"error_code":500,"description":"internal"}`
+		tplLog    = "Ожидалась запись логгера об ошибке опроса."
+	)
+
+	var (
+		m      *mockServer
+		logger *testLogger
+		api    *API
+		flow   *UpdatesFlow
+		ok     bool
+		err    error
+	)
+
+	m = newMockServer(answerErr)
+	defer m.close()
+	logger = &testLogger{}
+	if api, err = New("TOKEN", WithEndpoint(m.endpoint(), m.endpoint()), WithLogger(logger)); err != nil {
+		t.Fatalf("New() вернул ошибку: %v.", err)
+	}
+	flow = api.Updates(GetUpdatesRequest{})
+	// Ожидание обработки ошибки опроса и записи в логгер.
+	deadline := time.Now().Add(time.Second * 5)
+	for logger.count() == 0 && time.Now().Before(deadline) {
+		time.Sleep(time.Millisecond)
+	}
+	flow.Stop()
+	select {
+	case _, ok = <-flow.C:
+		if ok {
+			t.Fatal("Канал не закрыт после ошибки и Stop.")
+		}
+	case <-time.After(time.Second * 5):
+		t.Fatal("Канал не закрылся после Stop во время паузы.")
+	}
+	if logger.count() == 0 {
+		t.Error(tplLog)
+	}
+	// Успешный повтор после ошибки опроса (ветка continue).
+	m.close()
+	m = newMockServer(answerErr, `{"ok":true,"result":[]}`)
+	defer m.close()
+	if api, err = New("TOKEN", WithEndpoint(m.endpoint(), m.endpoint())); err != nil {
+		t.Fatalf("New() вернул ошибку: %v.", err)
+	}
+	flow = api.Updates(GetUpdatesRequest{})
+	waitRequests(t, m, 2)
+	flow.Stop()
+	for range flow.C {
+	}
+}
+
+// TestUpdatesBufferFullStop Проверяет остановку потока при переполненном буфере канала.
+func TestUpdatesBufferFullStop(t *testing.T) {
+	const tplFatalNew = "New() вернул ошибку: %v."
+
+	var (
+		items []string
+		m     *mockServer
+		api   *API
+		flow  *UpdatesFlow
+		ok    bool
+		err   error
+	)
+
+	items = make([]string, updatesBufferSize+20)
+	for i := range items {
+		items[i] = fmt.Sprintf(`{"update_id":%d}`, i+1)
+	}
+	m = newMockServer(`{"ok":true,"result":[` + strings.Join(items, ",") + `]}`)
+	defer m.close()
+	if api, err = New("TOKEN", WithEndpoint(m.endpoint(), m.endpoint())); err != nil {
+		t.Fatalf(tplFatalNew, err)
+	}
+	flow = api.Updates(GetUpdatesRequest{})
+	waitRequests(t, m, 1)
+	// Даём циклу заполнить буфер и заблокироваться на отправке в канал.
+	time.Sleep(time.Millisecond * 50)
+	flow.Stop()
+	select {
+	case _, ok = <-flow.C:
+		if !ok {
+			t.Fatal("Канал закрылся раньше чтения буферизованных обновлений.")
+		}
+	case <-time.After(time.Second * 5):
+		t.Fatal("Буферизованные обновления не прочитаны.")
 	}
 }
