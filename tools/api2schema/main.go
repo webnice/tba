@@ -95,21 +95,21 @@ func main() {
 
 	// Проверка обязательных флагов.
 	if srcPath == "" || schemaPath == "" || registryPath == "" {
-		fmt.Fprint(os.Stderr, tplUsage)
+		_, _ = fmt.Fprint(os.Stderr, tplUsage)
 		os.Exit(2)
 	}
 
 	// Генерация схемы.
 	doc, rep, err := generate(srcPath, version, generated)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ошибка генерации: %v\n", err)
+		_, _ = fmt.Fprintf(os.Stderr, "ошибка генерации: %v\n", err)
 		os.Exit(1)
 	}
 
 	// Запись английской дословной схемы до перевода.
 	if rawPath != "" {
 		if err = writeSchema(rawPath, doc); err != nil {
-			fmt.Fprintf(os.Stderr, "ошибка записи английской схемы: %v\n", err)
+			_, _ = fmt.Fprintf(os.Stderr, "ошибка записи английской схемы: %v\n", err)
 			os.Exit(1)
 		}
 	}
@@ -117,20 +117,20 @@ func main() {
 	// Загрузка каталога переводов и подстановка русских описаний.
 	cat, err := loadTranslate(translatePath)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ошибка загрузки каталога переводов: %v\n", err)
+		_, _ = fmt.Fprintf(os.Stderr, "ошибка загрузки каталога переводов: %v\n", err)
 		os.Exit(1)
 	}
 	applyTranslate(doc, cat, rep)
 
 	// Запись JSON-схемы.
 	if err = writeSchema(schemaPath, doc); err != nil {
-		fmt.Fprintf(os.Stderr, "ошибка записи схемы: %v\n", err)
+		_, _ = fmt.Fprintf(os.Stderr, "ошибка записи схемы: %v\n", err)
 		os.Exit(1)
 	}
 
 	// Запись реестра.
 	if err = writeRegistry(registryPath, doc, rep); err != nil {
-		fmt.Fprintf(os.Stderr, "ошибка записи реестра: %v\n", err)
+		_, _ = fmt.Fprintf(os.Stderr, "ошибка записи реестра: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -138,7 +138,7 @@ func main() {
 	fmt.Print(buildReport(doc, rep, 30))
 	if reportPath != "" {
 		if err = os.WriteFile(reportPath, []byte(buildReport(doc, rep, 0)), 0o644); err != nil {
-			fmt.Fprintf(os.Stderr, "ошибка записи отчёта: %v\n", err)
+			_, _ = fmt.Fprintf(os.Stderr, "ошибка записи отчёта: %v\n", err)
 			os.Exit(1)
 		}
 	}
@@ -352,34 +352,34 @@ func buildReport(doc *schema, rep *report, limit int) (text string) {
 	)
 
 	// Шапка и счётчики.
-	fmt.Fprintf(&b, tplHead, doc.Version, doc.Generated)
-	fmt.Fprintf(&b, tplCounts, len(doc.Types), len(doc.Methods), len(doc.Review), len(rep.skipped))
+	_, _ = fmt.Fprintf(&b, tplHead, doc.Version, doc.Generated)
+	_, _ = fmt.Fprintf(&b, tplCounts, len(doc.Types), len(doc.Methods), len(doc.Review), len(rep.skipped))
 	// Сводка review по видам.
 	kinds := slices.Sorted(maps.Keys(rep.reviewByKind))
 	for _, k := range kinds {
-		fmt.Fprintf(&b, tplRev, k, rep.reviewByKind[k])
+		_, _ = fmt.Fprintf(&b, tplRev, k, rep.reviewByKind[k])
 	}
 	// Методы без таблицы и пропущенные подсекции.
-	fmt.Fprintf(&b, tplNoTab, len(rep.noTable), strings.Join(rep.noTable, ", "))
-	fmt.Fprintf(&b, tplSkip, len(rep.skipped), strings.Join(rep.skipped, ", "))
+	_, _ = fmt.Fprintf(&b, tplNoTab, len(rep.noTable), strings.Join(rep.noTable, ", "))
+	_, _ = fmt.Fprintf(&b, tplSkip, len(rep.skipped), strings.Join(rep.skipped, ", "))
 	// ТОП блоков полей.
 	b.WriteString(tplTop)
 	for _, tf := range rep.topFields {
-		fmt.Fprintf(&b, tplTopIt, tf.count, tf.key)
+		_, _ = fmt.Fprintf(&b, tplTopIt, tf.count, tf.key)
 	}
 	// Полный review-список.
 	b.WriteString(tplRevHd)
 	for _, rev := range doc.Review {
-		fmt.Fprintf(&b, tplRevIt, rev.Kind, rev.Context, rev.Detail)
+		_, _ = fmt.Fprintf(&b, tplRevIt, rev.Kind, rev.Context, rev.Detail)
 	}
 	// Блок перевода описаний.
 	b.WriteString(tplTrHead)
-	fmt.Fprintf(&b, tplTrCnt, rep.trTotal, rep.trFound, len(rep.trMissing))
+	_, _ = fmt.Fprintf(&b, tplTrCnt, rep.trTotal, rep.trFound, len(rep.trMissing))
 	for i, s := range rep.trMissing {
 		if limit > 0 && i >= limit {
 			break
 		}
-		fmt.Fprintf(&b, tplTrIt, s)
+		_, _ = fmt.Fprintf(&b, tplTrIt, s)
 	}
 
 	text = b.String()

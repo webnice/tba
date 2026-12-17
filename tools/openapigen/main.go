@@ -7,6 +7,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"io/fs"
 	"maps"
 	"os"
 	"path/filepath"
@@ -63,7 +64,7 @@ func main() {
 
 	// Генерация и запись спецификации.
 	if err := run(inPath, typesDir, outPath); err != nil {
-		fmt.Fprintf(os.Stderr, "ошибка генерации: %v\n", err)
+		_, _ = fmt.Fprintf(os.Stderr, "ошибка генерации: %v\n", err)
 		os.Exit(1)
 	}
 }
@@ -134,7 +135,6 @@ func run(inPath, typesDir, outPath string) (err error) {
 	return
 }
 
-// Возвращает ключи карты в виде слайса.
 // Разбирает исходники Go и возвращает карту union-маркеров с вариантами.
 func parseMarkers(typesDir string) (mk map[string][]string, err error) {
 	const (
@@ -143,7 +143,7 @@ func parseMarkers(typesDir string) (mk map[string][]string, err error) {
 
 	var (
 		fset   *token.FileSet
-		pkgs   map[string]*ast.Package
+		files  []*ast.File
 		byKey  map[string]string
 		key    string
 		marker string
@@ -152,65 +152,87 @@ func parseMarkers(typesDir string) (mk map[string][]string, err error) {
 	mk = make(map[string][]string)
 	byKey = make(map[string]string)
 	fset = token.NewFileSet()
-	if pkgs, err = parser.ParseDir(fset, typesDir, func(fi os.FileInfo) bool {
-		return !strings.HasSuffix(fi.Name(), "_test.go")
-	}, 0); err != nil {
+	if files, err = parseSources(fset, typesDir); err != nil {
 		err = fmt.Errorf(tplParseDir, typesDir, err)
 
 		return
 	}
 
 	// Первый проход: объявления union-интерфейсов.
-	for _, pkg := range pkgs {
-		for _, file := range pkg.Files {
-			ast.Inspect(file, func(n ast.Node) bool {
-				spec, ok := n.(*ast.TypeSpec)
-				if !ok {
-					return true
-				}
-				marker = markerName(spec)
-				if marker == "" {
-					return true
-				}
-				key = strings.TrimSuffix(interfaceMethod(spec), "Union")
-				byKey[key] = marker
-				if _, ok = mk[marker]; !ok {
-					mk[marker] = []string{}
-				}
-
+	for _, file := range files {
+		ast.Inspect(file, func(n ast.Node) bool {
+			spec, ok := n.(*ast.TypeSpec)
+			if !ok {
 				return true
-			})
-		}
+			}
+			marker = markerName(spec)
+			if marker == "" {
+				return true
+			}
+			key = strings.TrimSuffix(interfaceMethod(spec), "Union")
+			byKey[key] = marker
+			if _, ok = mk[marker]; !ok {
+				mk[marker] = []string{}
+			}
+
+			return true
+		})
 	}
 
 	// Второй проход: функции-варианты с получателем.
-	for _, pkg := range pkgs {
-		for _, file := range pkg.Files {
-			ast.Inspect(file, func(n ast.Node) bool {
-				fn, ok := n.(*ast.FuncDecl)
-				if !ok || fn.Recv == nil || len(fn.Recv.List) == 0 {
-					return true
-				}
-				if !strings.HasSuffix(fn.Name.Name, "Union") {
-					return true
-				}
-				key = strings.TrimSuffix(fn.Name.Name, "Union")
-				if marker, ok = byKey[key]; !ok {
-					return true
-				}
-				if recv := recvName(fn.Recv.List[0].Type); recv != "" {
-					mk[marker] = append(mk[marker], recv)
-				}
-
+	for _, file := range files {
+		ast.Inspect(file, func(n ast.Node) bool {
+			fn, ok := n.(*ast.FuncDecl)
+			if !ok || fn.Recv == nil || len(fn.Recv.List) == 0 {
 				return true
-			})
-		}
+			}
+			if !strings.HasSuffix(fn.Name.Name, "Union") {
+				return true
+			}
+			key = strings.TrimSuffix(fn.Name.Name, "Union")
+			if marker, ok = byKey[key]; !ok {
+				return true
+			}
+			if recv := recvName(fn.Recv.List[0].Type); recv != "" {
+				mk[marker] = append(mk[marker], recv)
+			}
+
+			return true
+		})
 	}
 
 	// Сортировка вариантов каждого маркера.
 	for k := range mk {
 		slices.Sort(mk[k])
 	}
+
+	return
+}
+
+// Рекурсивно разбирает исходники Go каталога, исключая тестовые файлы.
+func parseSources(fset *token.FileSet, dir string) (files []*ast.File, err error) {
+	const (
+		tplParseFile = "разбор файла %s: %w"
+	)
+
+	err = filepath.WalkDir(dir, func(path string, d fs.DirEntry, walkErr error) (retErr error) {
+		var f *ast.File
+
+		if walkErr != nil {
+			return walkErr
+		}
+		if d.IsDir() || !strings.HasSuffix(d.Name(), ".go") || strings.HasSuffix(d.Name(), "_test.go") {
+			return nil
+		}
+		if f, retErr = parser.ParseFile(fset, path, nil, 0); retErr != nil {
+			retErr = fmt.Errorf(tplParseFile, path, retErr)
+
+			return
+		}
+		files = append(files, f)
+
+		return
+	})
 
 	return
 }

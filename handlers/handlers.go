@@ -11,7 +11,7 @@ import (
 )
 
 // Шаблон ошибки обработчика по умолчанию.
-const tplHandlerError = "handlers: событие обновления %d: %v."
+const tplHandlerError = "handlers: событие обновления %d: %v"
 
 // Event Идентификатор события.
 type Event string

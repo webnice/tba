@@ -1,6 +1,7 @@
 # tba
 
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/webnice/tba/v11)](https://pkg.go.dev/github.com/webnice/tba/v11)
+[![Coverage Status](https://coveralls.io/repos/github/webnice/tba/badge.svg?branch=master)](https://coveralls.io/github/webnice/tba?branch=master)
 
 Библиотека привязок Telegram Bot API и Client API для Go.
 
@@ -178,7 +179,7 @@ api, _ := tba.NewBot("TOKEN", bot.WithHTTPClient(mock))
 
 ## Инструкция миграции
 
-Переход с tba v10 описан в инструкции миграции: `МИГРАЦИЯ-v10-v11.md`.
+Переход с tba v10 описан в инструкции миграции: [МИГРАЦИЯ-v10-v11.md](МИГРАЦИЯ-v10-v11.md).
 
 ## Интеграционные тесты
 

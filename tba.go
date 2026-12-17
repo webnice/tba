@@ -50,9 +50,6 @@ func NewClientHandlers(cli *client.API, opt ...handlers.Option) (hnd *handlers.C
 //goland:noinspection GoUnusedExportedFunction
 func Ref[T any](v T) *T { return &v }
 
-// Версия библиотеки tba.
-const libraryVersion = "11.0.0"
-
 // Version Возвращает версию библиотеки tba.
 //
 //goland:noinspection GoUnusedExportedFunction
