@@ -115,6 +115,8 @@ func normalizeName(name string) (ret string) {
 				word = "URI"
 			case "ip":
 				word = "IP"
+			case "api":
+				word = "API"
 			case "html":
 				word = "HTML"
 			case "rtl":

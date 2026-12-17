@@ -131,7 +131,7 @@ func buildRegistry(doc *schema, rep *report) (text string) {
 		}
 		b.WriteString(tplTableH)
 		for _, fd = range td.Fields {
-			fmt.Fprintf(&b, tplRow, fd.Name, escCell(fd.ApiType), fd.GoType, boolStr(fd.Required), escCell(fd.Description))
+			fmt.Fprintf(&b, tplRow, fd.Name, escCell(fd.APIType), fd.GoType, boolStr(fd.Required), escCell(fd.Description))
 		}
 		b.WriteString("\n")
 	}
@@ -154,7 +154,7 @@ func buildRegistry(doc *schema, rep *report) (text string) {
 		}
 		b.WriteString(tplTableH)
 		for _, fd = range m.Params {
-			fmt.Fprintf(&b, tplRow, fd.Name, escCell(fd.ApiType), fd.GoType, boolStr(fd.Required), escCell(fd.Description))
+			fmt.Fprintf(&b, tplRow, fd.Name, escCell(fd.APIType), fd.GoType, boolStr(fd.Required), escCell(fd.Description))
 		}
 		b.WriteString("\n")
 	}

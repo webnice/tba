@@ -289,7 +289,7 @@ func buildField(name string, apiType string, description string, required bool, 
 	}
 	fd = fieldDef{
 		Name:        name,
-		ApiType:     strings.TrimSpace(apiType),
+		APIType:     strings.TrimSpace(apiType),
 		GoType:      goType,
 		Required:    required,
 		Description: truncate(desc, 300),

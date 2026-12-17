@@ -38,7 +38,7 @@ func WithSessionStorage(storage telegram.SessionStorage) (ret Option) {
 }
 
 // WithProxy Подключение к Telegram через прокси; поддерживается схема
-// socks5://, например "socks5://192.168.1.75:10801".
+// socks5://, например "socks5://203.0.113.10:1080".
 func WithProxy(proxyURL string) (ret Option) {
 	ret = func(a *API) (err error) {
 		const argName = "WithProxy"
@@ -69,7 +69,7 @@ func WithNetworkFamily(family string) (ret Option) {
 		const argName = "WithNetworkFamily"
 
 		switch family {
-		case networkFamilyTcp4, networkFamilyTcp6:
+		case networkFamilyTCP4, networkFamilyTCP6:
 			a.family = family
 		default:
 			err = catalog.ConfigurationInvalid.Bind(argName + `: семейство протоколов должно быть "tcp4" или "tcp6"`)

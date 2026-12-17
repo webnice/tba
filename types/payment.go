@@ -290,8 +290,8 @@ type TransactionPartnerTelegramAds struct {
 	Type string `json:"type"`
 }
 
-// TransactionPartnerTelegramApi Описывает транзакцию с оплатой платной рассылки.
-type TransactionPartnerTelegramApi struct {
+// TransactionPartnerTelegramAPI Описывает транзакцию с оплатой платной рассылки.
+type TransactionPartnerTelegramAPI struct {
 	// Type Тип партнёра по транзакции, всегда «telegram_api».
 	Type string `json:"type"`
 	// RequestCount Число успешных запросов, превысивших обычные лимиты и поэтому оплаченных.

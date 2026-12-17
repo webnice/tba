@@ -373,7 +373,7 @@ var allTypes = []any{
 	types.TransactionPartnerFragment{},
 	types.TransactionPartnerOther{},
 	types.TransactionPartnerTelegramAds{},
-	types.TransactionPartnerTelegramApi{},
+	types.TransactionPartnerTelegramAPI{},
 	types.TransactionPartnerUser{},
 	types.UniqueGift{},
 	types.UniqueGiftBackdrop{},

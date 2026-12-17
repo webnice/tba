@@ -185,11 +185,11 @@ func TestAPIOptionConflict(t *testing.T) {
 		err error
 	)
 
-	if _, err = New("TOKEN", WithHTTPClient(&http.Client{}), WithProxy("socks5://192.168.1.75:10801")); err == nil {
-		t.Errorf(tplExpectedError)
+	if _, err = New("TOKEN", WithHTTPClient(&http.Client{}), WithProxy("socks5://203.0.113.10:1080")); err == nil {
+		t.Errorf("%s", tplExpectedError)
 	}
-	if _, err = New("TOKEN", WithHTTPClient(&http.Client{}), WithNetworkFamily(networkFamilyTcp4)); err == nil {
-		t.Errorf(tplExpectedError)
+	if _, err = New("TOKEN", WithHTTPClient(&http.Client{}), WithNetworkFamily(networkFamilyTCP4)); err == nil {
+		t.Errorf("%s", tplExpectedError)
 	}
 }
 
@@ -259,7 +259,7 @@ func TestAPISendMessageValidation(t *testing.T) {
 	defer m.close()
 	api = newMockClient(t, m)
 	if _, err = api.SendMessage(SendMessageRequest{}); err == nil {
-		t.Fatalf(tplExpectedError)
+		t.Fatalf("%s", tplExpectedError)
 	}
 	if len(m.getRequests()) != 0 {
 		t.Fatalf("HTTP-вызов выполнен при отклонённой валидации.")

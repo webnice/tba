@@ -42,7 +42,7 @@ type method struct {
 // Описание одного поля типа или параметра метода.
 type fieldDef struct {
 	Name        string   `json:"name"`
-	ApiType     string   `json:"apiType"`
+	APIType     string   `json:"apiType"`
 	GoType      string   `json:"goType"`
 	Required    bool     `json:"required"`
 	Description string   `json:"description"`
@@ -95,7 +95,7 @@ func main() {
 
 	// Проверка обязательных флагов.
 	if srcPath == "" || schemaPath == "" || registryPath == "" {
-		fmt.Fprintf(os.Stderr, tplUsage)
+		fmt.Fprint(os.Stderr, tplUsage)
 		os.Exit(2)
 	}
 
@@ -298,7 +298,7 @@ func buildReportData(doc *schema, skipped []string) (rep *report) {
 		}
 		key = ""
 		for _, f = range m.Params {
-			key += f.Name + "|" + f.ApiType + "|" + boolStr(f.Required) + ";"
+			key += f.Name + "|" + f.APIType + "|" + boolStr(f.Required) + ";"
 		}
 		blocks[key]++
 	}

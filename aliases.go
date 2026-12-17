@@ -23,6 +23,8 @@ type (
 )
 
 // Режимы загрузки файлов с сервера Telegram.
+//
+//goland:noinspection ALL
 const (
 	// FileModeAuto Автоматический выбор источника файла.
 	FileModeAuto = bot.FileModeAuto
@@ -87,6 +89,8 @@ type (
 )
 
 // Конструкторы опорных типов пакета bot.
+//
+//goland:noinspection ALL
 var (
 	// NewSendLimiter Создание лимитера отправки с заданными интервалами.
 	NewSendLimiter = bot.NewSendLimiter

@@ -14,10 +14,10 @@ import (
 const (
 	// GotdVersion Версия зависимости gotd/td, на которую ориентирован пакет.
 	GotdVersion = "v0.180.0"
-	// networkFamilyTcp4 Принудительное использование стека IPv4.
-	networkFamilyTcp4 = "tcp4"
-	// networkFamilyTcp6 Принудительное использование стека IPv6.
-	networkFamilyTcp6 = "tcp6"
+	// Принудительное использование стека IPv4.
+	networkFamilyTCP4 = "tcp4"
+	// Принудительное использование стека IPv6.
+	networkFamilyTCP6 = "tcp6"
 )
 
 // Option Функция настройки клиента.

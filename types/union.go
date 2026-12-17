@@ -233,22 +233,6 @@ func (BotCommandScopeChat) botCommandScopeUnion()                  {}
 func (BotCommandScopeChatAdministrators) botCommandScopeUnion()    {}
 func (BotCommandScopeChatMember) botCommandScopeUnion()            {}
 
-// Таблица вариантов области действия команд по значению поля type.
-var botCommandScopeVariants = map[string]func() BotCommandScope{
-	"default":                 func() BotCommandScope { return &BotCommandScopeDefault{} },
-	"all_private_chats":       func() BotCommandScope { return &BotCommandScopeAllPrivateChats{} },
-	"all_group_chats":         func() BotCommandScope { return &BotCommandScopeAllGroupChats{} },
-	"all_chat_administrators": func() BotCommandScope { return &BotCommandScopeAllChatAdministrators{} },
-	"chat":                    func() BotCommandScope { return &BotCommandScopeChat{} },
-	"chat_administrators":     func() BotCommandScope { return &BotCommandScopeChatAdministrators{} },
-	"chat_member":             func() BotCommandScope { return &BotCommandScopeChatMember{} },
-}
-
-// Десериализация области действия команд по полю type.
-func unmarshalBotCommandScope(data []byte) (ret BotCommandScope, err error) {
-	return unmarshalUnion("BotCommandScope", "type", data, botCommandScopeVariants)
-}
-
 // InlineQueryResult Результат встроенного запроса — union-тип с дискриминацией по полю type.
 type InlineQueryResult interface{ inlineQueryResultUnion() }
 
@@ -311,32 +295,6 @@ func (InlineQueryResultCachedVoice) inlineQueryResultUnion() {}
 
 //goland:noinspection GoMixedReceiverTypes
 func (InlineQueryResultCachedAudio) inlineQueryResultUnion() {}
-
-// Таблица вариантов результата встроенного запроса по полю type.
-var inlineQueryResultVariants = map[string]func() InlineQueryResult{
-	"article":   func() InlineQueryResult { return &InlineQueryResultArticle{} },
-	"photo":     func() InlineQueryResult { return &InlineQueryResultPhoto{} },
-	"gif":       func() InlineQueryResult { return &InlineQueryResultGif{} },
-	"mpeg4_gif": func() InlineQueryResult { return &InlineQueryResultMpeg4Gif{} },
-	"video":     func() InlineQueryResult { return &InlineQueryResultVideo{} },
-	"audio":     func() InlineQueryResult { return &InlineQueryResultAudio{} },
-	"voice":     func() InlineQueryResult { return &InlineQueryResultVoice{} },
-	"document":  func() InlineQueryResult { return &InlineQueryResultDocument{} },
-	"location":  func() InlineQueryResult { return &InlineQueryResultLocation{} },
-	"venue":     func() InlineQueryResult { return &InlineQueryResultVenue{} },
-	"contact":   func() InlineQueryResult { return &InlineQueryResultContact{} },
-	"game":      func() InlineQueryResult { return &InlineQueryResultGame{} },
-	"sticker":   func() InlineQueryResult { return &InlineQueryResultCachedSticker{} },
-	// Кэшированные варианты имеют те же значения type, что и обычные.
-	// Разбор кэшированных вариантов выполняется методом отправки в пакете bot.
-}
-
-// Десериализация результата встроенного запроса по полю type.
-// Замечание: кэшированные варианты неотличимы по дискриминатору и разбираются
-// как соответствующие обычные варианты; для отправки используйте пакет bot.
-func unmarshalInlineQueryResult(data []byte) (ret InlineQueryResult, err error) {
-	return unmarshalUnion("InlineQueryResult", "type", data, inlineQueryResultVariants)
-}
 
 // InputMedia Медиаконтент для отправки — union-тип с дискриминацией по полю type.
 type InputMedia interface{ inputMediaUnion() }
@@ -405,7 +363,7 @@ func (TransactionPartnerAffiliateProgram) transactionPartnerUnion() {}
 //goland:noinspection GoMixedReceiverTypes
 func (TransactionPartnerFragment) transactionPartnerUnion()    {}
 func (TransactionPartnerTelegramAds) transactionPartnerUnion() {}
-func (TransactionPartnerTelegramApi) transactionPartnerUnion() {}
+func (TransactionPartnerTelegramAPI) transactionPartnerUnion() {}
 func (TransactionPartnerOther) transactionPartnerUnion()       {}
 
 // Таблица вариантов партнёра транзакции по полю type.
@@ -415,7 +373,7 @@ var transactionPartnerVariants = map[string]func() TransactionPartner{
 	"affiliate_program": func() TransactionPartner { return &TransactionPartnerAffiliateProgram{} },
 	"fragment":          func() TransactionPartner { return &TransactionPartnerFragment{} },
 	"telegram_ads":      func() TransactionPartner { return &TransactionPartnerTelegramAds{} },
-	"telegram_api":      func() TransactionPartner { return &TransactionPartnerTelegramApi{} },
+	"telegram_api":      func() TransactionPartner { return &TransactionPartnerTelegramAPI{} },
 	"other":             func() TransactionPartner { return &TransactionPartnerOther{} },
 }
 
@@ -478,34 +436,12 @@ type InputStoryContent interface{ inputStoryContentUnion() }
 func (InputStoryContentPhoto) inputStoryContentUnion() {}
 func (InputStoryContentVideo) inputStoryContentUnion() {}
 
-// Таблица вариантов контента истории по значению поля type.
-var inputStoryContentVariants = map[string]func() InputStoryContent{
-	"photo": func() InputStoryContent { return &InputStoryContentPhoto{} },
-	"video": func() InputStoryContent { return &InputStoryContentVideo{} },
-}
-
-// Десериализация контента истории по полю type.
-func unmarshalInputStoryContent(data []byte) (ret InputStoryContent, err error) {
-	return unmarshalUnion("InputStoryContent", "type", data, inputStoryContentVariants)
-}
-
 // InputProfilePhoto Фото профиля для установки — union-тип с дискриминацией по полю type.
 type InputProfilePhoto interface{ inputProfilePhotoUnion() }
 
 // Маркер-методы вариантов фото профиля.
 func (InputProfilePhotoStatic) inputProfilePhotoUnion()   {}
 func (InputProfilePhotoAnimated) inputProfilePhotoUnion() {}
-
-// Таблица вариантов фото профиля по значению поля type.
-var inputProfilePhotoVariants = map[string]func() InputProfilePhoto{
-	"static":   func() InputProfilePhoto { return &InputProfilePhotoStatic{} },
-	"animated": func() InputProfilePhoto { return &InputProfilePhotoAnimated{} },
-}
-
-// Десериализация фото профиля по полю type.
-func unmarshalInputProfilePhoto(data []byte) (ret InputProfilePhoto, err error) {
-	return unmarshalUnion("InputProfilePhoto", "type", data, inputProfilePhotoVariants)
-}
 
 // InputPaidMedia Платный медиаконтент для отправки — union-тип с дискриминацией по полю type.
 type InputPaidMedia interface{ inputPaidMediaUnion() }
@@ -514,18 +450,6 @@ type InputPaidMedia interface{ inputPaidMediaUnion() }
 func (InputPaidMediaPhoto) inputPaidMediaUnion()     {}
 func (InputPaidMediaVideo) inputPaidMediaUnion()     {}
 func (InputPaidMediaLivePhoto) inputPaidMediaUnion() {}
-
-// Таблица вариантов платного медиаконтента по значению поля type.
-var inputPaidMediaVariants = map[string]func() InputPaidMedia{
-	"photo":      func() InputPaidMedia { return &InputPaidMediaPhoto{} },
-	"video":      func() InputPaidMedia { return &InputPaidMediaVideo{} },
-	"live_photo": func() InputPaidMedia { return &InputPaidMediaLivePhoto{} },
-}
-
-// Десериализация платного медиаконтента по полю type.
-func unmarshalInputPaidMedia(data []byte) (ret InputPaidMedia, err error) {
-	return unmarshalUnion("InputPaidMedia", "type", data, inputPaidMediaVariants)
-}
 
 // RevenueWithdrawalState Состояние вывода дохода — union-тип с дискриминацией по полю type.
 type RevenueWithdrawalState interface{ revenueWithdrawalStateUnion() }
@@ -997,25 +921,6 @@ func (PassportElementErrorFiles) passportElementErrorUnion()            {}
 func (PassportElementErrorTranslationFile) passportElementErrorUnion()  {}
 func (PassportElementErrorTranslationFiles) passportElementErrorUnion() {}
 func (PassportElementErrorUnspecified) passportElementErrorUnion()      {}
-
-// Правила разбора ошибки элемента паспорта по ключам.
-// Внимание: варианты File и TranslationFile в JSON неотличимы — оба разбираются
-// как File (TranslationFile используется только при отправке в пакете bot).
-var passportElementErrorRules = []unionKeyRule[PassportElementError]{
-	{key: "message_hash", create: func() PassportElementError { return &PassportElementErrorUnspecified{} }},
-	{key: "field_name", create: func() PassportElementError { return &PassportElementErrorDataField{} }},
-	{key: "files", create: func() PassportElementError { return &PassportElementErrorFiles{} }},
-	{key: "translation_files", create: func() PassportElementError { return &PassportElementErrorTranslationFiles{} }},
-	{key: "selfie", create: func() PassportElementError { return &PassportElementErrorSelfie{} }},
-	{key: "front_side", create: func() PassportElementError { return &PassportElementErrorFrontSide{} }},
-	{key: "reverse_side", create: func() PassportElementError { return &PassportElementErrorReverseSide{} }},
-	{key: "file_path", create: func() PassportElementError { return &PassportElementErrorFile{} }},
-}
-
-// Десериализация ошибки элемента паспорта по ключам.
-func unmarshalPassportElementError(data []byte) (ret PassportElementError, err error) {
-	return unmarshalUnionByKey("PassportElementError", data, passportElementErrorRules)
-}
 
 // ReplyMarkup Дополнительные опции интерфейса сообщения — union-тип
 // без дискриминатора: вариант определяется по наличию ключей объекта.

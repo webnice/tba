@@ -72,3 +72,6 @@ coverage.out
 /.config
 /*.txt
 /*.json
+
+# Собранный генератор методов (исходник: tools/methodsgen).
+/methodsgen

@@ -3,6 +3,12 @@
 ## Проектные переопределения команд Makefile.
 ## Команды, не используемые проектом, оставлены пустыми.
 
+## Сценарий по умолчанию - отображение доступных команд.
+## Цель объявлена первой в файле, иначе сценарий по умолчанию перехватывается
+## первой же целью-пустышкой (embed, build и последующими).
+default: help
+.PHONY: default
+
 ## Встраивание статических ресурсов в приложение.
 embed:
 .PHONY: embed
@@ -43,7 +49,7 @@ migration-commands:
 
 ## Проверка форматирования исходного кода; завершается ошибкой при наличии неформатированных файлов.
 fmt-check:
-	@files=$$(gofmt -l .); if [ -n "$$files" ]; then echo "Неформатированные файлы:"; echo "$$files"; exit 1; fi
+	@files=$$(gofmt -l $$(find . -type d -name vendor -prune -o -type f -name '*.go' -print)); if [ -n "$$files" ]; then echo "Неформатированные файлы:"; echo "$$files"; exit 1; fi
 .PHONY: fmt-check
 
 ## Проверка кода анализатором go vet.
@@ -53,5 +59,13 @@ vet:
 
 ## Статический анализ кода.
 lint:
-	@go run honnef.co/go/tools/cmd/staticcheck@2025.1 ./...
+	@go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
 .PHONY: lint
+
+## Помощь по дополнительным командам проекта.
+define PROJECT_HELP
+	@echo "    fmt-check            - Проверка форматирования исходного кода."
+	@echo "    vet                  - Проверка кода анализатором go vet."
+	@echo "    lint                 - Статический анализ кода."
+endef
+export PROJECT_HELP

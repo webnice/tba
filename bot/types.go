@@ -25,7 +25,7 @@ type API struct {
 	// Токен бота.
 	token string
 	// Шаблон адреса методов API.
-	endpointApi string
+	endpointAPI string
 	// Шаблон адреса файлов API.
 	endpointFile string
 	// HTTP-клиент выполнения запросов.

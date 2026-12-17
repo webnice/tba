@@ -171,7 +171,7 @@ func (api *API) attempt(ctx context.Context, method string, payload requestPaylo
 
 // Адрес вызова метода API по шаблону эндпоинта.
 func (api *API) methodURL(method string) (ret string) {
-	ret = fmt.Sprintf(api.endpointApi, api.token, method)
+	ret = fmt.Sprintf(api.endpointAPI, api.token, method)
 
 	return
 }

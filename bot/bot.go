@@ -17,7 +17,7 @@ func New(token string, opt ...Option) (api *API, err error) {
 
 	api = &API{
 		token:        token,
-		endpointApi:  defaultEndpointApi,
+		endpointAPI:  defaultEndpointAPI,
 		endpointFile: defaultEndpointFile,
 		floodRetry:   true,
 	}
@@ -42,11 +42,12 @@ func New(token string, opt ...Option) (api *API, err error) {
 
 // WithEndpoint Заменяет шаблоны адресов методов и файлов API; каждый шаблон
 // содержит два аргумента: токен бота и имя метода или путь файла.
-// Применяется для локального сервера Telegram или шлюза, например
-// "https://tg.webdesk.ru/bot%s/%s" и "https://tg.webdesk.ru/file/bot%s/%s".
+// Применяется для локального сервера Telegram или собственного шлюза,
+// например "https://api.example.com/bot%s/%s" и
+// "https://api.example.com/file/bot%s/%s".
 func WithEndpoint(api, file string) (ret Option) {
 	ret = func(a *API) (err error) {
-		a.endpointApi = api
+		a.endpointAPI = api
 		a.endpointFile = file
 
 		return
@@ -56,7 +57,7 @@ func WithEndpoint(api, file string) (ret Option) {
 }
 
 // WithProxy Подключение к Telegram через прокси; поддерживаются адреса
-// http://, https:// и socks5://, например "socks5://192.168.1.75:10801".
+// http://, https:// и socks5://, например "socks5://203.0.113.10:1080".
 func WithProxy(proxyURL string) (ret Option) {
 	ret = func(a *API) (err error) {
 		const argName = "WithProxy"
@@ -82,7 +83,7 @@ func WithNetworkFamily(family string) (ret Option) {
 		const argName = "WithNetworkFamily"
 
 		switch family {
-		case networkFamilyTcp4, networkFamilyTcp6:
+		case networkFamilyTCP4, networkFamilyTCP6:
 			a.family = family
 		default:
 			err = catalog.ConfigurationInvalid.Bind(argName + `: семейство протоколов должно быть "tcp4" или "tcp6"`)

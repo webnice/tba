@@ -49,8 +49,6 @@ func messageUpdate(text string) (ret *types.Update) {
 
 // TestDispatchMessage Диспетчеризация события message.
 func TestDispatchMessage(t *testing.T) {
-	const tplFatal = "обработчик сообщения не вызван."
-
 	var (
 		hnd   *Handlers
 		calls int

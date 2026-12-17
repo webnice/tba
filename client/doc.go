@@ -1,4 +1,5 @@
 /*
+
 Package client — клиент Client API Telegram поверх зависимости gotd/td
 (MTProto, Layer 237).
 
@@ -7,5 +8,7 @@ Package client — клиент Client API Telegram поверх зависим�
 Транспорт MTProto (шифрование, сессии, переподключения) — из gotd/td; с нашей
 стороны — чистый конструктор без сетевых вызовов, единый стиль опций с
 пакетом bot и помощник авторизации.
+
 */
+
 package client

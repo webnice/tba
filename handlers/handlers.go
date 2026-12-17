@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"reflect"
 	"sync"
 
 	"github.com/webnice/tba/v11/bot"
@@ -312,11 +311,4 @@ func (h *Handlers) invokeTelegramUser(ctx Context, update *types.Update) {
 		return
 	}
 	h.invoke(ctx, EventTelegramUser, user)
-}
-
-// Проверка нулевого значения структуры.
-func isZeroValue(v any) (ret bool) {
-	ret = reflect.ValueOf(v).IsZero()
-
-	return
 }

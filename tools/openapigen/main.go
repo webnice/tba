@@ -41,7 +41,7 @@ type method struct {
 // Описание одного поля типа или параметра метода.
 type fieldDef struct {
 	Name        string   `json:"name"`
-	ApiType     string   `json:"apiType"`
+	APIType     string   `json:"apiType"`
 	GoType      string   `json:"goType"`
 	Required    bool     `json:"required"`
 	Description string   `json:"description"`
@@ -50,10 +50,6 @@ type fieldDef struct {
 
 // Точка входа генератора.
 func main() {
-	const (
-		tplUsage = "Использование: openapigen [-in schema/bot-api.json] [-types-dir types] [-out openapi/bot-api.json]\n"
-	)
-
 	var (
 		inPath   string
 		typesDir string
@@ -333,7 +329,7 @@ func buildPath(m method) (item map[string]any) {
 
 	// Обнаружение файловых параметров для multipart.
 	for _, p := range m.Params {
-		if strings.Contains(p.ApiType, "File") {
+		if strings.Contains(p.APIType, "File") {
 			multi = true
 		}
 	}
@@ -382,12 +378,12 @@ func buildPath(m method) (item map[string]any) {
 
 // Собирает схему поля или параметра.
 func fieldSchema(f fieldDef, binary bool) (s any) {
-	return typeSchema(f.ApiType, f.GoType, f.TypesRef, binary)
+	return typeSchema(f.APIType, f.GoType, f.TypesRef, binary)
 }
 
 // isFileParam Признак файлового параметра: загрузка файла через multipart.
 func isFileParam(f fieldDef) (ret bool) {
-	if strings.Contains(f.ApiType, "InputFile") || strings.Contains(f.GoType, "File") {
+	if strings.Contains(f.APIType, "InputFile") || strings.Contains(f.GoType, "File") {
 		ret = true
 
 		return
@@ -430,7 +426,7 @@ func buildSchema(td typeDef, mk map[string][]string) (s map[string]any) {
 	// Обычный объект.
 	props = make(map[string]any)
 	for _, f := range td.Fields {
-		props[f.Name] = typeSchema(f.ApiType, f.GoType, f.TypesRef, false)
+		props[f.Name] = typeSchema(f.APIType, f.GoType, f.TypesRef, false)
 		if f.Required {
 			req = append(req, f.Name)
 		}
