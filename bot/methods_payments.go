@@ -288,6 +288,8 @@ type SendInvoiceRequest struct {
 	SendEmailToProvider *bool `json:"send_email_to_provider,omitempty"`
 	// Поле is_flexible.
 	IsFlexible *bool `json:"is_flexible,omitempty"`
+	// Поле subscription_period.
+	SubscriptionPeriod *int64 `json:"subscription_period,omitempty"`
 	// Поле disable_notification.
 	DisableNotification *bool `json:"disable_notification,omitempty"`
 	// Поле protect_content.
