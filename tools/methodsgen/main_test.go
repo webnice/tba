@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -289,8 +290,10 @@ func runMethodsGenHelper(workdir string) (err error) {
 	cmd := exec.Command(os.Args[0], "-test.run=TestMethodsgenFatal")
 	cmd.Env = append(os.Environ(), "GO_WANT_HELPER_PROCESS=1", "METHODSGEN_WORKDIR="+workdir)
 	cmd.Dir = workdir
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stdout
+	// Вывод дочернего процесса глушится: fatal-сценарий печатает штатное
+	// сообщение об ошибке, которое сбивает с толку при прогоне.
+	cmd.Stdout = io.Discard
+	cmd.Stderr = io.Discard
 
 	return cmd.Run()
 }

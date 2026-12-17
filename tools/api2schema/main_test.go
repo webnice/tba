@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -176,8 +177,10 @@ func runAPI2SchemaHelper(args ...string) (err error) {
 	all := append([]string{"-test.run=TestMainAPI2Schema", "--"}, args...)
 	cmd = exec.Command(os.Args[0], all...)
 	cmd.Env = append(os.Environ(), "GO_WANT_HELPER_PROCESS=1")
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stdout
+	// Вывод дочернего процесса глушится: негативные сценарии печатают
+	// штатные сообщения об ошибках, которые сбивают с толку при прогоне.
+	cmd.Stdout = io.Discard
+	cmd.Stderr = io.Discard
 
 	return cmd.Run()
 }

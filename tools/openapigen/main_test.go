@@ -6,6 +6,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -289,8 +290,10 @@ func runOpenAPIHelper(out, in string) (err error) {
 	cmd := exec.Command(os.Args[0], "-test.run=TestMainOpenAPIGen", "--",
 		"-in", in, "-types-dir", "../../types", "-out", out)
 	cmd.Env = append(os.Environ(), "GO_WANT_HELPER_PROCESS=1")
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stdout
+	// Вывод дочернего процесса глушится: негативные сценарии печатают
+	// штатные сообщения об ошибках, которые сбивают с толку при прогоне.
+	cmd.Stdout = io.Discard
+	cmd.Stderr = io.Discard
 
 	return cmd.Run()
 }
