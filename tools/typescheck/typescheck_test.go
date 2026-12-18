@@ -366,11 +366,11 @@ func checkType(t *testing.T, objects map[string]types.Object, st schemaType) {
 			if !strings.Contains(tag, fmt.Sprintf(`json:"%s`, st.Fields[n].Name)) {
 				t.Errorf(tplTag, goName, goField, st.Fields[n].Name, tag)
 			}
-			if st.Fields[n].Required && strings.Contains(tag, ",omitempty") {
-				t.Errorf(tplTag, goName, goField, st.Fields[n].Name+" (без omitempty)", tag)
+			if st.Fields[n].Required && (strings.Contains(tag, ",omitempty") || strings.Contains(tag, ",omitzero")) {
+				t.Errorf(tplTag, goName, goField, st.Fields[n].Name+" (без omitempty/omitzero)", tag)
 			}
-			if !st.Fields[n].Required && !strings.Contains(tag, ",omitempty") {
-				t.Errorf(tplTag, goName, goField, st.Fields[n].Name+",omitempty", tag)
+			if !st.Fields[n].Required && !strings.Contains(tag, ",omitempty") && !strings.Contains(tag, ",omitzero") {
+				t.Errorf(tplTag, goName, goField, st.Fields[n].Name+",omitempty или ,omitzero", tag)
 			}
 			// Проверка типа поля.
 			if fileUploadExceptions[goName][goField] {

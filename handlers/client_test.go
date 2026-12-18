@@ -184,10 +184,10 @@ func TestClientMiddleware(t *testing.T) {
 	)
 
 	hnd = newClientDispatcher()
-	hnd.Use(func(ctx Context, next func() error) error {
+	hnd.Use(func(ctx Context, next NextFunc) error {
 		order = append(order, "middleware")
 
-		return next()
+		return next(ctx)
 	})
 	hnd.MessageText(func(ctx ClientContext, message *tg.Message) error {
 		called = true

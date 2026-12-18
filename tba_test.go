@@ -125,7 +125,7 @@ func TestRef(t *testing.T) {
 // TestVersion Проверяет версию библиотеки.
 func TestVersion(t *testing.T) {
 	const (
-		wantVersion = "11.0.2"
+		wantVersion = "11.1.0"
 		tplWrong    = "Version(): ожидалось %q, получено %q."
 	)
 
