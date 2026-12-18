@@ -206,11 +206,11 @@ API выполняются реальные вызовы Telegram Bot API (пр�
 тесты не изменяются, повторные интеграционные прогоны запрещены; повторное
 тестирование допускается только при изменении метода в Bot API.
 
-**Статус реестра: подтверждено интеграционными тестами 169 из 195 методов
+**Статус реестра: подтверждено интеграционными тестами 171 из 195 методов
 Bot API 10.5.** Запечатанные методы перечислены в
 `bot/integration_sealed_test.go`.
 
-Методы без интеграционного покрытия (26):
+Методы без интеграционного покрытия (24):
 
 | Группа                       | Методы                                                                 | Причина                                                                                          |
 |------------------------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
@@ -219,12 +219,11 @@ Bot API 10.5.** Запечатанные методы перечислены в
 |                              | `setBusinessAccountGiftSettings`                                       | Отложено: ограничение Telegram для бизнес-ботов                                                  |
 |                              | `deleteBusinessAccountGift`                                            | Невозможно выполнить: операция необратимо удаляет реальный подарок                               |
 | Подписки                     | `editUserStarSubscription`                                             | Отложено: подписочные инвойсы бизнес-боту отклоняются Telegram                                   |
-| Виджеты                      | `answerWidgetQuery`, `editMessageWidgetData`, `editSharedWidgetData`, `sendSharedWidget`, `sendWidget` | Отложено: Telegram отклоняет виджеты у тестового бота (`INPUT_MEDIA_WIDGET_NOT_ALLOWED`)          |
+| Виджеты                      | `answerWidgetQuery`, `editMessageWidgetData`, `editSharedWidgetData`, `sendSharedWidget`, `sendWidget` | Отложено: Telegram отклоняет виджеты у любого бота (`INPUT_MEDIA_WIDGET_NOT_ALLOWED`, проверено на бизнес- и обычном боте) |
 | Верификация                  | `verifyUser`, `verifyChat`, `removeUserVerification`, `removeChatVerification` | Невозможно выполнить: методы недоступны без подтверждённого бизнес-аккаунта                      |
 | Запросы вступления           | `answerChatJoinRequestQuery`, `sendChatJoinRequestWebApp`              | Невозможно выполнить: сценарий защищён серверным стражом Telegram                                |
-| Истории и каналы             | `repostStory`, `checkBusinessAccountUsername`                          | Отложено: `checkBusinessAccountUsername` не развёрнут Telegram; `repostStory` — нет подходящей истории |
+| Истории и каналы             | `repostStory`, `checkBusinessAccountUsername`                          | Отложено: `checkBusinessAccountUsername` не развёрнут Telegram; `repostStory` требует два бизнес-аккаунта под одним ботом |
 | Стикеры групп                | `setChatStickerSet`, `deleteChatStickerSet`                            | Отложено: Telegram требует большее число участников группы (`PARTICIPANTS_TOO_FEW`)              |
-| Профиль бота                 | `setMyProfilePhoto`, `removeMyProfilePhoto`                            | Отложено: охранный интервал частоты правок профиля (суточный)                                    |
 | Подарок Premium              | `giftPremiumSubscription`                                              | Отложено: операция требует значительного расхода Telegram Stars, песочницы нет, нет возврата средств              |
 
 Для всех методов группы «Отложено» подготовлены тестовые сценарии:
