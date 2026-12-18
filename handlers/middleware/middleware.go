@@ -19,12 +19,12 @@ func Logging(logger PrintfLogger) (ret handlers.MiddlewareFunc) {
 	const (
 		tplEvent = "handlers: событие chat_id=%d sender_id=%d text=%q."
 	)
-	ret = func(ctx handlers.Context, next func() error) (err error) {
+	ret = func(ctx handlers.Context, next handlers.NextFunc) (err error) {
 		// Данные события для журнала.
 		if logger != nil {
 			logger.Printf(tplEvent, ctx.ChatID(), ctx.SenderID(), ctx.Text())
 		}
-		err = next()
+		err = next(ctx)
 
 		return
 	}
@@ -34,13 +34,13 @@ func Logging(logger PrintfLogger) (ret handlers.MiddlewareFunc) {
 
 // ChatAllowlist Пропуск только событий из разрешённых чатов.
 func ChatAllowlist(allowed ...int64) (ret handlers.MiddlewareFunc) {
-	ret = func(ctx handlers.Context, next func() error) (err error) {
+	ret = func(ctx handlers.Context, next handlers.NextFunc) (err error) {
 		var (
 			chatID = ctx.ChatID()
 		)
 		// Событие без чата пропускается.
 		if chatID == 0 || slices.Contains(allowed, chatID) {
-			err = next()
+			err = next(ctx)
 		}
 
 		return
@@ -51,13 +51,13 @@ func ChatAllowlist(allowed ...int64) (ret handlers.MiddlewareFunc) {
 
 // ChatDenylist Блокировка событий из запрещённых чатов.
 func ChatDenylist(denied ...int64) (ret handlers.MiddlewareFunc) {
-	ret = func(ctx handlers.Context, next func() error) (err error) {
+	ret = func(ctx handlers.Context, next handlers.NextFunc) (err error) {
 		var (
 			chatID = ctx.ChatID()
 		)
 		// Событие без чата пропускается.
 		if chatID == 0 || !slices.Contains(denied, chatID) {
-			err = next()
+			err = next(ctx)
 		}
 
 		return
@@ -73,7 +73,7 @@ func UserLimiter(interval time.Duration) (ret handlers.MiddlewareFunc) {
 		last map[int64]time.Time
 	)
 	last = make(map[int64]time.Time)
-	ret = func(ctx handlers.Context, next func() error) (err error) {
+	ret = func(ctx handlers.Context, next handlers.NextFunc) (err error) {
 		var (
 			userID = ctx.SenderID()
 			now    time.Time
@@ -82,7 +82,7 @@ func UserLimiter(interval time.Duration) (ret handlers.MiddlewareFunc) {
 		)
 		// Событие без пользователя пропускается.
 		if userID == 0 {
-			err = next()
+			err = next(ctx)
 
 			return
 		}
@@ -92,7 +92,7 @@ func UserLimiter(interval time.Duration) (ret handlers.MiddlewareFunc) {
 		if !ok || now.Sub(prev) >= interval {
 			last[userID] = now
 			mu.Unlock()
-			err = next()
+			err = next(ctx)
 
 			return
 		}

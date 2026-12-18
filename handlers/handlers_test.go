@@ -108,19 +108,19 @@ func TestMiddlewareChain(t *testing.T) {
 	)
 
 	hnd = newTestHandlers(t)
-	hnd.Use(func(ctx Context, next func() error) error {
+	hnd.Use(func(ctx Context, next NextFunc) error {
 		order = append(order, "global")
 
-		return next()
+		return next(ctx)
 	})
 	hnd.Message(func(ctx BotContext, message *types.Message) error {
 		order = append(order, "handler")
 
 		return nil
-	}, func(ctx Context, next func() error) error {
+	}, func(ctx Context, next NextFunc) error {
 		order = append(order, "event")
 
-		return next()
+		return next(ctx)
 	})
 	hnd.Process(messageUpdate("x"))
 	if len(order) != 3 || order[0] != "global" || order[1] != "event" || order[2] != "handler" {
@@ -256,5 +256,80 @@ func TestContextShortcuts(t *testing.T) {
 	hnd.Process(messageUpdate("короткий путь"))
 	if text != "короткий путь" || chat != 100 || sender != 7 {
 		t.Fatalf("шорткаты: text=%q chat=%d sender=%d.", text, chat, sender)
+	}
+}
+
+// TestGlobalMiddlewareAbort Общий middleware без вызова next прерывает выполнение обработчика.
+func TestGlobalMiddlewareAbort(t *testing.T) {
+	const tplCalled = "Обработчик %s вызван при прерванной цепочке."
+	var (
+		hnd    *Handlers
+		called string
+	)
+
+	hnd = newTestHandlers(t)
+	hnd.Use(func(_ Context, _ NextFunc) error {
+		return nil
+	})
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
+		called = "message"
+
+		return nil
+	})
+	hnd.MessageText(func(ctx BotContext, message *types.Message) error {
+		called = "text"
+
+		return nil
+	})
+	hnd.Default(func(ctx BotContext, update *types.Update) error {
+		called = "default"
+
+		return nil
+	})
+	hnd.Process(messageUpdate("стоп"))
+	if called != "" {
+		t.Fatalf(tplCalled, called)
+	}
+	hnd.Process(&types.Update{UpdateID: 2, Poll: &types.Poll{ID: "p"}})
+	if called != "" {
+		t.Fatalf(tplCalled, called)
+	}
+}
+
+// TestGlobalMiddlewareRecovery Общий middleware перехватывает панику обработчика события.
+func TestGlobalMiddlewareRecovery(t *testing.T) {
+	const (
+		expected     = "паника обработчика"
+		tplNoRecover = "Паника обработчика не перехвачена общим middleware."
+		tplWrong     = "Перехвачено значение %v, ожидалось %q."
+	)
+	var (
+		hnd       *Handlers
+		recovered any
+	)
+
+	hnd = newTestHandlers(t)
+	hnd.Use(func(_ Context, next NextFunc) (err error) {
+		var rec any
+
+		defer func() {
+			rec = recover()
+			if rec != nil {
+				recovered = rec
+			}
+		}()
+		err = next(nil)
+
+		return
+	})
+	hnd.Message(func(ctx BotContext, message *types.Message) error {
+		panic(expected)
+	})
+	hnd.Process(messageUpdate("x"))
+	if recovered == nil {
+		t.Fatal(tplNoRecover)
+	}
+	if recovered != expected {
+		t.Fatalf(tplWrong, recovered, expected)
 	}
 }

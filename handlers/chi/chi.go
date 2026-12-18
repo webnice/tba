@@ -7,13 +7,13 @@ handlers. Ядро пакета handlers зависимости от chi не и
 package chi
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/webnice/tba/v11/handlers"
 	"github.com/webnice/tba/v11/types"
 )
 
@@ -23,18 +23,33 @@ const (
 	errDecode = "не удалось разобрать обновление."
 )
 
+// Processor Обработчик принятых обновлений Telegram.
+// Интерфейс реализуется диспетчером *handlers.Handlers, а также любым
+// пользовательским обработчиком, например асинхронной постановкой в шину данных.
+type Processor interface {
+	// ProcessContext Обработка обновления с контекстом HTTP-запроса.
+	ProcessContext(ctx context.Context, update *types.Update)
+}
+
+// ProcessorFunc Функция-адаптер для реализации интерфейса Processor.
+type ProcessorFunc func(ctx context.Context, update *types.Update)
+
+// ProcessContext Вызов функции обработки обновления.
+func (f ProcessorFunc) ProcessContext(ctx context.Context, update *types.Update) { f(ctx, update) }
+
 // Controller Контроллер приёма webhook с проверкой маркера пути. Регистрация
 // как в проектах wd: Path "/telegram/webhook/{token}", метод POST,
 // Controller: ctrl. Webhook.
 type Controller struct {
-	// hnd Диспетчер событий.
-	hnd *handlers.Handlers
+	// hnd Обработчик обновлений.
+	hnd Processor
 	// tokenHash Маркер пути: sha256(токен) в hex.
 	tokenHash string
 }
 
 // New Создаёт контроллер: маркер пути {token} сверяется с sha256(токен бота).
-func New(hnd *handlers.Handlers, token string) (ret *Controller) {
+// В качестве обработчика принимается *handlers.Handlers или любой Processor.
+func New(hnd Processor, token string) (ret *Controller) {
 	var (
 		sum [sha256.Size]byte
 	)

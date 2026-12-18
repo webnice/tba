@@ -370,7 +370,7 @@ type ReplyParameters struct {
 	// MessageID Идентификатор сообщения, на которое будет дан ответ в текущем чате или в чате chat_id, если он указан. Обязателен, если ephemeral_message_id не.
 	MessageID int64 `json:"message_id,omitempty"`
 	// ChatID Если сообщение, на которое даётся ответ, из другого чата, — уникальный идентификатор чата или имя пользователя бота, супергруппы или канала в формате.
-	ChatID ChatID `json:"chat_id,omitempty"`
+	ChatID ChatID `json:"chat_id,omitzero"`
 	// EphemeralMessageID Идентификатор входящего эфемерного сообщения, на которое будет дан ответ в текущем чате. Ответ на эфемерное сообщение сам должен быть.
 	EphemeralMessageID int64 `json:"ephemeral_message_id,omitempty"`
 	// AllowSendingWithoutReply Передайте Истина, если сообщение следует отправить, даже если указанное сообщение, на которое нужно ответить, не найдено. Всегда.

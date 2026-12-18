@@ -1,6 +1,7 @@
 package chi
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"net/http"
@@ -139,5 +140,45 @@ func TestWebhookControllerBadJSON(t *testing.T) {
 	router.ServeHTTP(rec, req)
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf(tplWrong, rec.Code)
+	}
+}
+
+// TestWebhookControllerProcessorFunc Приём webhook пользовательским ProcessorFunc (например, асинхронная шина).
+func TestWebhookControllerProcessorFunc(t *testing.T) {
+	const (
+		token        = "bot-token-123"
+		body         = `{"update_id":33}`
+		tplReq       = "NewRequestWithContext() вернул ошибку: %v."
+		tplCalls     = "ProcessorFunc: ожидался 1 вызов, получено %d."
+		tplUpdate    = "Получено обновление %d, ожидалось update_id=33."
+		tplWrongCode = "Код ответа: ожидался %d, получен %d."
+	)
+	var (
+		ctrl   *Controller
+		router *chi.Mux
+		rec    *httptest.ResponseRecorder
+		req    *http.Request
+		calls  int
+		err    error
+	)
+
+	ctrl = New(ProcessorFunc(func(ctx context.Context, update *types.Update) {
+		calls++
+		if update.UpdateID != 33 {
+			t.Errorf(tplUpdate, update.UpdateID)
+		}
+	}), token)
+	router = chi.NewRouter()
+	router.Post("/telegram/webhook/{token}", ctrl.Webhook)
+	rec = httptest.NewRecorder()
+	if req, err = http.NewRequestWithContext(t.Context(), http.MethodPost, "/telegram/webhook/"+hash(token), strings.NewReader(body)); err != nil {
+		t.Fatalf(tplReq, err)
+	}
+	router.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNoContent {
+		t.Fatalf(tplWrongCode, http.StatusNoContent, rec.Code)
+	}
+	if calls != 1 {
+		t.Fatalf(tplCalls, calls)
 	}
 }

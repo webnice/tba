@@ -68,10 +68,10 @@ func TestChatAllowlist(t *testing.T) {
 		ctx   *fakeContext
 		calls int
 		err   error
-		next  func() error
+		next  handlers.NextFunc
 	)
 	mw = ChatAllowlist(100)
-	next = func() (err error) {
+	next = func(_ handlers.Context) (err error) {
 		calls++
 
 		return
@@ -116,10 +116,10 @@ func TestUserLimiter(t *testing.T) {
 		ctx   *fakeContext
 		calls int
 		err   error
-		next  func() error
+		next  handlers.NextFunc
 	)
 	mw = UserLimiter(time.Minute)
-	next = func() (err error) {
+	next = func(_ handlers.Context) (err error) {
 		calls++
 
 		return
@@ -164,10 +164,10 @@ func TestLogging(t *testing.T) {
 		ctx    *fakeContext
 		calls  int
 		err    error
-		next   func() error
+		next   handlers.NextFunc
 	)
 
-	next = func() (err error) {
+	next = func(_ handlers.Context) (err error) {
 		calls++
 
 		return
@@ -204,11 +204,11 @@ func TestChatDenylist(t *testing.T) {
 		ctx   *fakeContext
 		calls int
 		err   error
-		next  func() error
+		next  handlers.NextFunc
 	)
 
 	mw = ChatDenylist(200, 300)
-	next = func() (err error) {
+	next = func(_ handlers.Context) (err error) {
 		calls++
 
 		return
@@ -254,7 +254,7 @@ func TestUserLimiterNoSender(t *testing.T) {
 
 	mw = UserLimiter(time.Minute)
 	ctx := &fakeContext{Context: t.Context()}
-	if err = mw(ctx, func() error { calls++; return nil }); err != nil {
+	if err = mw(ctx, func(_ handlers.Context) error { calls++; return nil }); err != nil {
 		t.Fatalf(tplFatal, err)
 	}
 	if calls != 1 {

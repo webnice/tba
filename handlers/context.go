@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"context"
+	"time"
 
 	"github.com/webnice/tba/v11/bot"
 	"github.com/webnice/tba/v11/types"
@@ -34,6 +35,57 @@ type BotContext interface {
 	// Sender Пользователь — инициатор события.
 	Sender() *types.User
 }
+
+// WithContext Возвращает копию контекста события с новым фоновым контекстом.
+// Связанный handle клиента (BotContext.API или ClientContext.API) также
+// наследует stdCtx. Если stdCtx равен nil, используется контекст ctx.
+func WithContext(ctx Context, stdCtx context.Context) (ret Context) {
+	if stdCtx == nil {
+		stdCtx = ctx
+	}
+	switch c := ctx.(type) {
+	case *eventContext:
+		cp := *c
+		cp.Context = stdCtx
+		cp.api = c.api.WithContext(stdCtx)
+		ret = &cp
+	case *clientEventContext:
+		cp := *c
+		cp.Context = stdCtx
+		cp.cli = c.cli.WithContext(stdCtx)
+		ret = &cp
+	default:
+		ret = &valueContext{Context: ctx, stdCtx: stdCtx}
+	}
+
+	return
+}
+
+// WithValue Возвращает копию контекста события со значением, ассоциированным
+// с ключом. Предназначена для передачи данных из middleware обработчикам.
+func WithValue(ctx Context, key, val any) (ret Context) {
+	ret = WithContext(ctx, context.WithValue(ctx, key, val))
+
+	return
+}
+
+// Обёртка пользовательской реализации Context с заменённым фоновым контекстом.
+type valueContext struct {
+	Context
+	stdCtx context.Context
+}
+
+// Deadline Дедлайн фонового контекста.
+func (c *valueContext) Deadline() (ret time.Time, ok bool) { return c.stdCtx.Deadline() }
+
+// Done Канал отмены фонового контекста.
+func (c *valueContext) Done() (ret <-chan struct{}) { return c.stdCtx.Done() }
+
+// Err Ошибка отмены фонового контекста.
+func (c *valueContext) Err() (ret error) { return c.stdCtx.Err() }
+
+// Value Значение из фонового контекста.
+func (c *valueContext) Value(key any) (ret any) { return c.stdCtx.Value(key) }
 
 // Реализация контекста события Bot API.
 type eventContext struct {

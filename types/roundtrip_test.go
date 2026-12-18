@@ -245,3 +245,25 @@ func FuzzUnmarshal(f *testing.F) {
 		_ = json.Unmarshal(data, &chatBackground)
 	})
 }
+
+// TestReplyParametersOmitZeroChatID Сериализация ReplyParameters без нулевого chat_id.
+func TestReplyParametersOmitZeroChatID(t *testing.T) {
+	const tplWrongJSON = "JSON ReplyParameters: ожидался %s, получен %s."
+	var (
+		data []byte
+		err  error
+	)
+
+	if data, err = json.Marshal(types.ReplyParameters{MessageID: 42}); err != nil {
+		t.Fatalf(tplWrongJSON, "no error", err)
+	}
+	if string(data) != `{"message_id":42}` {
+		t.Fatalf(tplWrongJSON, `{"message_id":42}`, string(data))
+	}
+	if data, err = json.Marshal(types.ReplyParameters{MessageID: 42, ChatID: types.ChatID{ID: 100}}); err != nil {
+		t.Fatalf(tplWrongJSON, "no error", err)
+	}
+	if string(data) != `{"message_id":42,"chat_id":100}` {
+		t.Fatalf(tplWrongJSON, `{"message_id":42,"chat_id":100}`, string(data))
+	}
+}

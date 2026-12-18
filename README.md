@@ -63,7 +63,7 @@ import (
 
 | Версия tba | Bot API | MTProto Layer | gotd/td  | Go   |
 |------------|---------|---------------|----------|------|
-| v11.0.2    | 10.5    | 237           | v0.180.0 | 1.26 |
+| v11.1.0    | 10.5    | 237           | v0.180.0 | 1.26 |
 
 Программная сверка: `tba.Version()` — версия библиотеки,
 `(*bot.API).Version()` — версия Bot API, `(*client.API).Version()` —
@@ -139,6 +139,9 @@ err = cli.Run(func(ctx context.Context) error {
   `client.WithNetworkFamily`, `client.WithMTProxy`, `client.WithResolver`,
   `client.WithLogger`).
 - Пакет `types` — типы Bot API с JSON-сериализацией по документации.
+- Пакет `cfgbot` — конфигурация и жизненный цикл телеграм бота: авторизация
+  с ожиданием `Logged out`, long polling и webhook, обработка файла-флага
+  `LogOut`, перехват паник.
 - Пакет `handlers` — единая модель событий и middleware для бота и клиента;
   подпакеты `handlers/chi` (контроллер webhook для маршрутизатора chi) и
   `handlers/middleware` (готовые middleware).
@@ -160,6 +163,21 @@ api.WithContext(ctx).SendMessage(bot.SendMessageRequest{
 
 Файлы — единый тип `types.File`: `FileID`, `FileURL`, `FileFromPath`,
 `FileFromBytes`, `FileFromReader`.
+
+## Middleware и передача данных в контексте
+
+Общие middleware регистрируются через `hnd.Use(...)` и оборачивают каждый
+обработчик события (включая подтипы сообщений и `Default`) до middleware
+конкретной подписки. Если middleware не вызывает `next(ctx)`, выполнение
+обработчика прерывается. Передача значений, отмены или дедлайна следующим
+звеньям выполняется через производный контекст (`handlers.WithValue`,
+`handlers.WithContext`); связанный handle `ctx.API()` наследует этот контекст:
+
+```go
+hnd.Use(func(ctx handlers.Context, next handlers.NextFunc) error {
+	return next(handlers.WithValue(ctx, userKey, loadUser(ctx.SenderID())))
+})
+```
 
 ## Примеры
 

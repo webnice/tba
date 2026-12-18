@@ -2,6 +2,7 @@ package bot
 
 import (
 	"net/http"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -83,5 +84,46 @@ func TestWireGetUpdatesURL(t *testing.T) {
 	// Тело запроса зафиксировано моком при приёме.
 	if !strings.Contains(mock.Bodies()[0], "offset=0") {
 		t.Fatalf("Параметр offset в теле запроса: %q.", mock.Bodies()[0])
+	}
+}
+
+// TestWireReplyParametersOmitsZeroChatID Нулевой ChatID в ReplyParameters не сериализуется как chat_id=0.
+func TestWireReplyParametersOmitsZeroChatID(t *testing.T) {
+	const (
+		tplWrongParam = "параметр reply_parameters: ожидался %s, получен %s."
+		tplSend       = "SendMessage() вернул ошибку: %v."
+	)
+	var (
+		mock *testutil.MockHTTPClient
+		api  *API
+		err  error
+	)
+
+	mock = testutil.NewMockHTTPClient().QueueJSON(testutil.FixtureMessage).QueueJSON(testutil.FixtureMessage)
+	if api, err = New("TOKEN", WithHTTPClient(mock)); err != nil {
+		t.Fatalf(tplSend, err)
+	}
+	if _, err = api.SendMessage(SendMessageRequest{
+		ChatID:          ptrOf(types.ChatID{ID: 6137387948}),
+		Text:            "ответ",
+		ReplyParameters: &types.ReplyParameters{MessageID: 42},
+	}); err != nil {
+		t.Fatalf(tplSend, err)
+	}
+	if _, err = api.SendMessage(SendMessageRequest{
+		ChatID:          ptrOf(types.ChatID{ID: 6137387948}),
+		Text:            "ответ",
+		ReplyParameters: &types.ReplyParameters{MessageID: 42, ChatID: types.ChatID{ID: 100}},
+	}); err != nil {
+		t.Fatalf(tplSend, err)
+	}
+	for n, want := range []string{`{"message_id":42}`, `{"message_id":42,"chat_id":100}`} {
+		values, err := url.ParseQuery(mock.Bodies()[n])
+		if err != nil {
+			t.Fatalf(tplSend, err)
+		}
+		if got := values.Get("reply_parameters"); got != want {
+			t.Fatalf(tplWrongParam, want, got)
+		}
 	}
 }

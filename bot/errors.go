@@ -15,6 +15,9 @@ const (
 	errDecode                = "Ошибка разбора ответа метода %s: %s."
 	errFloodWait             = "Превышен лимит частоты запросов, повтор через %d сек."
 	errChatMigrated          = "Чат перенесён в супергруппу с идентификатором %d."
+	errWebAppDataDecode      = "Ошибка разбора данных Mini App телеграм: %s."
+	errWebAppUserMissing     = "В данных Mini App телеграм отсутствуют сведения о пользователе."
+	errWebAppUserDecode      = "Ошибка разбора сведений о пользователе Mini App телеграм: %s."
 )
 
 // Catalog Справочник ошибок пакета bot.
@@ -32,6 +35,12 @@ type Catalog struct {
 	FloodWait dic.IError
 	// ChatMigrated Чат перенесён в супергруппу с идентификатором ...
 	ChatMigrated dic.IError
+	// WebAppDataDecode Ошибка разбора данных Mini App телеграм: ...
+	WebAppDataDecode dic.IError
+	// WebAppUserMissing В данных Mini App телеграм отсутствуют сведения о пользователе.
+	WebAppUserMissing dic.IError
+	// WebAppUserDecode Ошибка разбора сведений о пользователе Mini App телеграм: ...
+	WebAppUserDecode dic.IError
 }
 
 // Справочник ошибок пакета bot.
@@ -43,6 +52,9 @@ var catalog = &Catalog{
 	Decode:                dic.NewError(errDecode, "метод", "ошибка"),
 	FloodWait:             dic.NewError(errFloodWait, "секунды"),
 	ChatMigrated:          dic.NewError(errChatMigrated, "идентификатор"),
+	WebAppDataDecode:      dic.NewError(errWebAppDataDecode, "ошибка"),
+	WebAppUserMissing:     dic.NewError(errWebAppUserMissing),
+	WebAppUserDecode:      dic.NewError(errWebAppUserDecode, "ошибка"),
 }
 
 // Errors Справочник ошибок пакета bot; сравнение ошибок вызова — через

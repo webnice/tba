@@ -1,5 +1,6 @@
 github.com/webnice/tba/v11
 github.com/webnice/tba/v11/bot
+github.com/webnice/tba/v11/cfgbot
 github.com/webnice/tba/v11/client
 github.com/webnice/tba/v11/handlers
 github.com/webnice/tba/v11/handlers/chi

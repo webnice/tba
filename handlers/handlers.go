@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"slices"
 	"sync"
 
 	"github.com/webnice/tba/v11/bot"
@@ -25,10 +26,16 @@ type subscription struct {
 // Внутренний обработчик события с payload.
 type eventHandler func(ctx Context, payload any) error
 
+// NextFunc Продолжение цепочки middleware с контекстом события.
+// Если передан nil, используется контекст текущего звена.
+type NextFunc func(ctx Context) error
+
 // MiddlewareFunc Общий middleware: обрабатывает контекст события и передаёт
-// управление следующему звену вызовом next. Един для событий Bot API и
-// Client API.
-type MiddlewareFunc func(ctx Context, next func() error) error
+// управление следующему звену вызовом next с исходным или производным
+// контекстом (см. WithContext и WithValue). Если middleware не вызывает next,
+// выполнение последующих middleware и обработчика прерывается. Един для
+// событий Bot API и Client API.
+type MiddlewareFunc func(ctx Context, next NextFunc) error
 
 // Общее ядро диспетчера событий: подписки, middleware, цепочки вызовов.
 // Безопасно для конкурентной регистрации и обработки.
@@ -37,6 +44,8 @@ type core struct {
 	cfg configuration
 	// mux Защита подписок.
 	mux sync.RWMutex
+	// globalMiddleware Общие middleware, оборачивающие каждый обработчик.
+	globalMiddleware []MiddlewareFunc
 	// events Подписки по событиям.
 	events map[Event][]subscription
 	// defaultHandler Обработчик необработанных обновлений.
@@ -103,19 +112,12 @@ func (c *core) registerDefault(handler eventHandler, mw []MiddlewareFunc) {
 	c.mux.Unlock()
 }
 
-// Use Регистрирует общие middleware на все события.
+// Use Регистрирует общие middleware, оборачивающие каждый обработчик события.
+// Общие middleware выполняются до middleware конкретной подписки; если
+// middleware не вызывает next, выполнение обработчика прерывается.
 func (c *core) Use(mw ...MiddlewareFunc) {
-	var (
-		i int
-	)
-
 	c.mux.Lock()
-	for i = range mw {
-		c.events[eventMiddleware] = append(c.events[eventMiddleware], subscription{
-			middleware: []MiddlewareFunc{mw[i]},
-			handler:    func(Context, any) error { return nil },
-		})
-	}
+	c.globalMiddleware = append(c.globalMiddleware, mw...)
 	c.mux.Unlock()
 }
 
@@ -126,9 +128,6 @@ func (h *Handlers) Default(fn func(ctx BotContext, update *types.Update) error, 
 		return fn(ctx.(BotContext), payload.(*types.Update))
 	}, mw)
 }
-
-// Служебное событие для хранения общих middleware.
-const eventMiddleware Event = ""
 
 // Process Прогон внешне принятого обновления через middleware и обработчики.
 // Точка входа для приёма вручную: декодирование тела webhook и Process.
@@ -171,28 +170,22 @@ func (c *core) onError(ctx Context, err error) {
 // прерывает цепочку.
 func (c *core) invoke(ctx Context, event Event, payload any) (handled bool) {
 	var (
-		middleware []subscription
-		subs       []subscription
-		sub        subscription
-		n          int
-		err        error
+		subs []subscription
+		sub  subscription
+		n    int
+		err  error
 	)
 
 	c.mux.RLock()
-	middleware = c.events[eventMiddleware]
-	subs = c.events[event]
+	subs = slices.Clone(c.events[event])
 	c.mux.RUnlock()
-	// Без подписчиков события цепочка не запускается: middleware «на все
-	// события» выполняются только для событий с обработчиками.
+	// Без подписчиков события цепочка не запускается: общие middleware
+	// выполняются только для событий с обработчиками.
 	if len(subs) == 0 {
 		return
 	}
-	// Объединение общих middleware и подписок события в новый слайс.
-	chain := make([]subscription, 0, len(middleware)+len(subs))
-	chain = append(chain, middleware...)
-	chain = append(chain, subs...)
-	for n = range chain {
-		sub = chain[n]
+	for n = range subs {
+		sub = subs[n]
 		if err = c.run(ctx, sub, payload); err != nil {
 			c.onError(ctx, err)
 			return
@@ -203,28 +196,42 @@ func (c *core) invoke(ctx Context, event Event, payload any) (handled bool) {
 	return
 }
 
-// Выполнение подписки: middleware подписки вокруг обработчика.
+// Выполнение подписки: общие middleware и middleware подписки вокруг обработчика.
 func (c *core) run(ctx Context, sub subscription, payload any) (err error) {
 	var (
-		handler = sub.handler
+		global  []MiddlewareFunc
+		handler eventHandler
 		n       int
 	)
 
+	c.mux.RLock()
+	global = slices.Clone(c.globalMiddleware)
+	c.mux.RUnlock()
+	handler = sub.handler
 	for n = len(sub.middleware) - 1; n >= 0; n-- {
-		handler = wrapMiddleware(sub.middleware[n], handler, ctx, payload)
+		handler = wrapMiddleware(sub.middleware[n], handler)
+	}
+	for n = len(global) - 1; n >= 0; n-- {
+		handler = wrapMiddleware(global[n], handler)
 	}
 	err = handler(ctx, payload)
 
 	return
 }
 
-// Оборачивание обработчика одним middleware.
-func wrapMiddleware(mw MiddlewareFunc, handler eventHandler, ctx Context, payload any) eventHandler {
-	return func(Context, any) error {
-		return mw(ctx, func() error {
-			return handler(ctx, payload)
+// Оборачивание обработчика одним middleware с передачей контекста по цепочке.
+func wrapMiddleware(mw MiddlewareFunc, next eventHandler) (ret eventHandler) {
+	ret = func(ctx Context, payload any) error {
+		return mw(ctx, func(nextCtx Context) error {
+			if nextCtx == nil {
+				nextCtx = ctx
+			}
+
+			return next(nextCtx, payload)
 		})
 	}
+
+	return
 }
 
 // Диспетчеризация обновления по событию и подтипам контента.
