@@ -193,7 +193,7 @@ type EditEphemeralMessageTextRequest struct {
 	// Поле entities.
 	Entities []types.MessageEntity `json:"entities,omitempty"`
 	// Поле rich_message.
-	RichMessage types.InputRichMessage `json:"rich_message,omitempty"`
+	RichMessage *types.InputRichMessage `json:"rich_message,omitempty"`
 	// Поле link_preview_options.
 	LinkPreviewOptions *types.LinkPreviewOptions `json:"link_preview_options,omitempty"`
 	// Поле reply_markup.

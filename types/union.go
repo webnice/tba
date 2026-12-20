@@ -627,10 +627,9 @@ func unmarshalRichText(data []byte) (ret RichText, err error) {
 		// Строка — обычный текст без типизированной обёртки.
 		var text RichTextText
 
-		if err = json.Unmarshal(trimmed, &text.Text); err != nil {
+		if err = json.Unmarshal(trimmed, &text); err != nil {
 			return
 		}
-		text.Type = "text"
 		ret = &text
 	case trimmed[0] == '[':
 		// Массив элементов форматированного текста.

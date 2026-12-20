@@ -145,7 +145,7 @@ type RichMessageButton struct {
 	// CopyText Кнопка, копирующая указанный текст в буфер обмена.
 	CopyText *CopyTextButton `json:"copy_text,omitempty"`
 	// Disabled Если задано, кнопка отключена и ничего не делает.
-	Disabled DisabledButton `json:"disabled,omitempty"`
+	Disabled *DisabledButton `json:"disabled,omitempty"`
 }
 
 // UnmarshalJSON Десериализация объекта RichMessageButton с union-полями.

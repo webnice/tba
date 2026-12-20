@@ -1,6 +1,7 @@
 package types
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -39,12 +40,56 @@ func (rta *RichTextArray) UnmarshalJSON(data []byte) (err error) {
 	return
 }
 
-// RichTextText Обычный текст.
+// RichTextText Обычный текст. По спецификации Bot API обычный текст в RichText
+// представлен JSON-строкой без обёртки {"type":"text",...}; поле Type заполняется
+// значением "text" при десериализации для единообразия с остальными вариантами.
 type RichTextText struct {
 	// Type Тип обогащённого текста, всегда “text”.
 	Type string `json:"type"`
 	// Text Текст.
 	Text string `json:"text"`
+}
+
+// MarshalJSON Сериализация обычного текста в виде JSON-строки.
+//
+//goland:noinspection GoMixedReceiverTypes
+func (rtt RichTextText) MarshalJSON() ([]byte, error) {
+	return json.Marshal(rtt.Text)
+}
+
+// UnmarshalJSON Десериализация обычного текста из JSON-строки или объекта с полем text.
+//
+//goland:noinspection GoMixedReceiverTypes
+func (rtt *RichTextText) UnmarshalJSON(data []byte) (err error) {
+	const errEmpty = "RichTextText: пустое значение."
+	var (
+		trimmed = bytes.TrimSpace(data)
+		aux     struct {
+			Type string `json:"type"`
+			Text string `json:"text"`
+		}
+	)
+
+	if len(trimmed) == 0 {
+		return fmt.Errorf(errEmpty)
+	}
+	if trimmed[0] == '"' {
+		if err = json.Unmarshal(trimmed, &rtt.Text); err != nil {
+			return
+		}
+		rtt.Type = "text"
+		return
+	}
+	if err = json.Unmarshal(data, &aux); err != nil {
+		return
+	}
+	rtt.Type = aux.Type
+	rtt.Text = aux.Text
+	if rtt.Type == "" {
+		rtt.Type = "text"
+	}
+
+	return
 }
 
 // RichTextBold Жирный текст.
