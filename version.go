@@ -1,4 +1,4 @@
 package tba
 
 // Версия библиотеки tba.
-const libraryVersion = "11.1.0"
+const libraryVersion = "11.1.2"
